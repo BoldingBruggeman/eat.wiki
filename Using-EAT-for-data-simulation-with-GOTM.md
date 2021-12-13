@@ -25,7 +25,7 @@ bash ./install
 
 # Staying up to date
 
-To update this repository *including its submodules (FABM, ERSEM, PISCES, etc.)*, make sure you are in the `eat` directory and execute:
+To update this repository *including its submodules (PDAF, GOTM)*, make sure you are in the `eat` directory and execute:
 
 ```
 git pull --recurse-submodules
