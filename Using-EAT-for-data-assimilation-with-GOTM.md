@@ -182,7 +182,7 @@ Currently the PDAF data assimilation method is configured in the file `eat_pdaf.
 
 # Plugging into the filter to add new functionality
 
-The observations and the model state come together in the filter component (`eatpy-filter`). This is therefore the natural place to insert new functionality, for instance, applying transforms to selected variables (log, logit, etc.), saving or analyzing the model state before and after the data assimilation step, or excluding selected model variables from being changed by the filter. This is possible through **plugins**.
+The observations and the model state come together in the filter component (`eatpy-filter`). This is therefore the natural place to insert new functionality, for instance, applying transforms to selected variables (log, logit, etc.), saving or analyzing the model state before and after the data assimilation step, or preventing selected model variables from being changed by the filter. This is possible through **plugins**.
 
 The filter component is written in Python (it in turn wraps the PDAF library for the actual filtering algorithms) and allows you to hook in your own custom Python code that receives all information on the observations, the model state and the filter - during every data assimilation step. This custom code is allowed to modify the model state and/or the observations in place; it can thus be used for a wide range of purposes.
 
