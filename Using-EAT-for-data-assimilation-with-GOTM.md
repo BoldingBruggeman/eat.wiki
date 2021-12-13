@@ -96,6 +96,8 @@ The filter component is written in Python (it in turn wraps the PDAF library for
 A simple plug-in example:
 
 ```
+import datetime
+import numpy
 import eatpy.shared
 class TestPlugin(eatpy.shared.Plugin):
     def initialize(self, variables: Mapping[str, Any], ensemble_size: int):
@@ -103,7 +105,7 @@ class TestPlugin(eatpy.shared.Plugin):
         self.temp_start = variables['temp']['start']
         self.temp_stop = self.temp_start + variables['temp']['length']
 
-    def before_analysis(self, time: datetime.datetime, state: numpy.ndarray, iobs: numpy.ndarray, obs: numpy.ndarray, filter: Filter):
+    def before_analysis(self, time: datetime.datetime, state: numpy.ndarray, iobs: numpy.ndarray, obs: numpy.ndarray, filter: eatpy.shared.Filter):
         temp = state[:, self.temp_start:self.temp_stop]  # note: the first axis is for the ensemble members
         sd = numpy.std(temp, axis=0)
         print('{} before analysis:'.format(time))
