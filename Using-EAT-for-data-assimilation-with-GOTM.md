@@ -2,6 +2,19 @@
 
 # Installing
 
+## Requirements
+
+* CMake
+* a Fortran compiler, for instance gfortran or Intel Fortran
+* MPI (OpenMPI, MPICH, Intel MPI, Microsoft MPI all work)
+* BLAS
+* LAPACK
+* Python 3.8 or higher with numpy, mpi4py, netCDF4
+
+Instead of manually installing these different components on your system, it is often easier to install all at once using Anaconda. This has the additional benefit of making sure all packages are compatible. This is discussed in the following section. If you do decide to manually set up your system, you can skip most of the steps below, and start with ```bash ./install```.
+
+## Using conda
+
 You will need the [Anaconda Python distribution](https://www.anaconda.com/products/individual). On many systems that is already installed: try running `conda --version`.
 If that fails, you may need to load an anaconda module first: try `module load anaconda` or `module load anaconda3`. If that still does not give you a working `conda` command,
 you may want to install [Miniconda](https://docs.conda.io/en/latest/miniconda.html).
