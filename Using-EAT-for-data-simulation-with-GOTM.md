@@ -89,7 +89,9 @@ eatpy-gotm-obs --start "2016-01-01 12:00:00" --stop "2016-12-31 12:00:00"
 
 # Plugging into the filter to add new functionality
 
-The observations and the model state come together in the filter component (`eatpy-filter`). This is therefore the natural place to insert new functionality, for instance, applying transforms to selected variables (log, logit, etc.), saving or analyzing the model state before and after the data assimilation step, or excluding selected model variables from being changed by the filter. This is possible through the concept of **plugins**. The the filter component is written in Python (it in turn wraps the PDAF library for the actual filtering algorithms) and allow you to hook in your own custom Python code that receives all information on the observations, the model state and the filter - during every data assimilation step. This custom code is allowed to modify the model state and/or the observations in place; it can thus be used for a wide range of purposes. A simple plug-in example:
+The observations and the model state come together in the filter component (`eatpy-filter`). This is therefore the natural place to insert new functionality, for instance, applying transforms to selected variables (log, logit, etc.), saving or analyzing the model state before and after the data assimilation step, or excluding selected model variables from being changed by the filter. This is possible through the concept of **plugins**. The the filter component is written in Python (it in turn wraps the PDAF library for the actual filtering algorithms) and allow you to hook in your own custom Python code that receives all information on the observations, the model state and the filter - during every data assimilation step. This custom code is allowed to modify the model state and/or the observations in place; it can thus be used for a wide range of purposes.
+
+A simple plug-in example:
 
 ```
 import eatpy.shared
@@ -113,3 +115,9 @@ class TestPlugin(eatpy.shared.Plugin):
         print('  Temperature range before analysis: {} - {}'.format(temp.min(), temp.max())
         print('  Temperature s.d. across the ensemble: {} - {}'.format(sd.min(), sd.max())
 ```
+
+You can place this code in a separate Python file (i.e., outside EAT), in a location that can be accessed by Python when run from your GOTM setup directory. You can the direct the filter component to activate your plugin using the `--plugin` (`-p`) command line argument. For instance, if your script is called `test_plugin.py` and it is located inside your GOTM setup directory, you can run the filter with:
+
+`eatpy-filter --plugin test_plugin.TestPlugin`
+
+Note that `test_plugin` is the name of your Python module (the name of your Python file), whereas `TestPlugin` is the name of your plugin class inside this file.
