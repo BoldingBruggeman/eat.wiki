@@ -7,8 +7,7 @@
 * [CMake](https://cmake.org) 3.0 or higher
 * a Fortran compiler, for instance [gfortran](https://gcc.gnu.org/wiki/GFortran) or [Intel Fortran](https://www.intel.com/content/www/us/en/developer/tools/oneapi/fortran-compiler.html)
 * MPI ([OpenMPI](https://www.open-mpi.org), [MPICH](https://www.mpich.org), [Intel MPI](https://www.intel.com/content/www/us/en/developer/tools/oneapi/mpi-library.html), [Microsoft MPI](https://docs.microsoft.com/en-us/message-passing-interface/microsoft-mpi) all work)
-* BLAS
-* LAPACK
+* LAPACK and BLAS, which come for instance with the [Intel Math Kernel Library](https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html)
 * [Python](https://www.python.org) 3.8 or higher with [NumPy](https://numpy.org), [mpi4py](https://mpi4py.readthedocs.io), [netCDF4](https://unidata.github.io/netcdf4-python/)
 
 Instead of manually installing these different components on your system, it is often easier to install all at once using Anaconda. This has the additional benefit of guaranteeing all packages are compatible. This is discussed in [the following section](#using-conda). If you have already mande sure your system meets all above requirements, you can skip most of the steps below and start with ```bash ./install```.
