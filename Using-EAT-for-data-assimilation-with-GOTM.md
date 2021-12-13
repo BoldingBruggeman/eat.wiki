@@ -184,14 +184,14 @@ class TestPlugin(eatpy.shared.Plugin):
         temp = state[:, self.temp_start:self.temp_stop]  # note: the first axis is for the ensemble members
         sd = numpy.std(temp, axis=0)
         print('{} before analysis:'.format(time))
-        print('  Temperature range before analysis: {} - {}'.format(temp.min(), temp.max()))
+        print('  Temperature range: {} - {}'.format(temp.min(), temp.max()))
         print('  Temperature s.d. across the ensemble: {} - {}'.format(sd.min(), sd.max()))
 
     def after_analysis(self, state: numpy.ndarray):
         temp = state[:, self.temp_start:self.temp_stop]  # note: the first axis is for the ensemble members
         sd = numpy.std(temp, axis=0)
         print('after analysis:')
-        print('  Temperature range before analysis: {} - {}'.format(temp.min(), temp.max()))
+        print('  Temperature range: {} - {}'.format(temp.min(), temp.max()))
         print('  Temperature s.d. across the ensemble: {} - {}'.format(sd.min(), sd.max()))
 ```
 
