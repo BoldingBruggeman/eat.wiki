@@ -67,7 +67,7 @@ For **depth-dependent** variables, each line of the observation file must contai
 2015-05-01 12:00:00	-15.	11.12	0.32
 ```
 
-This could describe an observed temperature of 11.12 °C (s.d. 0.32 °C) at a depth of 15 m below mean sea level, on 1 May 2015, at noon.
+This could describe an observed temperature of 11.12 °C (s.d. 0.32 °C) at a depth of 15 m below mean sea level, on 1 May 2015, at noon. Note that as in GOTM, the depth axis is directed upwards, with a reference depth equal to mean sea level. The observed depth will therefore nearly always be negative (i.e., below mean sea level); the only exception is when sampling near the surface during high tide.
 
 ## Specifying the set of observed variables
 
