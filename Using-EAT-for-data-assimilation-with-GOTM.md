@@ -4,12 +4,12 @@
 
 ## Requirements
 
-* CMake 3.0 or higher
+* [CMake](https://cmake.org) 3.0 or higher
 * a Fortran compiler, for instance gfortran or Intel Fortran
-* MPI (OpenMPI, MPICH, Intel MPI, Microsoft MPI all work)
+* MPI ([OpenMPI](https://www.open-mpi.org), [MPICH](https://www.mpich.org), [Intel MPI](https://www.intel.com/content/www/us/en/developer/tools/oneapi/mpi-library.html), [Microsoft MPI](https://docs.microsoft.com/en-us/message-passing-interface/microsoft-mpi) all work)
 * BLAS
 * LAPACK
-* Python 3.8 or higher with numpy, mpi4py, netCDF4
+* [Python](https://www.python.org) 3.8 or higher with [NumPy](https://numpy.org), [mpi4py](https://mpi4py.readthedocs.io), {netCDF4](https://unidata.github.io/netcdf4-python/)
 
 Instead of manually installing these different components on your system, it is often easier to install all at once using Anaconda. This has the additional benefit of guaranteeing all packages are compatible. This is discussed in the following section. If you do decide to manually set up your system, you can skip most of the steps below, and start with ```bash ./install```.
 
