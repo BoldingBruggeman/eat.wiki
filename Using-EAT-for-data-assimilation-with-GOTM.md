@@ -47,6 +47,39 @@ EAT is MPI-based and has separate processes for observation handling, the data a
 mpiexec -np 1 eatpy-gotm-obs --start "2016-01-01 12:00:00" --stop "2019-12-31 12:00:00" -o temp[-1] cci_sst.dat  : -np 1 eatpy-filter : -np 10 eat_model_gotm
 ```
 
+# Setting up an initial ensemble
+
+Ensemble members can differ in their initial state, which is set via GOTM's restart file (`restart.nc` in a stand-alone simulation), or in their configuration (`gotm.yaml` in a stand-alone simulation). The model is told which of these two options (or both!) is to be used with a namelist file:
+
+```
+&nml_eat_model
+   !default verbosity is info
+   !verbosity=2048 ! silent=64, fatal=128, error=256, warn=512, info=1024, debug=2048
+   !all model members are verbose
+   !all_verbose=.true. ! default is .false.
+   !shared_gotm_yaml=.false. ! default is true
+   shared_restart_file=.false. ! default is true
+/
+```
+
+This file must be inside your GOTM setup directory and be named `eat_gotm.nml`.
+
+In the above, `shared_gotm_yaml` specifies whether all ensemble members share the same configuration (`gotm.yaml`), whereas `shared_restart_file` specifies whether all ensemble members share the same initial state. If you set `shared_gotm_yaml` to `.false.`, GOTM will looks for one configuration file per ensemble member; these need to be named `gotm_<NNNN>.yaml`, where `<NNNN>` is `0001` for the first ensemble member, `0002` for the second, etc. If you set `shared_restart_file` to `.false.`, GOTM will looks for one restart file per ensemble member; these need to be named `retstart_<NNNN>.nc`, where `<NNNN>` is `0001` for the first ensemble member, `0002` for the second, etc.
+
+## Generating restart files
+
+If you want to use different initial states per ensemble member, you first need a restart file (`restart.nc`) for your stand-alone simulation. If you do not have this file yet, you can generate it by first running (part of) your setup with the normal GOTM executable. If you want the restart to reflect the model state at the very start, you should (temporarily!) set the stop time equal to the start time in `gotm.yaml` for the simulation in which you generate the restart file.
+
+After you have the initial restart file, you can generate perturbations of it. There is many different ways this could be done. EAT contains a simple example in which independent scale factor are applied to every variable that is part of the model state (and at every depth, for depth-explicit variables). These scale factors are drawn from a log-normal distribution. To try this, use [the `eatpy-gotm-gen` tool](https://github.com/BoldingBruggeman/eat/blob/main/eatpy/gotm/generate_ensemble.py), like this:
+
+```
+eatpy-gotm-gen restart.nc <N> --exclude z --exclude zi --exclude h
+```
+
+In the above, `<N>` specifies the number of ensemble members. `--exclude` (or `-e`) specifies variables that should not be perturbed. Typically you will want to do this for variables associated GOTM's vertical coordinate, that is, `z`, `zi` and `h` as in the above.
+
+**WARNING:**  upon completion, GOTM simulations overwrite the initial restart file(s) with the state of the model at the end of the simulation! Thus, you typically want to store your restart files separately, for instance in a subdirectory within your GOTM setup. You would then copy these to your setup directory every time you want to start a simulation.
+
 # Observations
 
 ## File format
