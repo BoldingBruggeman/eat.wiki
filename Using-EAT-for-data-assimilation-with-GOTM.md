@@ -52,7 +52,7 @@ bash ./install
 
 # Performing a GOTM simulation with data assimilation
 
-To begin, you need a working GOTM setup and observations that you would like to assimilate.
+To begin, you need a working GOTM setup and [observations that you would like to assimilate](#observations).
 
 Start with activating the EAT Python environment: `conda activate eat`.
 
