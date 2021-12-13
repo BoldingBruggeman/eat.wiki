@@ -4,7 +4,7 @@
 
 ## Requirements
 
-* CMake
+* CMake 3.0 or higher
 * a Fortran compiler, for instance gfortran or Intel Fortran
 * MPI (OpenMPI, MPICH, Intel MPI, Microsoft MPI all work)
 * BLAS
