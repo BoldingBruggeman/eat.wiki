@@ -188,7 +188,7 @@ The filter component is written in Python (it in turn wraps the PDAF library for
 
 An example of a relatively simple plug-in that prints statistics of temperature across the ensemble to screen:
 
-```
+```python
 from typing import Mapping, Any
 import datetime
 import numpy
