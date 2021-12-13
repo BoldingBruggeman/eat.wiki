@@ -86,3 +86,30 @@ You can direct the observation handler (`eatpy-gotm-obs`) to only use observatio
 ```
 eatpy-gotm-obs --start "2016-01-01 12:00:00" --stop "2016-12-31 12:00:00"
 ```
+
+# Plugging into the filter to add new functionality
+
+The observations and the model state come together in the filter component (`eatpy-filter`). This is therefore the natural place to insert new functionality, for instance, applying transforms to selected variables (log, logit, etc.), saving or analyzing the model state before and after the data assimilation step, or excluding selected model variables from being changed by the filter. This is possible through the concept of **plugins**. The the filter component is written in Python (it in turn wraps the PDAF library for the actual filtering algorithms) and allow you to hook in your own custom Python code that receives all information on the observations, the model state and the filter - during every data assimilation step. This custom code is allowed to modify the model state and/or the observations in place; it can thus be used for a wide range of purposes. A simple plug-in example:
+
+```
+import eatpy.shared
+class TestPlugin(eatpy.shared.Plugin):
+    def initialize(self, variables: Mapping[str, Any], ensemble_size: int):
+        print('The model state consists of the following variables: {}' % ', '.join(variables))
+        self.temp_start = variables['temp']['start']
+        self.temp_stop = self.temp_start + variables['temp']['length']
+
+    def before_analysis(self, time: datetime.datetime, state: numpy.ndarray):
+        temp = state[:, self.temp_start:self.temp_stop]  # note: the first axis is for the ensemble members
+        sd = numpy.std(temp, axis=0)
+        print('{} before analysis:'.format(time))
+        print('  Temperature range before analysis: {} - {}'.format(temp.min(), temp.max())
+        print('  Temperature s.d. across the ensemble: {} - {}'.format(sd.min(), sd.max())
+
+    def after_analysis(self, state: numpy.ndarray):
+        temp = state[:, self.temp_start:self.temp_stop]  # note: the first axis is for the ensemble members
+        sd = numpy.std(temp, axis=0)
+        print('{} after analysis:'.format(time))
+        print('  Temperature range before analysis: {} - {}'.format(temp.min(), temp.max())
+        print('  Temperature s.d. across the ensemble: {} - {}'.format(sd.min(), sd.max())
+```
