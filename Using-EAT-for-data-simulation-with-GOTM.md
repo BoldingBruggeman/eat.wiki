@@ -49,6 +49,8 @@ mpiexec -np 1 eatpy-gotm-obs --start "2016-01-01 12:00:00" --stop "2019-12-31 12
 
 # Observations
 
+## File format
+
 Each type of observed variable (e.g., temperature, chlorophyll, oxygen concentration) must be described in a separate file. The format of this file depends on whether the variable is depth-independent (e.g., sea surface temperature) or depth-dependent.
 
 For **depth-independent** variables, each line of the observation file must contain tab-separated values for the time (GMT), the observed variable, and its standard deviation. For instance:
@@ -66,3 +68,13 @@ For **depth-dependent** variables, each line of the observation file must contai
 ```
 
 This could describe an observed temperature of 11.12 °C (s.d. 0.32 °C) at a depth of 15 m below mean sea level, on 1 May 2015, at noon.
+
+## Specifying the set of observed variables
+
+When you perform data assimilation, the set of observations to use is specifying through command line arguments to `eatpy-gotm-obs`. Eahc obsevred variable is specified with a separate `--obs` argument (or `-o` in short), which must followed by the name of the variable as it is known to GOTM-FABM (the same name that would be used for that variable in GOTM's own NetCDF output), and then the path of the observation file. For instance:
+
+```
+-o temp[-1] cci_sst.dat
+```
+
+Note that in this case, the variable `temp` is followed by a depth index (`[-1]`). As usual in Python, negative indices could from the end of the array. Thus `-1` specifies the last depth index. Since GOTM orders is depth axis from bottom to surface, this indicates the value of `temp` closest to the surface. As a result, the `cci_sst.dat` file is expected to be depth-_in_dependent.
