@@ -104,7 +104,7 @@ In the above, `<N>` specifies the number of ensemble members, which would be 10 
 
 ## File format
 
-Each type of observed variable (e.g., temperature, chlorophyll, oxygen concentration) must be described in a separate file. The format of this file depends on whether the variable is depth-independent (e.g., sea surface temperature) or depth-dependent.
+Each type of observed variable (e.g., temperature, chlorophyll, oxygen concentration) must be described in a separate file. The format of this file depends on whether the variable is depth-independent (e.g., sea surface temperature, benthic detritus) or depth-dependent.
 
 For **depth-independent** variables, each line of the observation file must contain tab-separated values for the time (GMT), the observed variable, and its standard deviation. For instance:
 
