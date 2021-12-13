@@ -202,7 +202,7 @@ The above methods in short:
 * The `after_analysis` method is called after the filter has updated the model state. This is the analysis state, supplied by the `state` argument. 
 Between calls to `initialize`, `before_analysis` and `after_analysis`, you can store any information you like as part of your plugin. This allows you, for instance, to store a copy of the forecast state or the observations for use during `after_analysis`.
 
-You can place this code in a separate Python file (i.e., outside EAT), in a location that can be accessed by Python when run from your GOTM setup directory. You can the direct the filter component to activate your plugin using the `--plugin` (`-p`) command line argument. For instance, if your script is called `test_plugin.py` and it is located inside your GOTM setup directory, you can run the filter with:
+You should place this code in a separate Python file (i.e., outside EAT), in a location that can be accessed by Python when run from your GOTM setup directory. You can then direct the filter component to activate your plugin using the `--plugin` (`-p`) command line argument. For instance, if your script is called `test_plugin.py` and it is located inside your GOTM setup directory, you can run the filter with:
 
 `eatpy-filter --plugin test_plugin.TestPlugin`
 
