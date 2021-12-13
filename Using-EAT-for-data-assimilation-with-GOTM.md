@@ -47,6 +47,26 @@ EAT is MPI-based and has separate processes for observation handling, the data a
 mpiexec -np 1 eatpy-gotm-obs --start "2016-01-01 12:00:00" --stop "2019-12-31 12:00:00" -o temp[-1] cci_sst.dat  : -np 1 eatpy-filter : -np 10 eat_model_gotm
 ```
 
+The different components in this line are explained in the sections below.
+
+If you run on an HPC cluster, you typically will want to put the above statement in a job submission script, so that the simualtions run on the compute nodes rather than on the login nodes. An example of a SLURM script that does this:
+
+```
+#!/bin/bash
+#SBATCH --account=tra21_seamless
+#SBATCH --partition=g100_usr_prod
+#SBATCH --ntasks 12
+#SBATCH --time=01:00:00
+#SBATCH --output=%j.out
+#SBATCH --error=%j.err
+
+conda activate eat
+export PYTHONUNBUFFERED=TRUE
+mpiexec -n 1 eatpy-gotm-obs --start "2016-01-01 12:00:00" --stop "2019-12-31 12:00:00" -o temp[-1] cci_sst.dat  : -n 1 eatpy-filter : -n 10 eat_model_gotm
+```
+
+Note that the allocated number of task (`#SBATCH --ntasks 12`) must match the number of processes started by `mpiexec` (twelve in total: 1 for eatpy-gotm-obs, 1 for eatpy-filter, 10 for eat_model_gotm).
+
 # Setting up an initial ensemble
 
 Ensemble members can differ in their initial state, which is set via GOTM's restart file (`restart.nc` in a stand-alone simulation), or in their configuration (`gotm.yaml` in a stand-alone simulation). The model is told which of these two options (or both!) is to be used with a namelist file:
