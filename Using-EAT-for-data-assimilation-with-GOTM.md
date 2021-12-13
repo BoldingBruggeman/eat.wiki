@@ -38,7 +38,7 @@ conda activate eat
 bash ./install
 ```
 
-# Staying up to date
+## Staying up to date
 
 To update this repository *including its submodules (PDAF, GOTM)*, make sure you are in the `eat` directory and execute:
 
