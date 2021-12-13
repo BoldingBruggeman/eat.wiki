@@ -49,6 +49,8 @@ conda activate eat
 bash ./install
 ```
 
+If you do not use Anaconda, you can skip the two conda commands in the above.
+
 # Performing a GOTM simulation with data assimilation
 
 To begin, you need a working GOTM setup and [observations that you would like to assimilate](#observations).
