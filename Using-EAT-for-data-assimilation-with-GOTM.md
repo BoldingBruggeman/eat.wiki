@@ -1,4 +1,4 @@
-**WARNING: this page describes a pre-release (alpha) version of EAT. Functionality, names of executable and APIs, and the arguments they take can all still change before the final public release.**
+**WARNING: this page describes a pre-release (alpha) version of EAT. Functionality, names of executables and APIs, and the arguments they take can all still change before the final public release.**
 
 # Installing
 
