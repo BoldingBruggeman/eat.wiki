@@ -101,7 +101,7 @@ class TestPlugin(eatpy.shared.Plugin):
         self.temp_start = variables['temp']['start']
         self.temp_stop = self.temp_start + variables['temp']['length']
 
-    def before_analysis(self, time: datetime.datetime, state: numpy.ndarray):
+    def before_analysis(self, time: datetime.datetime, state: numpy.ndarray, iobs: numpy.ndarray, obs: numpy.ndarray):
         temp = state[:, self.temp_start:self.temp_stop]  # note: the first axis is for the ensemble members
         sd = numpy.std(temp, axis=0)
         print('{} before analysis:'.format(time))
@@ -115,6 +115,8 @@ class TestPlugin(eatpy.shared.Plugin):
         print('  Temperature range before analysis: {} - {}'.format(temp.min(), temp.max())
         print('  Temperature s.d. across the ensemble: {} - {}'.format(sd.min(), sd.max())
 ```
+
+The `initialize` method will be called upon start-up with information about the variables that are part of model state. This information includes the start position of the variable in the state array and its length, as well as metadata such as the variable's long name and units. The `before_analysis` function is called when after model [GOTM] has updated its state by time-integrating to the time of the next observation(s). This is the forecast state, supplied by the `state` argument. These observations are also supplied as indices into the state array (`iobs`) and the observed values (`obs`). The `after_analysis` function is called after the filter has updated the model state. This is the analysis state, supplied by the `state` argument. Between calls to `initialize`, `before_analysis` and `after_analysis`, you can store any information you like as part of your plugin. This allows you, for instance, to store a copy of the forecast state or the observations for use during `after_analysis`.
 
 You can place this code in a separate Python file (i.e., outside EAT), in a location that can be accessed by Python when run from your GOTM setup directory. You can the direct the filter component to activate your plugin using the `--plugin` (`-p`) command line argument. For instance, if your script is called `test_plugin.py` and it is located inside your GOTM setup directory, you can run the filter with:
 
