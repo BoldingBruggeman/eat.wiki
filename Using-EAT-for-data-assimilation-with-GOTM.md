@@ -84,7 +84,7 @@ Ensemble members can differ in their initial state, which is set via GOTM's rest
 
 This file must be inside your GOTM setup directory and be named `eat_gotm.nml`.
 
-In the above, `shared_gotm_yaml` specifies whether all ensemble members share the same configuration (`gotm.yaml`), whereas `shared_restart_file` specifies whether all ensemble members share the same initial state. If you set `shared_gotm_yaml` to `.false.`, GOTM will looks for one configuration file per ensemble member; these need to be named `gotm_<NNNN>.yaml`, where `<NNNN>` is `0001` for the first ensemble member, `0002` for the second, etc. If you set `shared_restart_file` to `.false.`, GOTM will looks for one restart file per ensemble member; these need to be named `retstart_<NNNN>.nc`, where `<NNNN>` is `0001` for the first ensemble member, `0002` for the second, etc.
+In the above, `shared_gotm_yaml` specifies whether all ensemble members share the same configuration (`gotm.yaml`), whereas `shared_restart_file` specifies whether all ensemble members share the same initial state. If you set `shared_gotm_yaml` to `.false.`, GOTM will looks for one configuration file per ensemble member; these need to be named `gotm_<NNNN>.yaml`, where `<NNNN>` is `0001` for the first ensemble member, `0002` for the second, etc. If you set `shared_restart_file` to `.false.`, GOTM will looks for one restart file per ensemble member; these need to be named `restart_<NNNN>.nc`, where `<NNNN>` is `0001` for the first ensemble member, `0002` for the second, etc.
 
 ## Generating restart files
 
