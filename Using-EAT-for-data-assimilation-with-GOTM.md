@@ -144,7 +144,7 @@ eatpy-gotm-obs --start "2016-01-01 12:00:00" --stop "2016-12-31 12:00:00"
 
 # The data assimilation method
 
-Currently the data assimilation method provided by PDAF is configured in a file `eat_pdaf.nml`, which _must_ be present in your GOTM setup directory. By default, this file contains:
+Currently the PDAF data assimilation method is configured in the file `eat_pdaf.nml`, which _must_ be present in your GOTM setup directory. By default, this file contains:
 
 ```
 ! if this file exists it is read by the eat_filter_pdaf program
