@@ -96,12 +96,13 @@ The filter component is written in Python (it in turn wraps the PDAF library for
 A simple plug-in example:
 
 ```
+from typing import Mapping, Any
 import datetime
 import numpy
 import eatpy.shared
 class TestPlugin(eatpy.shared.Plugin):
     def initialize(self, variables: Mapping[str, Any], ensemble_size: int):
-        print('The model state consists of the following variables: {}' % ', '.join(variables))
+        print('The model state consists of the following variables: {}'.format(', '.join(variables)))
         self.temp_start = variables['temp']['start']
         self.temp_stop = self.temp_start + variables['temp']['length']
 
@@ -109,15 +110,15 @@ class TestPlugin(eatpy.shared.Plugin):
         temp = state[:, self.temp_start:self.temp_stop]  # note: the first axis is for the ensemble members
         sd = numpy.std(temp, axis=0)
         print('{} before analysis:'.format(time))
-        print('  Temperature range before analysis: {} - {}'.format(temp.min(), temp.max())
-        print('  Temperature s.d. across the ensemble: {} - {}'.format(sd.min(), sd.max())
+        print('  Temperature range before analysis: {} - {}'.format(temp.min(), temp.max()))
+        print('  Temperature s.d. across the ensemble: {} - {}'.format(sd.min(), sd.max()))
 
     def after_analysis(self, state: numpy.ndarray):
         temp = state[:, self.temp_start:self.temp_stop]  # note: the first axis is for the ensemble members
         sd = numpy.std(temp, axis=0)
-        print('{} after analysis:'.format(time))
-        print('  Temperature range before analysis: {} - {}'.format(temp.min(), temp.max())
-        print('  Temperature s.d. across the ensemble: {} - {}'.format(sd.min(), sd.max())
+        print('after analysis:')
+        print('  Temperature range before analysis: {} - {}'.format(temp.min(), temp.max()))
+        print('  Temperature s.d. across the ensemble: {} - {}'.format(sd.min(), sd.max()))
 ```
 
 In short:
