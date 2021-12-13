@@ -90,7 +90,7 @@ In the above, `shared_gotm_yaml` specifies whether all ensemble members share th
 
 If you want to use different initial states per ensemble member, you first need a restart file (`restart.nc`) for your stand-alone simulation. If you do not have this file yet, you can generate it by first running (part of) your setup with the normal GOTM executable. If you want the restart to reflect the model state at the very start, you should (temporarily!) set the stop time equal to the start time in `gotm.yaml` for the simulation in which you generate the restart file.
 
-After you have the initial restart file, you can generate perturbations of it. There is many different ways this could be done. EAT contains a simple example in which independent scale factor are applied to every variable that is part of the model state (and at every depth, for depth-explicit variables). These scale factors are drawn from a log-normal distribution. To try this, use [the `eatpy-gotm-gen` tool](https://github.com/BoldingBruggeman/eat/blob/main/eatpy/gotm/generate_ensemble.py), like this:
+After you have the initial restart file, you can generate perturbations of it. There are many different ways this could be done. EAT contains a simple example in which independent scale factor are applied to every variable that is part of the model state (and at every depth, for depth-explicit variables). These scale factors are drawn from a log-normal distribution. To try this, use [the `eatpy-gotm-gen` tool](https://github.com/BoldingBruggeman/eat/blob/main/eatpy/gotm/generate_ensemble.py), like this:
 
 ```
 eatpy-gotm-gen restart.nc <N> --exclude z --exclude zi --exclude h
@@ -138,6 +138,27 @@ You can direct the observation handler (`eatpy-gotm-obs`) to only use observatio
 
 ```
 eatpy-gotm-obs --start "2016-01-01 12:00:00" --stop "2016-12-31 12:00:00"
+```
+
+# The data assimilation method
+
+Currently the data assimilation method provided by PDAF is configured in a file `eat_pdaf.nml`, which _must_ be present in your GOTM setup directory. By default, this file contains:
+
+```
+! if this file exists it is read by the eat_filter_pdaf program
+
+&nml_filter_pdaf
+   !default verbosity is info
+   !verbosity=2048 ! silent=64, fatal=128, error=256, warn=512, info=1024, debug=2048
+/
+
+! need input from Lars to finish this
+&nml_config_pdaf
+   screen=1,
+    filtertype=1,
+!   filtertype=6,
+   subtype=5
+/
 ```
 
 # Plugging into the filter to add new functionality
