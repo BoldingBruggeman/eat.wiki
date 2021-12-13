@@ -65,7 +65,7 @@ export PYTHONUNBUFFERED=TRUE
 mpiexec -n 1 eatpy-gotm-obs --start "2016-01-01 12:00:00" --stop "2019-12-31 12:00:00" -o temp[-1] cci_sst.dat  : -n 1 eatpy-filter : -n 10 eat_model_gotm
 ```
 
-Note that the allocated number of task (`#SBATCH --ntasks 12`) must match the number of processes started by `mpiexec` (twelve in total: 1 for eatpy-gotm-obs, 1 for eatpy-filter, 10 for eat_model_gotm).
+Note that the allocated number of task (`#SBATCH --ntasks 12`) must match the number of processes started by `mpiexec` (twelve in total: 1 for `eatpy-gotm-obs`, 1 for `eatpy-filter`, 10 for `eat_model_gotm`).
 
 # Setting up an initial ensemble
 
