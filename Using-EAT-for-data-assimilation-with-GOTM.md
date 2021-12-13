@@ -49,7 +49,7 @@ mpiexec -n 1 eatpy-gotm-obs --start "2016-01-01 12:00:00" --stop "2019-12-31 12:
 
 The different components in this line are explained in the sections below.
 
-If you run on an HPC cluster, you typically will want to put the above statement in a job submission script, so that the simualtions run on the compute nodes rather than on the login nodes. An example of a SLURM script that does this:
+If you run on an HPC cluster, you typically will want to put the above statement in a job submission script, so that the simulations run on the compute nodes rather than on the login nodes. An example of a SLURM script that does this:
 
 ```
 #!/bin/bash
