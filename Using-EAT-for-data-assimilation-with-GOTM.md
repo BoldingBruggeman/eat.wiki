@@ -54,7 +54,7 @@ bash ./install
 
 To begin, you need a working GOTM setup and [observations that you would like to assimilate](#observations).
 
-Start with activating the EAT Python environment: `conda activate eat`.
+If you have used conda to set up EAT, always start with activating the EAT Python environment: `conda activate eat`.
 
 EAT is MPI-based and uses separate processes for observation handling, the data assimilation filter, and the ensemble members that perform the model simulation. You start all of these at once with the `mpiexec` command: 
 
