@@ -81,7 +81,7 @@ Note that in this case, the variable `temp` is followed by a depth index (`[-1]`
 
 ## Additional options
 
-You can direct the observation handler (`eatpy-gotm-obs`) to only use observations from a specific time period. This can be useful if your observation file contains a time series that extends beyond the time period covered by your GOTM setup, or if you want to include a period during the simulation in which the model runs freely, for instance, in forecast-mode after a period of data assimilation. To configure this, you can specify `--start` and/or `--stop`:
+You can direct the observation handler (`eatpy-gotm-obs`) to only use observations from a specific time period. This can be useful if your observation file contains a time series that extends beyond the time period covered by your GOTM setup, or if you want to include a period during the simulation in which the model runs freely, for instance, in forecast-only mode after a period of data assimilation. To configure this, you can specify `--start` and/or `--stop`:
 
 ```
 eatpy-gotm-obs --start "2016-01-01 12:00:00" --stop "2016-12-31 12:00:00"
