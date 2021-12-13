@@ -49,7 +49,7 @@ conda activate eat
 bash ./install
 ```
 
-If you do not use Anaconda, you can skip the two conda commands in the above.
+If you do not use Anaconda, you can skip the two `conda` commands in the above.
 
 # Performing a GOTM simulation with data assimilation
 
