@@ -28,15 +28,12 @@ bash ./install
 To update this repository *including its submodules (FABM, ERSEM, PISCES, etc.)*, make sure you are in the `eat` directory and execute:
 
 ```
-conda activate eat
 git pull --recurse-submodules
 git submodule update --init --recursive
 conda env update -f environment.yml
+conda activate eat
 bash ./install
 ```
-
-The last two commands update the conda (Python) environment and compile EAT, respectively.
-Depending on the changes in the repository, they may not be needed, but there is no harm in running them just in case - it just takes a little longer.
 
 # Running
 
