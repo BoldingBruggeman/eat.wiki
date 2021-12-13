@@ -51,14 +51,18 @@ mpiexec -np 1 eatpy-gotm-obs --start "2016-01-01 12:00:00" --stop "2019-12-31 12
 
 Each type of observed variable (e.g., temperature, chlorophyll, oxygen concentration) must be described in a separate file. The format of this file depends on whether the variable is depth-independent (e.g., sea surface temperature) or depth-dependent.
 
-For **depth-independent** variables, each line of the observation file must contains tab-separated values for the time (GMT), the observed variable, and its standard deviation. For instance:
+For **depth-independent** variables, each line of the observation file must contain tab-separated values for the time (GMT), the observed variable, and its standard deviation. For instance:
 
+```
 2015-05-01 12:00:00	11.12	0.32
+```
 
 This could describe an observed sea surface temperature of 11.12 °C (s.d. 0.32 °C) on 1 May 2015, at noon.
 
-For **depth-dependent** variables, each line of the observation file must contains tab-separated values for the time (GMT), the depth at which the variable was observed (in meters above mean sea level), the observed variable, and its standard deviation. For instance:
+For **depth-dependent** variables, each line of the observation file must contain tab-separated values for the time (GMT), the depth at which the variable was observed (in meters above mean sea level), the observed variable, and its standard deviation. For instance:
 
+```
 2015-05-01 12:00:00	-15.	11.12	0.32
+```
 
 This could describe an observed temperature of 11.12 °C (s.d. 0.32 °C) at a depth of 15 m below mean sea level, on 1 May 2015, at noon.
