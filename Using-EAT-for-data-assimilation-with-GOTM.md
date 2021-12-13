@@ -93,7 +93,7 @@ The observations and the model state come together in the filter component (`eat
 
 The filter component is written in Python (it in turn wraps the PDAF library for the actual filtering algorithms) and allows you to hook in your own custom Python code that receives all information on the observations, the model state and the filter - during every data assimilation step. This custom code is allowed to modify the model state and/or the observations in place; it can thus be used for a wide range of purposes.
 
-A simple plug-in example:
+An example of a relatively simple plug-in that prints statistics of temperature across the ensemble to screen:
 
 ```
 from typing import Mapping, Any
@@ -121,7 +121,8 @@ class TestPlugin(eatpy.shared.Plugin):
         print('  Temperature s.d. across the ensemble: {} - {}'.format(sd.min(), sd.max()))
 ```
 
-In short:
+The above methods in short:
+
 * The `initialize` method will be called upon start-up with information about the variables that are part of model state. This information includes the start position of the variable in the state array and its length - both used in above example - as well as metadata such as the variable's long name and units.
 * The `before_analysis` function is called when after model [GOTM] has updated its state by time-integrating to the time of the next observation(s). This is the forecast state, supplied by the `state` argument. These observations are also supplied as indices into the state array (`iobs`) and the observed values (`obs`).
 * The `after_analysis` function is called after the filter has updated the model state. This is the analysis state, supplied by the `state` argument. 
