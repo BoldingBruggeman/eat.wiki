@@ -1,3 +1,5 @@
+**WARNING: this page describes a pre-release (alpha) version of EAT. Functionality, names of executable and APIs, and the arguments they take can all still change before the final public release.**
+
 # Installing
 
 You will need the [Anaconda Python distribution](https://www.anaconda.com/products/individual). On many systems that is already installed: try running `conda --version`.
