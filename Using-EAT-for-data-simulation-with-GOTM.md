@@ -35,12 +35,24 @@ conda activate eat
 bash ./install
 ```
 
-# Running
+# Performing a GOTM simulation with data assimilation
 
 To begin, you need a working GOTM setup and observations that you would like to assimilate.
+
+Start with activating the EAT Python environment: `conda activate eat`.
 
 EAT is MPI-based and has separate processes for observation handling, the data assimilation filter, and the ensemble members that perform the model simulation. You start all of these at once with the `mpiexec` command: 
 
 ```
-mpiexec -np 1 eat_obs_gotm.py --start "2016-01-01 12:00:00" --stop "2019-12-31 12:00:00" -o temp[-1] cci_sst.dat  : -np 1 eatpy-filter : -np 10 eat_model_gotm
+mpiexec -np 1 eatpy-gotm-obs --start "2016-01-01 12:00:00" --stop "2019-12-31 12:00:00" -o temp[-1] cci_sst.dat  : -np 1 eatpy-filter : -np 10 eat_model_gotm
 ```
+
+# Observations
+
+Each type of observed variable (e.g., temperature, chlorophyll, oxygen concentration) must be described in a separate file. The format of this file depends on whether the variable is depth-independent (e.g., sea surface temperature) or depth-dependent.  For depth-independent variables, eahc line of the observation file must contains the time (GMT), the variable value, and its standard deviation. For instance:
+
+2015-05-01 12:00:00	11.12	0.32
+
+This could describe an observed sea surface temperature of 11.12 °C (s.d. 0.32 °C) on 1 May 2015, at noon.
+
+Two types of observation files can be used: 
