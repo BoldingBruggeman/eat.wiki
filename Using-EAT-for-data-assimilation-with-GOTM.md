@@ -11,7 +11,7 @@
 * LAPACK
 * Python 3.8 or higher with numpy, mpi4py, netCDF4
 
-Instead of manually installing these different components on your system, it is often easier to install all at once using Anaconda. This has the additional benefit of making sure all packages are compatible. This is discussed in the following section. If you do decide to manually set up your system, you can skip most of the steps below, and start with ```bash ./install```.
+Instead of manually installing these different components on your system, it is often easier to install all at once using Anaconda. This has the additional benefit of guaranteeing all packages are compatible. This is discussed in the following section. If you do decide to manually set up your system, you can skip most of the steps below, and start with ```bash ./install```.
 
 ## Using conda
 
