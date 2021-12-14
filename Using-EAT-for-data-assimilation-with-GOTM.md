@@ -194,25 +194,26 @@ from typing import Mapping, Any
 import datetime
 import numpy
 import eatpy.shared
+
 class TestPlugin(eatpy.shared.Plugin):
     def initialize(self, variables: Mapping[str, Any], ensemble_size: int):
-        print('The model state consists of the following variables: {}'.format(', '.join(variables)))
+        self.logger.info('The model state consists of the following variables: {}'.format(', '.join(variables)))
         self.temp_start = variables['temp']['start']
         self.temp_stop = self.temp_start + variables['temp']['length']
 
     def before_analysis(self, time: datetime.datetime, state: numpy.ndarray, iobs: numpy.ndarray, obs: numpy.ndarray, filter: eatpy.shared.Filter):
         temp = state[:, self.temp_start:self.temp_stop]  # note: the first axis is for the ensemble members
         sd = numpy.std(temp, axis=0)
-        print('{} before analysis:'.format(time))
-        print('  Temperature range: {} - {}'.format(temp.min(), temp.max()))
-        print('  Temperature s.d. across the ensemble: {} - {}'.format(sd.min(), sd.max()))
+        self.logger.info('{} before analysis:'.format(time))
+        self.logger.info('  Temperature range: {} - {}'.format(temp.min(), temp.max()))
+        self.logger.info('  Temperature s.d. across the ensemble: {} - {}'.format(sd.min(), sd.max()))
 
     def after_analysis(self, state: numpy.ndarray):
         temp = state[:, self.temp_start:self.temp_stop]  # note: the first axis is for the ensemble members
         sd = numpy.std(temp, axis=0)
-        print('after analysis:')
-        print('  Temperature range: {} - {}'.format(temp.min(), temp.max()))
-        print('  Temperature s.d. across the ensemble: {} - {}'.format(sd.min(), sd.max()))
+        self.logger.info('after analysis:')
+        self.logger.info('  Temperature range: {} - {}'.format(temp.min(), temp.max()))
+        self.logger.info('  Temperature s.d. across the ensemble: {} - {}'.format(sd.min(), sd.max()))
 ```
 
 The above methods in short:
