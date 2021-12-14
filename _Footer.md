@@ -1,1 +1,1 @@
-![logo]([https://github.com/BoldingBruggeman/eat/blob/main/img/BB1.png])EAT is released under [GPL v2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
+![logo](https://github.com/BoldingBruggeman/eat/blob/main/img/BB1.png)
