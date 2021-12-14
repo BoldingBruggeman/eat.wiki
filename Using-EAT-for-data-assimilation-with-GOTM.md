@@ -150,7 +150,7 @@ When you perform data assimilation, the set of observations to use is set via co
 -o temp[-1] cci_sst.dat
 ```
 
-Note that in this case, the variable `temp` is followed by a depth index (`[-1]`). As usual in Python, negative indices count down from the end of the array. Thus `-1` specifies the last depth index. Since GOTM orders is depth axis from bottom to surface, this indicates the value of `temp` closest to the surface - i.e., the sea surface temperature. Note that because of this depth indexing, the `cci_sst.dat` file is expected to be _depth-independent_.
+Note that in this case, the variable `temp` is followed by a depth index (`[-1]`). As usual in Python, negative indices count down from the end of the array. Thus `-1` specifies the last depth index. Since GOTM orders is depth axis from bottom to surface, this indicates the value of `temp` closest to the surface - i.e., the sea surface temperature. Note that because of this depth indexing, the `cci_sst.dat` file is expected to be [_depth-independent_](#depth-independent-variables).
 
 ## Additional options
 
