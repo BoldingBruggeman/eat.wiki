@@ -93,8 +93,8 @@ Ensemble members can differ in their initial state, which is set via GOTM's rest
    !verbosity=2048 ! silent=64, fatal=128, error=256, warn=512, info=1024, debug=2048
    !all model members are verbose
    !all_verbose=.true. ! default is .false.
-   !shared_gotm_yaml=.false. ! default is true
-   shared_restart_file=.false. ! default is true
+   shared_gotm_yaml=.true.
+   shared_restart_file=.true.
 /
 ```
 
