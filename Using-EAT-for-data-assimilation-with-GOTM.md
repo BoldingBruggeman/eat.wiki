@@ -31,7 +31,7 @@ Now obtain the repository with setups and scripts:
 
 ```
 git clone --recursive https://github.com/BoldingBruggeman/eat.git
-cd seamless-notebooks
+cd eat
 conda env create -f environment.yml
 conda activate eat
 bash ./install
