@@ -39,7 +39,7 @@ bash ./install
 
 Note that the above will compile EAT with GOTM and FABM in their default configuration.
 If you want to customize this, e.g., by including external codebases with additional biogeochemical models in FABM,
-you can specify additional arguments to cmake by editing `install`. Typically you would change [the line with `cmake ${REPO_DIR}`](blob/c8f893ad7aa60cc75d16c1867b0d75ac583113b8/install#L10),
+you can specify additional arguments to cmake by editing [`install`](https://github.com/BoldingBruggeman/eat/blob/main/install). Typically you would change [the line with `cmake ${REPO_DIR}`](../blob/c8f893ad7aa60cc75d16c1867b0d75ac583113b8/install#L10),
 to something like:
 
 `cmake ${REPO_DIR} -DFABM_INSTITUTES="<NAME1>;<NAME2>;..." -DFABM_<NAME1>_BASE=<DIR1> -DFABM_<NAME2>_BASE=<DIR1> ...`
