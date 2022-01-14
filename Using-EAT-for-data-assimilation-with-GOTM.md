@@ -102,9 +102,11 @@ This file must be inside your GOTM setup directory and be named `eat_gotm.nml`.
 
 In the above, `shared_gotm_yaml` specifies whether all ensemble members share the same configuration (`gotm.yaml`), whereas `shared_restart_file` specifies whether all ensemble members share the same initial state. If you set `shared_gotm_yaml` to `.false.`, GOTM will looks for one configuration file per ensemble member; these need to be named `gotm_<NNNN>.yaml`, where `<NNNN>` is `0001` for the first ensemble member, `0002` for the second, etc. If you set `shared_restart_file` to `.false.`, GOTM will looks for one restart file per ensemble member; these need to be named `restart_<NNNN>.nc`, where `<NNNN>` is `0001` for the first ensemble member, `0002` for the second, etc.
 
+Note that if you want to use different restarts for the different ensemble members, GOTM needs to be configured to use restarts: set `restart/load` to `true` in `gotm.yaml`.
+
 ## Generating restart files
 
-If you want to use different initial states per ensemble member, you first need a restart file (`restart.nc`) for your stand-alone simulation. If you do not have this file yet, you can generate it by first running (part of) your setup with the normal GOTM executable. If you want the restart to reflect the model state at the very start, you should (temporarily!) set the stop time equal to the start time in `gotm.yaml` for the simulation in which you generate the restart file.
+If you want to use different initial states per ensemble member (`shared_restart_file=.false.` in `eat_gotm.nml`), you first need a restart file (`restart.nc`) for your stand-alone simulation. If you do not have this file yet, you can generate it by first running (part of) your setup with the normal GOTM executable. If you want the restart to reflect the model state at the very start, you should (temporarily!) set the stop time equal to the start time in `gotm.yaml` for the simulation in which you generate the restart file.
 
 After you have the initial restart file, you can generate perturbation versions of it for each ensemble member. There are many different ways this could be done. EAT contains a simple example in which independent scale factor are applied to every variable that is part of the model state (and at every depth, for depth-explicit variables). These scale factors are drawn from a log-normal distribution. To try this, use [the `eatpy-gotm-gen` tool](https://github.com/BoldingBruggeman/eat/blob/main/eatpy/gotm/generate_ensemble.py), like this:
 
