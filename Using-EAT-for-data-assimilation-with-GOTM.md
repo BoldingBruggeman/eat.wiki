@@ -197,19 +197,19 @@ import numpy
 import eatpy.filter
 
 class Cvt(eatpy.filter.CvtHandler):
-    def cvt(self, v_p: numpy.ndarray, Vv_p: numpy.ndarray):
+    def cvt(self, iter: int, v_p: numpy.ndarray, Vv_p: numpy.ndarray):
         """Forward covariance transformation for parameterized 3D-Var"""
         numpy.matmul(Vmat_p, v_p, out=Vv_p)
 
-    def cvt_adj(self, Vv_p: numpy.ndarray, v_p: numpy.ndarray):
+    def cvt_adj(self, iter: int, Vv_p: numpy.ndarray, v_p: numpy.ndarray):
         """Adjoint covariance transformation for parameterized 3D-Var"""
         numpy.matmul(Vmat_p.T, Vv_p, out=v_p)
 
-    def cvt_ens(self, ens_p: numpy.ndarray, v_p: numpy.ndarray, Vv_p: numpy.ndarray):
+    def cvt_ens(self, iter: int, ens_p: numpy.ndarray, v_p: numpy.ndarray, Vv_p: numpy.ndarray):
         """Forward covariance transformation for ensemble 3D-Var"""
         pass
 
-    def cvt_adj_ens(self, ens_p: numpy.ndarray, Vv_p: numpy.ndarray, v_p: numpy.ndarray):
+    def cvt_adj_ens(self, iter: int, ens_p: numpy.ndarray, Vv_p: numpy.ndarray, v_p: numpy.ndarray):
         """Adjoint covariance transformation for ensemble 3D-Var"""
         pass
 ```
