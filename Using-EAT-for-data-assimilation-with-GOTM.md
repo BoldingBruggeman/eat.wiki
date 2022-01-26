@@ -199,7 +199,7 @@ import eatpy.filter
 class Cvt(eatpy.filter.CvtHandler):
 
     def initialize(self, variables: Mapping[str, Any], ensemble_size: int):
-        # Here you might add routines that read the components of Vmat_p from file
+        # Here you might add routines that read the square root of the error covariance matrix (Vmat_p) from file
         self.Vmat_p = ...
 
     def cvt(self, iter: int, v_p: numpy.ndarray, Vv_p: numpy.ndarray):
