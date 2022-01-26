@@ -188,6 +188,29 @@ Currently the PDAF data assimilation method is configured in the file `eat_pdaf.
 /
 ```
 
+## 3DVar
+
+To use PDAF with 3D-Var, you need to provide custom routines for forward and adjoint covariance transformation (or their ensemble counterparts). This is done through a plugin, implemented in a stand-alone Python file with the following template:
+
+```python
+import numpy
+import eatpy.filter
+
+class Cvt(eatpy.filter.CvtHandler):
+    def cvt(self, v_p: numpy.ndarray, Vv_p: numpy.ndarray):
+        """Forward covariance transformation for parameterized 3D-Var)"""
+        pass
+    def cvt_adj(self, Vv_p: numpy.ndarray, v_p: numpy.ndarray):
+        """Adjoint covariance transformation for parameterized 3D-Var)"""
+        pass
+    def cvt_ens(self, ens_p: numpy.ndarray, v_p: numpy.ndarray, Vv_p: numpy.ndarray):
+        """Forward covariance transformation for ensemble 3D-Var)"""
+        pass
+    def cvt_adj_ens(self, ens_p: numpy.ndarray, Vv_p: numpy.ndarray, v_p: numpy.ndarray):
+        """Adjoint covariance transformation for ensemble 3D-Var)"""
+        pass
+```
+
 # Plugging into the filter to add new functionality
 
 The observations and the model state come together in the filter component (`eatpy-filter`). This is therefore the natural place to insert new functionality, for instance, applying transforms to selected variables (log, logit, etc.), saving or analyzing the model state before and after the data assimilation step, or preventing selected model variables from being changed by the filter. This is possible through **plugins**.
