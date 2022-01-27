@@ -202,19 +202,19 @@ class Cvt(eatpy.filter.CvtHandler):
         # Here you might add routines that read the square root of the error covariance matrix (Vmat_p) from file
         self.Vmat_p = ...
 
-    def cvt(self, iter: int, v_p: numpy.ndarray, Vv_p: numpy.ndarray):
+    def cvt(self, iter: int, v_p: numpy.ndarray) -> numpy.ndarray:
         """Forward covariance transformation for parameterized 3D-Var"""
-        numpy.matmul(self.Vmat_p, v_p, out=Vv_p)
+        return self.Vmat_p @ v_p
 
-    def cvt_adj(self, iter: int, Vv_p: numpy.ndarray, v_p: numpy.ndarray):
+    def cvt_adj(self, iter: int, Vv_p: numpy.ndarray) -> numpy.ndarray:
         """Adjoint covariance transformation for parameterized 3D-Var"""
-        numpy.matmul(self.Vmat_p.T, Vv_p, out=v_p)
+        return self.Vmat_p.T @ Vv_p
 
-    def cvt_ens(self, iter: int, ens_p: numpy.ndarray, v_p: numpy.ndarray, Vv_p: numpy.ndarray):
+    def cvt_ens(self, iter: int, ens_p: numpy.ndarray, v_p: numpy.ndarray) -> numpy.ndarray:
         """Forward covariance transformation for ensemble 3D-Var"""
         pass
 
-    def cvt_adj_ens(self, iter: int, ens_p: numpy.ndarray, Vv_p: numpy.ndarray, v_p: numpy.ndarray):
+    def cvt_adj_ens(self, iter: int, ens_p: numpy.ndarray, Vv_p: numpy.ndarray) -> numpy.ndarray:
         """Adjoint covariance transformation for ensemble 3D-Var"""
         pass
 ```
