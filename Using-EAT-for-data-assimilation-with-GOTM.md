@@ -213,8 +213,8 @@ class Cvt(eatpy.filter.CvtHandler):
     def cvt_ens(self, iter: int, state: numpy.ndarray, v_p: numpy.ndarray) -> numpy.ndarray:
         """Forward covariance transformation for ensemble 3D-Var"""
         if iter == 1:
-            Vcv_p = ens_p.mean(axis=0)
-            self.Vmat_ens_p = numpy.repeat((ens_p - Vcv_p) / numpy.sqrt(v_p.size - 1), mcols_cvec_ens, axis=0)
+            Vcv_p = state.mean(axis=0)
+            self.Vmat_ens_p = numpy.repeat((state - Vcv_p) / numpy.sqrt(v_p.size - 1), mcols_cvec_ens, axis=0)
         return self.Vmat_ens_p @ v_p
 
     def cvt_adj_ens(self, iter: int, state: numpy.ndarray, Vv_p: numpy.ndarray) -> numpy.ndarray:
