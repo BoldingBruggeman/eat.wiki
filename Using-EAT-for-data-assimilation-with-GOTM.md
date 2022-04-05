@@ -287,3 +287,32 @@ EAT already includes two plug-ins:
 * [`eatpy.output.NetCDF`](../blob/main/eatpy/output.py) writes the forecast and analysis states for all ensemble members to NetCDF. It can be specified on the command line with `--plugin "eatpy.output.NetCDF(<FILEPATH>)"`, where `<FILEPATH>` is the location of the NetCDF file that you want to save the states to (the file name, with optionally a directory prefixed). As this a commonly used feature, there is a quicker way to specify this on the command line: `--output <FILEPATH>` or `-o <FILEPATH>`.
 * [`eatpy.transform.Log`](../blob/main/eatpy/transform.py) log-transforms one or more model variables, and any associated observations, before they are presented to the PDAF filter algorithm. The reverse transform is then applied to the updated state returned by the filter, so that the model always sees the untransformed values. It can be specified on the command line with `--plugin "eatpy.transform.Log(<VARIABLE1>[, <VARIABLE2>[, ...]])"`, where `<VARIABLE1>`, `<VARIABLE2>` etc. are the names of model variables you want to transform.
 * [`eatpy.plugins.Select`](../blob/main/eatpy/plugins/select.py) selects a subset of state variables that will be updated by the data assimilation step. You can either name the variables to include (in which case all variables are excluded by default), or the variables to exclude (in which case all variables are included by default). The former is done with `--plugin "eatpy.plugins.Select(include=('<VARIABLE1>', '<VARIABLE1>', ...))"`, the latter with `--plugin "eatpy.plugins.Select(exclude=('<VARIABLE1>', '<VARIABLE1>', ...))"`. You can also use wildcards, e.g., `--plugin "eatpy.plugins.Select(include='P?_*')"`.
+
+You can use these examples to develop custom functionality. For instance, a plugin that limits the state update to a subset of variables, and log-transforms some of those, could look like:
+
+```
+from typing import Mapping, Any
+import eatpy.shared
+import numpy
+
+class MyPlugin(eatpy.shared.Plugin):
+    def initialize(self, variables: Mapping[str, Any], ensemble_size: int):
+        self.slices = []
+        for name in list(variables):
+            if name not in ['temp', 'salt', 'P1_chl', 'P2_chl', 'P3_chl', 'P4_chl']:
+                del variables[name]
+            elif name in ['P1_chl', 'P2_chl', 'P3_chl', 'P4_chl']:
+                info = variables[name]
+                self.slices.append((info['start'], info['start'] + info['length']))
+
+    def before_analysis(self, time: datetime.datetime, state: numpy.ndarray, iobs: numpy.ndarray, obs: numpy.ndarray, filter: eatpy.shared.Filter):
+        for start, stop in self.slices:
+            affected_obs = numpy.logical_and(iobs > start, iobs <= stop)  # note: iobs uses 1-based indices!
+            if affected_obs.any():
+                obs[affected_obs] = numpy.log10(obs[affected_obs])
+            state[:, start:stop] = numpy.log10(state[:, start:stop])
+
+    def after_analysis(self, state: numpy.ndarray):
+        for start, stop in self.slices:
+            state[:, start:stop] = 10. ** state[:, start:stop]
+```
