@@ -295,13 +295,19 @@ from typing import Mapping, Any
 import eatpy.shared
 import numpy
 
+# state variables that the DA scheme is allowed to manipulate
+kept_vars = ['temp', 'salt', 'P1_chl', 'P2_chl', 'P3_chl', 'P4_chl']
+
+# state variables that need to be log-transformed
+logtransformed_vars = ['P1_chl', 'P2_chl', 'P3_chl', 'P4_chl']
+
 class MyPlugin(eatpy.shared.Plugin):
     def initialize(self, variables: Mapping[str, Any], ensemble_size: int):
         self.logvars = []
         for name in list(variables):
-            if name not in ['temp', 'salt', 'P1_chl', 'P2_chl', 'P3_chl', 'P4_chl']:
+            if name not in kept_vars:
                 del variables[name]
-            elif name in ['P1_chl', 'P2_chl', 'P3_chl', 'P4_chl']:
+            elif name in logtransformed_vars:
                 self.logvars.append(variables[name])
 
     def before_analysis(self, time: datetime.datetime, state: numpy.ndarray, iobs: numpy.ndarray, obs: numpy.ndarray, filter: eatpy.shared.Filter):
