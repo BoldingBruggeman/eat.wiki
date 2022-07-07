@@ -137,7 +137,9 @@ If you want to use different `gotm.yaml` configuration files per ensemble member
 eatpy-gotm-gen yaml gotm.yaml 100 -p surface/u10/scale_factor 0.1 -p surface/v10/scale_factor 0.1
 ```
 
-This uses `gotm.yaml as master and from that generates 100 different files, one per ensemble member (`gotm_<NNNN>.yaml`). Each parameter specified with `-p` wiht be scaled with a factor drawn from a log-normal probability distribution. The standard deviation of this distribution is specified by the second part of the `-p` argument; in the above that s.d. in 0.1 (ln units) for both parameters. The mean of the scale factor distribution is 0 in ln units; thus, the median scale factor is 1, and the median for each parameter is equal to the original value in `gotm.yaml`. To use other distributions, you could customize [`eatpy-gotm-gen`](https://github.com/BoldingBruggeman/eat/blob/main/eatpy/gotm/generate_ensemble.py).
+This uses `gotm.yaml` as master and from that generates 100 different files, one per ensemble member (`gotm_<NNNN>.yaml`). Each parameter specified with `-p` with be scaled with a factor drawn from a log-normal probability distribution. The standard deviation of this distribution is specified by the second part of the `-p` argument; in the above that s.d. in 0.1 (ln units) for both parameters. The mean of the scale factor distribution is 0 in ln units; thus, the median scale factor is 1, and the median for each parameter is equal to the original value in `gotm.yaml`. To use other distributions, you could customize [`eatpy-gotm-gen`](https://github.com/BoldingBruggeman/eat/blob/main/eatpy/gotm/generate_ensemble.py).
+
+Note that `eatpy-gotm-gen` can operate used on any yaml file. Thus, it an also be used to generate different `fabm.yaml` files per ensemble member.
 
 # Observations
 
