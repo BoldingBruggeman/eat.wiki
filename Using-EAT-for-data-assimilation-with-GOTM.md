@@ -258,23 +258,22 @@ import eatpy.shared
 
 class TestPlugin(eatpy.shared.Plugin):
     def initialize(self, variables: Mapping[str, Any], ensemble_size: int):
-        self.logger.info('The model state consists of the following variables: {}'.format(', '.join(variables)))
-        self.temp_start = variables['temp']['start']
-        self.temp_stop = self.temp_start + variables['temp']['length']
+        self.logger.info("The model state consists of the following variables: {}".format(", ".join(variables)))
+        self.temp = variables["temp"]
 
     def before_analysis(self, time: datetime.datetime, state: np.ndarray, iobs: np.ndarray, obs: np.ndarray, filter: eatpy.shared.Filter):
-        temp = state[:, self.temp_start:self.temp_stop]  # note: the first axis is for the ensemble members
-        sd = np.std(temp, axis=0)
-        self.logger.info('{} before analysis:'.format(time))
-        self.logger.info('  Temperature range: {} - {}'.format(temp.min(), temp.max()))
-        self.logger.info('  Temperature s.d. across the ensemble: {} - {}'.format(sd.min(), sd.max()))
+        temp = self.temp["data"]  # shape: nmember x nz
+        sd = np.std(self.temp["data"], axis=0)
+        self.logger.info("{} before analysis:".format(time))
+        self.logger.info("  Temperature range: {} - {}".format(temp.min(), temp.max()))
+        self.logger.info("  Temperature s.d. across the ensemble: {} - {}".format(sd.min(), sd.max()))
 
     def after_analysis(self, state: np.ndarray):
-        temp = state[:, self.temp_start:self.temp_stop]  # note: the first axis is for the ensemble members
+        temp = self.temp["data"]  # shape: nmember x nz
         sd = np.std(temp, axis=0)
-        self.logger.info('after analysis:')
-        self.logger.info('  Temperature range: {} - {}'.format(temp.min(), temp.max()))
-        self.logger.info('  Temperature s.d. across the ensemble: {} - {}'.format(sd.min(), sd.max()))
+        self.logger.info("after analysis:")
+        self.logger.info("  Temperature range: {} - {}".format(temp.min(), temp.max()))
+        self.logger.info("  Temperature s.d. across the ensemble: {} - {}".format(sd.min(), sd.max()))
 ```
 
 The above methods in short:
@@ -308,10 +307,10 @@ import eatpy.shared
 import numpy as np
 
 # state variables that the DA scheme is allowed to manipulate
-kept_vars = ['temp', 'salt', 'P1_chl', 'P2_chl', 'P3_chl', 'P4_chl']
+kept_vars = ["temp", "salt", "P1_chl", "P2_chl", "P3_chl", "P4_chl"]
 
 # state variables that need to be log-transformed
-logtransformed_vars = ['P1_chl', 'P2_chl', 'P3_chl', 'P4_chl']
+logtransformed_vars = ["P1_chl", "P2_chl", "P3_chl", "P4_chl"]
 
 class MyPlugin(eatpy.shared.Plugin):
     def initialize(self, variables: Mapping[str, Any], ensemble_size: int):
@@ -324,7 +323,7 @@ class MyPlugin(eatpy.shared.Plugin):
 
     def before_analysis(self, time: datetime.datetime, state: np.ndarray, iobs: np.ndarray, obs: np.ndarray, filter: eatpy.shared.Filter):
         for info in self.logvars:
-            start, stop = info['start'], info['stop']
+            start, stop = info["start"], info["stop"]
             affected_obs = (iobs >= start) & (iobs < stop)
             if affected_obs.any():
                 obs[affected_obs] = np.log10(obs[affected_obs])
