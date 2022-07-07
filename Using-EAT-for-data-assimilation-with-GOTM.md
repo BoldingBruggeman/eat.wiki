@@ -302,7 +302,7 @@ EAT already includes two plug-ins:
 
 You can use these examples to develop custom functionality. For instance, a plugin that limits the state update to a subset of variables, and log-transforms some of those, could look like:
 
-```
+```python
 from typing import Mapping, Any
 import eatpy.shared
 import numpy as np
