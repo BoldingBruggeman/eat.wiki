@@ -263,7 +263,7 @@ class TestPlugin(eatpy.shared.Plugin):
 
     def before_analysis(self, time: datetime.datetime, state: np.ndarray, iobs: np.ndarray, obs: np.ndarray, filter: eatpy.shared.Filter):
         temp = self.temp["data"]  # shape: nmember x nz
-        sd = np.std(self.temp["data"], axis=0)
+        sd = np.std(temp, axis=0)
         self.logger.info("{} before analysis:".format(time))
         self.logger.info("  Temperature range: {} - {}".format(temp.min(), temp.max()))
         self.logger.info("  Temperature s.d. across the ensemble: {} - {}".format(sd.min(), sd.max()))
