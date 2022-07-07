@@ -169,7 +169,7 @@ This could describe an observed temperature of 11.12 °C (s.d. 0.32 °C) at a de
 
 ## Specifying the set of observed variables
 
-When you perform data assimilation, the set of observations to use is set via command line arguments to `eatpy-gotm-obs`. Each observed variable is specified with a separate `--obs` argument (or `-o` in short), which must followed by the name of the variable as it is known to GOTM-FABM (the same name that would be used for that variable in GOTM's own NetCDF output), and then the path of the observation file. For instance:
+When you perform data assimilation, the set of observations to use is set via command line arguments to `eatpy-filter`. Each observed variable is specified with a separate `--obs` argument (or `-o` in short), which must followed by the name of the variable as it is known to GOTM-FABM (the same name that would be used for that variable in GOTM's own NetCDF output), and then the path of the observation file. For instance:
 
 ```
 -o temp[-1] cci_sst.dat
@@ -179,10 +179,10 @@ Note that in this case, the variable `temp` is followed by a depth index (`[-1]`
 
 ## Additional options
 
-You can direct the observation handler (`eatpy-gotm-obs`) to only use observations from a specific time period. This can be useful if your observation file contains a time series that extends beyond the time period covered by your GOTM setup, or if you want to include a period during the simulation in which the model runs freely, for instance, in forecast-only mode after a period of data assimilation. To configure this, you can specify `--start` and/or `--stop`:
+You can direct `eatpy-filter` to only use observations from a specific time period. This can be useful if your observation file contains a time series that extends beyond the time period covered by your GOTM setup, or if you want to include a period during the simulation in which the model runs freely, for instance, in forecast-only mode after a period of data assimilation. To configure this, you can specify `--start` and/or `--stop`:
 
 ```
-eatpy-gotm-obs --start "2016-01-01 12:00:00" --stop "2016-12-31 12:00:00"
+eatpy-filter --start "2016-01-01 12:00:00" --stop "2016-12-31 12:00:00" -o ...
 ```
 
 # The data assimilation method
