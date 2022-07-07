@@ -207,7 +207,7 @@ Currently the PDAF data assimilation method is configured in the file `eat_pdaf.
 To use PDAF with 3D-Var, you need to provide custom routines for forward and adjoint covariance transformation (or their ensemble counterparts). This is done through a [plugin](#plugging-into-the-filter-to-add-new-functionality), implemented in a stand-alone Python file with the following template:
 
 ```python
-import numpy
+import numpy as np
 import eatpy.filter
 
 class Cvt(eatpy.filter.CvtHandler):
@@ -216,22 +216,22 @@ class Cvt(eatpy.filter.CvtHandler):
         # Here you might add routines that read the square root of the error covariance matrix (Vmat_p) from file
         self.Vmat_p = ...
 
-    def cvt(self, iter: int, state: numpy.ndarray, v_p: numpy.ndarray) -> numpy.ndarray:
+    def cvt(self, iter: int, state: np.ndarray, v_p: np.ndarray) -> np.ndarray:
         """Forward covariance transformation for parameterized 3D-Var"""
         return self.Vmat_p @ v_p
 
-    def cvt_adj(self, iter: int, state: numpy.ndarray, Vv_p: numpy.ndarray) -> numpy.ndarray:
+    def cvt_adj(self, iter: int, state: np.ndarray, Vv_p: np.ndarray) -> np.ndarray:
         """Adjoint covariance transformation for parameterized 3D-Var"""
         return self.Vmat_p.T @ Vv_p
 
-    def cvt_ens(self, iter: int, state: numpy.ndarray, v_p: numpy.ndarray) -> numpy.ndarray:
+    def cvt_ens(self, iter: int, state: np.ndarray, v_p: np.ndarray) -> np.ndarray:
         """Forward covariance transformation for ensemble 3D-Var"""
         if iter == 1:
             Vcv_p = state.mean(axis=0)
-            self.Vmat_ens_p = numpy.repeat((state - Vcv_p) / numpy.sqrt(v_p.size - 1), mcols_cvec_ens, axis=0)
+            self.Vmat_ens_p = np.repeat((state - Vcv_p) / np.sqrt(v_p.size - 1), mcols_cvec_ens, axis=0)
         return self.Vmat_ens_p @ v_p
 
-    def cvt_adj_ens(self, iter: int, state: numpy.ndarray, Vv_p: numpy.ndarray) -> numpy.ndarray:
+    def cvt_adj_ens(self, iter: int, state: np.ndarray, Vv_p: np.ndarray) -> np.ndarray:
         """Adjoint covariance transformation for ensemble 3D-Var"""
         return self.Vmat_ens_p.T @ Vv_p
 ```
@@ -253,7 +253,7 @@ An example of a relatively simple plug-in that prints statistics of temperature 
 ```python
 from typing import Mapping, Any
 import datetime
-import numpy
+import numpy as np
 import eatpy.shared
 
 class TestPlugin(eatpy.shared.Plugin):
@@ -262,16 +262,16 @@ class TestPlugin(eatpy.shared.Plugin):
         self.temp_start = variables['temp']['start']
         self.temp_stop = self.temp_start + variables['temp']['length']
 
-    def before_analysis(self, time: datetime.datetime, state: numpy.ndarray, iobs: numpy.ndarray, obs: numpy.ndarray, filter: eatpy.shared.Filter):
+    def before_analysis(self, time: datetime.datetime, state: np.ndarray, iobs: np.ndarray, obs: np.ndarray, filter: eatpy.shared.Filter):
         temp = state[:, self.temp_start:self.temp_stop]  # note: the first axis is for the ensemble members
-        sd = numpy.std(temp, axis=0)
+        sd = np.std(temp, axis=0)
         self.logger.info('{} before analysis:'.format(time))
         self.logger.info('  Temperature range: {} - {}'.format(temp.min(), temp.max()))
         self.logger.info('  Temperature s.d. across the ensemble: {} - {}'.format(sd.min(), sd.max()))
 
-    def after_analysis(self, state: numpy.ndarray):
+    def after_analysis(self, state: np.ndarray):
         temp = state[:, self.temp_start:self.temp_stop]  # note: the first axis is for the ensemble members
-        sd = numpy.std(temp, axis=0)
+        sd = np.std(temp, axis=0)
         self.logger.info('after analysis:')
         self.logger.info('  Temperature range: {} - {}'.format(temp.min(), temp.max()))
         self.logger.info('  Temperature s.d. across the ensemble: {} - {}'.format(sd.min(), sd.max()))
@@ -305,7 +305,7 @@ You can use these examples to develop custom functionality. For instance, a plug
 ```
 from typing import Mapping, Any
 import eatpy.shared
-import numpy
+import numpy as np
 
 # state variables that the DA scheme is allowed to manipulate
 kept_vars = ['temp', 'salt', 'P1_chl', 'P2_chl', 'P3_chl', 'P4_chl']
@@ -322,15 +322,15 @@ class MyPlugin(eatpy.shared.Plugin):
             elif name in logtransformed_vars:
                 self.logvars.append(variables[name])
 
-    def before_analysis(self, time: datetime.datetime, state: numpy.ndarray, iobs: numpy.ndarray, obs: numpy.ndarray, filter: eatpy.shared.Filter):
+    def before_analysis(self, time: datetime.datetime, state: np.ndarray, iobs: np.ndarray, obs: np.ndarray, filter: eatpy.shared.Filter):
         for info in self.logvars:
             start, stop = info['start'], info['stop']
-            affected_obs = numpy.logical_and(iobs > start, iobs <= stop)  # note: iobs uses 1-based indices!
+            affected_obs = (iobs >= start) & (iobs < stop)
             if affected_obs.any():
-                obs[affected_obs] = numpy.log10(obs[affected_obs])
-            state[:, start:stop] = numpy.log10(state[:, start:stop])
+                obs[affected_obs] = np.log10(obs[affected_obs])
+            state[:, start:stop] = np.log10(state[:, start:stop])
 
-    def after_analysis(self, state: numpy.ndarray):
+    def after_analysis(self, state: np.ndarray):
         for info in self.logvars:
             start, stop = info['start'], info['stop']
             state[:, start:stop] = 10. ** state[:, start:stop]
