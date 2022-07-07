@@ -115,19 +115,29 @@ Note that if you want to use different restarts for the different ensemble membe
 
 If you want different ensemble members to use different biogeochemical parameterizations, this can be achieved by pointing each member to a different FABM configuration file (by default they all use `fabm.yaml`). The path to the FABM configuration file can be set in `gotm.yaml`, as variable `yaml_file` under section `fabm`. Thus, you will need to set `shared_gotm_yaml` to `.false.` and have a `gotm_<NNNN>.yaml` file in place for each member as described above. In each `gotm_<NNNN>.yaml` file, you then set `fabm/yaml_file` to a member-specific value, e.g., `fabm_<NNNN>.yaml`.
 
-## Generating restart files
+## Generating restart files per ensemble member
 
 If you want to use different initial states per ensemble member (`shared_restart_file=.false.` in `eat_gotm.nml`), you first need a restart file (`restart.nc`) for your stand-alone simulation. If you do not have this file yet, you can generate it by first running (part of) your setup with the normal GOTM executable. If you want the restart to reflect the model state at the very start, you should (temporarily!) set the stop time equal to the start time in `gotm.yaml` for the simulation in which you generate the restart file.
 
 After you have the initial restart file, you can generate perturbation versions of it for each ensemble member. There are many different ways this could be done. EAT contains a simple example in which independent scale factors are applied to every variable that is part of the model state (and at every depth, for depth-explicit variables). These scale factors are drawn from a log-normal distribution. To try this, use [the `eatpy-gotm-gen` tool](https://github.com/BoldingBruggeman/eat/blob/main/eatpy/gotm/generate_ensemble.py), like this:
 
 ```
-eatpy-gotm-gen restart.nc <N> --exclude z --exclude zi --exclude h
+eatpy-gotm-gen restart restart.nc <N> --exclude z --exclude zi --exclude h
 ```
 
 In the above, `<N>` specifies the number of ensemble members, which would be 10 for the example above. `--exclude` (or `-e`) specifies variables that should not be perturbed. Typically you will want to do this for variables associated GOTM's vertical coordinate, that is, `z`, `zi` and `h` as in the above.
 
 **WARNING:**  upon completion, GOTM simulations overwrite the initial restart file(s) with the state of the model at the end of the simulation! Thus, you typically want to store your restart files separately, for instance in a subdirectory within your GOTM setup. You then copy these to your setup directory every time you want to start a simulation.
+
+## Generating yaml configuration files per ensemble member
+
+If you want to use different `gotm.yaml` configuration files per ensemble member (`shared_gotm_yaml=.false.` in `eat_gotm.nml`), you can generate these from a master `gotm.yaml` file. The value of selected parameters can then be drawn from some probability distribution. The [`eatpy-gotm-gen` tool](https://github.com/BoldingBruggeman/eat/blob/main/eatpy/gotm/generate_ensemble.py) can do this for you. For instance:
+
+```
+eatpy-gotm-gen yaml gotm.yaml 100 -p surface/u10/scale_factor 0.1 -p surface/v10/scale_factor 0.1
+```
+
+This uses `gotm.yaml as master and from that generates 100 different files, one per ensemble member (`gotm_<NNNN>.yaml`). Each parameter specified with `-p` wiht be scaled with a factor drawn from a log-normal probability distribution. The standard deviation of this distribution is specified by the second part of the `-p` argument; in the above that s.d. in 0.1 (ln units) for both parameters. The mean of the scale factor distribution is 0 in ln units; thus, the median scale factor is 1, and the median for each parameter is equal to the original value in `gotm.yaml`. To use other distributions, you could customize [`eatpy-gotm-gen`](https://github.com/BoldingBruggeman/eat/blob/main/eatpy/gotm/generate_ensemble.py).
 
 # Observations
 
