@@ -51,7 +51,7 @@ If required, you can also point EAT to use another FABM codebase by adding `-DFA
 To update this repository *including its submodules (PDAF, GOTM)*, make sure you are in the `eat` directory and execute:
 
 ```
-git pull --recurse-submodules
+git pull
 git submodule update --init --recursive
 conda env update -f environment.yml
 conda activate eat
