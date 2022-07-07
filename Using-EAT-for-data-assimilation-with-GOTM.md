@@ -328,10 +328,9 @@ class MyPlugin(eatpy.shared.Plugin):
             affected_obs = (iobs >= start) & (iobs < stop)
             if affected_obs.any():
                 obs[affected_obs] = np.log10(obs[affected_obs])
-            state[:, start:stop] = np.log10(state[:, start:stop])
+            info["data"][...] = np.log10(info["data"])
 
     def after_analysis(self, state: np.ndarray):
         for info in self.logvars:
-            start, stop = info['start'], info['stop']
-            state[:, start:stop] = 10. ** state[:, start:stop]
+            info["data"][...] = 10. ** info["data"]
 ```
