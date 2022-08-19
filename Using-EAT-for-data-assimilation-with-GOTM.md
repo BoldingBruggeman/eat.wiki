@@ -321,7 +321,7 @@ class MyPlugin(eatpy.shared.Plugin):
             elif name in logtransformed_vars:
                 self.logvars.append(variables[name])
 
-    def before_analysis(self, time: datetime.datetime, state: np.ndarray, iobs: np.ndarray, obs: np.ndarray, filter: eatpy.shared.Filter):
+    def before_analysis(self, time: datetime.datetime, state: np.ndarray, iobs: np.ndarray, obs: np.ndarray, obs_sds: np.ndarray, filter: eatpy.shared.Filter):
         for info in self.logvars:
             start, stop = info["start"], info["stop"]
             affected_obs = (iobs >= start) & (iobs < stop)
