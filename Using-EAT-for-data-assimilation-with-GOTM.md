@@ -256,7 +256,7 @@ class Cvt(eatpy.filter.CvtHandler):
            state vector increment with shape (nstate,)
         """
         if iter == 1:
-            # Unbiased ensemble-based estimator of the square root of background covariance matrix
+            # Unbiased ensemble-based estimator of the square root of the background covariance matrix
             self.V_ens = (state - state.mean(axis=0)).T / np.sqrt(v.size - 1)
         return self.V_ens @ v
 
