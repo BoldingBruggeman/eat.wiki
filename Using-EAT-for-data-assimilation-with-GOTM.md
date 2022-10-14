@@ -213,7 +213,7 @@ import eatpy.filter
 class Cvt(eatpy.filter.CvtHandler):
 
     def initialize(self, variables: Mapping[str, Any], ensemble_size: int):
-        # Here you might add routines that read the square root of the background covariance matrix (V) from file
+        # Here you might add logic to read the square root of the background covariance matrix (V) from file
         self.V = ...
 
     def cvt(self, iter: int, state: np.ndarray, v: np.ndarray) -> np.ndarray:
