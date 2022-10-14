@@ -213,7 +213,7 @@ import eatpy.filter
 class Cvt(eatpy.filter.CvtHandler):
 
     def initialize(self, variables: Mapping[str, Any], ensemble_size: int):
-        # Here you might add routines that read the square root of the error covariance matrix (Vmat_p) from file
+        # Here you might add routines that read the square root of the background covariance matrix (Vmat_p) from file
         self.Vmat_p = ...
 
     def cvt(self, iter: int, state: np.ndarray, v_p: np.ndarray) -> np.ndarray:
@@ -256,7 +256,7 @@ class Cvt(eatpy.filter.CvtHandler):
            state vector increment with shape (nstate,)
         """
         if iter == 1:
-            # Unbiased ensemble-based estimator of the square root of error covariance matrix
+            # Unbiased ensemble-based estimator of the square root of background covariance matrix
             self.Vmat_ens_p = (state - state.mean(axis=0)).T / np.sqrt(v_p.size - 1)
         return self.Vmat_ens_p @ v_p
 
