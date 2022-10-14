@@ -228,7 +228,7 @@ class Cvt(eatpy.filter.CvtHandler):
         Returns:
            state vector increment with shape (nstate,)
         """
-        return v_p @ self.Vmat_p
+        return self.Vmat_p @ v_p
 
     def cvt_adj(self, iter: int, state: np.ndarray, Vv_p: np.ndarray) -> np.ndarray:
         """Adjoint covariance transformation for parameterized 3D-Var
@@ -241,7 +241,7 @@ class Cvt(eatpy.filter.CvtHandler):
         Returns:
            control vector with shape (dim_cvec,)
         """
-        return self.Vmat_p @ Vv_p
+        return self.Vmat_p.T @ Vv_p
 
     def cvt_ens(self, iter: int, state: np.ndarray, v_p: np.ndarray) -> np.ndarray:
         """Forward covariance transformation for ensemble 3D-Var
@@ -257,8 +257,8 @@ class Cvt(eatpy.filter.CvtHandler):
         """
         if iter == 1:
             # Approximate square root of error covariance matrix using the ensemble
-            self.Vmat_ens_p = (state - state.mean(axis=0)) / np.sqrt(v_p.size - 1)
-        return v_p @ self.Vmat_ens_p
+            self.Vmat_ens_p = (state - state.mean(axis=0)).T / np.sqrt(v_p.size - 1)
+        return self.Vmat_ens_p @ v_p
 
     def cvt_adj_ens(self, iter: int, state: np.ndarray, Vv_p: np.ndarray) -> np.ndarray:
         """Adjoint covariance transformation for ensemble 3D-Var
@@ -271,7 +271,7 @@ class Cvt(eatpy.filter.CvtHandler):
         Returns:
            control vector with shape (dim_cvec_ens,)
         """
-        return self.Vmat_ens_p @ Vv_p
+        return self.Vmat_ens_p.T @ Vv_p
 ```
 
 For more information on what these routines should do, see the PDAF documentation: [cvt](https://pdaf.awi.de/trac/wiki/U_cvt), [cvt_adj](https://pdaf.awi.de/trac/wiki/U_cvt_adj), [cvt_ens](https://pdaf.awi.de/trac/wiki/U_cvt_ens), [cvt_adj_ens](https://pdaf.awi.de/trac/wiki/U_cvt_adj_ens).
