@@ -250,7 +250,7 @@ class Cvt(eatpy.filter.CvtHandler):
            iter: iteration of optimization
            state: ensemble state matrix with shape (nensemble, nstate)
            v_p: control vector with shape (dim_cvec_ens,)
-              dim_cvec_ens defaults to nmember but can be overridden in eat_pdaf.nml
+              dim_cvec_ens defaults to nensemble but can be overridden in eat_pdaf.nml
 
         Returns:
            state vector increment with shape (nstate,)
