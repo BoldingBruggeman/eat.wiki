@@ -274,7 +274,7 @@ class Cvt(eatpy.filter.CvtHandler):
         return self.Vmat_ens_p @ Vv_p
 ```
 
-For more information on what these routines should do, see the PDAF documentation: [cvt](https://pdaf.awi.de/trac/wiki/U_cvt), [cvt_adj](https://pdaf.awi.de/trac/wiki/U_cvt_adj), [cvt_ens](https://pdaf.awi.de/trac/wiki/U_cvt_ens), [cvt_ens_adj](https://pdaf.awi.de/trac/wiki/U_cvt_ens_adj).
+For more information on what these routines should do, see the PDAF documentation: [cvt](https://pdaf.awi.de/trac/wiki/U_cvt), [cvt_adj](https://pdaf.awi.de/trac/wiki/U_cvt_adj), [cvt_ens](https://pdaf.awi.de/trac/wiki/U_cvt_ens), [cvt_adj_ens](https://pdaf.awi.de/trac/wiki/U_cvt_adj_ens).
 
 To make EAT use your plugin, you need to specify it on the command line when calling `eatpy-filter`:
 
