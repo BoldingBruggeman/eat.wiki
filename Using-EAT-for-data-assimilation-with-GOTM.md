@@ -217,23 +217,61 @@ class Cvt(eatpy.filter.CvtHandler):
         self.Vmat_p = ...
 
     def cvt(self, iter: int, state: np.ndarray, v_p: np.ndarray) -> np.ndarray:
-        """Forward covariance transformation for parameterized 3D-Var"""
-        return self.Vmat_p @ v_p
+        """Forward covariance transformation for parameterized 3D-Var
+
+        Args:
+           iter: iteration of optimization
+           state: state vector with shape (nstate,)
+           v_p: control vector with shape (dim_cvec,)
+              Note: dim_cvec is set in eat_pdaf.nml
+
+        Returns:
+           state vector increment with shape (nstate,)
+        """
+        return v_p @ self.Vmat_p
 
     def cvt_adj(self, iter: int, state: np.ndarray, Vv_p: np.ndarray) -> np.ndarray:
-        """Adjoint covariance transformation for parameterized 3D-Var"""
-        return self.Vmat_p.T @ Vv_p
+        """Adjoint covariance transformation for parameterized 3D-Var
+
+        Args:
+           iter: iteration of optimization
+           state: state vector with shape (nstate,)
+           v_p: state vector increment with shape (nstate,)
+
+        Returns:
+           control vector with shape (dim_cvec,)
+        """
+        return self.Vmat_p @ Vv_p
 
     def cvt_ens(self, iter: int, state: np.ndarray, v_p: np.ndarray) -> np.ndarray:
-        """Forward covariance transformation for ensemble 3D-Var"""
+        """Forward covariance transformation for ensemble 3D-Var
+
+        Args:
+           iter: iteration of optimization
+           state: ensemble state matrix with shape (nmember, nstate)
+           v_p: control vector with shape (dim_cvec_ens,)
+              dim_cvec_ens defaults to nmember but can be overridden in eat_pdaf.nml
+
+        Returns:
+           state vector increment with shape (nstate,)
+        """
         if iter == 1:
             Vcv_p = state.mean(axis=0)
             self.Vmat_ens_p = (state - Vcv_p) / np.sqrt(v_p.size - 1)
         return v_p @ self.Vmat_ens_p
 
     def cvt_adj_ens(self, iter: int, state: np.ndarray, Vv_p: np.ndarray) -> np.ndarray:
-        """Adjoint covariance transformation for ensemble 3D-Var"""
-        return self.Vmat_ens_p.T @ Vv_p
+        """Adjoint covariance transformation for ensemble 3D-Var
+
+        Args:
+           iter: iteration of optimization
+           state: ensemble state matrix with shape (nmember, nstate)
+           Vv_p: state vector increment with shape (nstate,)
+
+        Returns:
+           control vector with shape (dim_cvec_ens,)
+        """
+        return self.Vmat_ens_p @ Vv_p
 ```
 
 To make EAT use your plugin, you need to specify it on the command line when calling `eatpy-filter`:
