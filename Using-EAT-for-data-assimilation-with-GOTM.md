@@ -256,7 +256,7 @@ class Cvt(eatpy.filter.CvtHandler):
            state vector increment with shape (nstate,)
         """
         if iter == 1:
-            # Approximate square root of background covariance matrix using the ensemble
+            # Approximate square root of error covariance matrix using the ensemble
             self.Vmat_ens_p = (state - state.mean(axis=0)) / np.sqrt(v_p.size - 1)
         return v_p @ self.Vmat_ens_p
 
