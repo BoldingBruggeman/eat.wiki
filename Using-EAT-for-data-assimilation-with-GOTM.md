@@ -213,43 +213,43 @@ import eatpy.filter
 class Cvt(eatpy.filter.CvtHandler):
 
     def initialize(self, variables: Mapping[str, Any], ensemble_size: int):
-        # Here you might add routines that read the square root of the background covariance matrix (Vmat_p) from file
-        self.Vmat_p = ...
+        # Here you might add routines that read the square root of the background covariance matrix (V) from file
+        self.V = ...
 
-    def cvt(self, iter: int, state: np.ndarray, v_p: np.ndarray) -> np.ndarray:
+    def cvt(self, iter: int, state: np.ndarray, v: np.ndarray) -> np.ndarray:
         """Forward covariance transformation for parameterized 3D-Var
 
         Args:
            iter: iteration of the optimization (1 for the first)
            state: state vector with shape (nstate,)
-           v_p: control vector with shape (dim_cvec,)
+           v: control vector with shape (dim_cvec,)
               Note: dim_cvec is set in eat_pdaf.nml
 
         Returns:
            state vector increment with shape (nstate,)
         """
-        return self.Vmat_p @ v_p
+        return self.V @ v
 
-    def cvt_adj(self, iter: int, state: np.ndarray, Vv_p: np.ndarray) -> np.ndarray:
+    def cvt_adj(self, iter: int, state: np.ndarray, Vv: np.ndarray) -> np.ndarray:
         """Adjoint covariance transformation for parameterized 3D-Var
 
         Args:
            iter: iteration of the optimization (1 for the first)
            state: state vector with shape (nstate,)
-           v_p: state vector increment with shape (nstate,)
+           Vv: state vector increment with shape (nstate,)
 
         Returns:
            control vector with shape (dim_cvec,)
         """
-        return self.Vmat_p.T @ Vv_p
+        return self.V.T @ Vv
 
-    def cvt_ens(self, iter: int, state: np.ndarray, v_p: np.ndarray) -> np.ndarray:
+    def cvt_ens(self, iter: int, state: np.ndarray, v: np.ndarray) -> np.ndarray:
         """Forward covariance transformation for ensemble 3D-Var
 
         Args:
            iter: iteration of the optimization (1 for the first)
            state: ensemble state matrix with shape (nensemble, nstate)
-           v_p: control vector with shape (dim_cvec_ens,)
+           v: control vector with shape (dim_cvec_ens,)
               dim_cvec_ens defaults to nensemble but can be overridden in eat_pdaf.nml
 
         Returns:
@@ -257,21 +257,21 @@ class Cvt(eatpy.filter.CvtHandler):
         """
         if iter == 1:
             # Unbiased ensemble-based estimator of the square root of background covariance matrix
-            self.Vmat_ens_p = (state - state.mean(axis=0)).T / np.sqrt(v_p.size - 1)
-        return self.Vmat_ens_p @ v_p
+            self.V_ens = (state - state.mean(axis=0)).T / np.sqrt(v.size - 1)
+        return self.V_ens @ v
 
-    def cvt_adj_ens(self, iter: int, state: np.ndarray, Vv_p: np.ndarray) -> np.ndarray:
+    def cvt_adj_ens(self, iter: int, state: np.ndarray, Vv: np.ndarray) -> np.ndarray:
         """Adjoint covariance transformation for ensemble 3D-Var
 
         Args:
            iter: iteration of the optimization (1 for the first)
            state: ensemble state matrix with shape (nensemble, nstate)
-           Vv_p: state vector increment with shape (nstate,)
+           Vv: state vector increment with shape (nstate,)
 
         Returns:
            control vector with shape (dim_cvec_ens,)
         """
-        return self.Vmat_ens_p.T @ Vv_p
+        return self.V_ens.T @ Vv
 ```
 
 For more information on what these routines should do, see the PDAF documentation: [cvt](https://pdaf.awi.de/trac/wiki/U_cvt), [cvt_adj](https://pdaf.awi.de/trac/wiki/U_cvt_adj), [cvt_ens](https://pdaf.awi.de/trac/wiki/U_cvt_ens), [cvt_adj_ens](https://pdaf.awi.de/trac/wiki/U_cvt_adj_ens).
