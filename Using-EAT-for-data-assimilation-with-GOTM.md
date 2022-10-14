@@ -207,6 +207,7 @@ Currently the PDAF data assimilation method is configured in the file `eat_pdaf.
 To use PDAF with 3D-Var, you need to provide custom routines for forward and adjoint covariance transformation (or their ensemble counterparts). This is done through a [plugin](#plugging-into-the-filter-to-add-new-functionality), implemented in a stand-alone Python file with the following template:
 
 ```python
+from typing import Mapping, Any
 import numpy as np
 import eatpy.filter
 
