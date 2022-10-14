@@ -220,7 +220,7 @@ class Cvt(eatpy.filter.CvtHandler):
         """Forward covariance transformation for parameterized 3D-Var
 
         Args:
-           iter: iteration of optimization
+           iter: iteration of the optimization (1 for the first)
            state: state vector with shape (nstate,)
            v_p: control vector with shape (dim_cvec,)
               Note: dim_cvec is set in eat_pdaf.nml
@@ -234,7 +234,7 @@ class Cvt(eatpy.filter.CvtHandler):
         """Adjoint covariance transformation for parameterized 3D-Var
 
         Args:
-           iter: iteration of optimization
+           iter: iteration of the optimization (1 for the first)
            state: state vector with shape (nstate,)
            v_p: state vector increment with shape (nstate,)
 
@@ -247,7 +247,7 @@ class Cvt(eatpy.filter.CvtHandler):
         """Forward covariance transformation for ensemble 3D-Var
 
         Args:
-           iter: iteration of optimization
+           iter: iteration of the optimization (1 for the first)
            state: ensemble state matrix with shape (nensemble, nstate)
            v_p: control vector with shape (dim_cvec_ens,)
               dim_cvec_ens defaults to nensemble but can be overridden in eat_pdaf.nml
@@ -264,7 +264,7 @@ class Cvt(eatpy.filter.CvtHandler):
         """Adjoint covariance transformation for ensemble 3D-Var
 
         Args:
-           iter: iteration of optimization
+           iter: iteration of the optimization (1 for the first)
            state: ensemble state matrix with shape (nensemble, nstate)
            Vv_p: state vector increment with shape (nstate,)
 
