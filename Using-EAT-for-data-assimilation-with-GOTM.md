@@ -66,7 +66,7 @@ To begin, you need a working GOTM setup and [observations that you would like to
 
 If you have used conda to set up EAT, always start with activating the EAT Python environment: `conda activate eat`.
 
-EAT is MPI-based and uses separate processes for observation handling, the data assimilation filter, and the ensemble members that perform the model simulation. You start all of these at once with the `mpiexec` command: 
+EAT is MPI-based and uses separate processes for observation handling plus data assimilation ("eatpy-filter") and for the individual ensemble members that perform the model simulation. You start all of these at once with the `mpiexec` command: 
 
 ```
 mpiexec -n 1 eatpy-filter --start "2016-01-01 12:00:00" --stop "2019-12-31 12:00:00" -o temp[-1] cci_sst.dat : -n 10 eat_model_gotm
