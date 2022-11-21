@@ -195,11 +195,46 @@ The PDAF data assimilation method is configured in the file `eat_pdaf.nml`, whic
    !verbosity=2048 ! silent=64, fatal=128, error=256, warn=512, info=1024, debug=2048
 /
 
-! nml_config_pdaf: PDAF configuration
+! *** PDAF configuration ***
 ! screen: write screen output (1) for output, (2) add timings
 ! filtertype: (1) SEIK, (2) EnKF, (3) LSEIK, (4) ETKF, (5) LETKF, (6) ESTKF,
 !     (7) LESTKF, (8) LEnKF, (9) NETF, (10) LNETF, (12) PF, (13) 3DVAR
-! subtype: specific to filtertype, see examples below
+! subtype: Subtype of filter algorithm, specific to filtertype:
+!   SEIK:
+!     (0) ensemble forecast; new formulation
+!     (1) ensemble forecast; old formulation
+!     (2) fixed error space basis
+!     (3) fixed state covariance matrix
+!     (4) SEIK with ensemble transformation
+!   LSEIK:
+!     (0) ensemble forecast;
+!     (2) fixed error space basis
+!     (3) fixed state covariance matrix
+!     (4) LSEIK with ensemble transformation
+!   ETKF:
+!     (0) ETKF using T-matrix like SEIK
+!     (1) ETKF following Hunt et al. (2007)
+!       There are no fixed basis/covariance cases, as
+!       these are equivalent to SEIK subtypes 2/3
+!   LETKF:
+!     (0) LETKF using T-matrix like SEIK
+!     (1) LETKF following Hunt et al. (2007)
+!       There are no fixed basis/covariance cases, as
+!       these are equivalent to LSEIK subtypes 2/3
+!   ESTKF:
+!     (0) standard ESTKF 
+!       There are no fixed basis/covariance cases, as
+!       these are equivalent to SEIK subtypes 2/3
+!   LESTKF:
+!     (0) standard LESTKF 
+!       There are no fixed basis/covariance cases, as
+!       these are equivalent to LSEIK subtypes 2/3
+!   LEnKF:
+!     (0) Standard form of EnKF with covariance localization
+!   NETF:
+!     (0) standard NETF 
+!   LNETF:
+!     (0) standard LNETF 
 ! type_trans: Type of ensemble transformation
 !   SEIK/LSEIK and ESTKF/LESTKF:
 !     (0) use deterministic omega
