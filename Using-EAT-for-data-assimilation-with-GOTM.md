@@ -195,80 +195,81 @@ The PDAF data assimilation method is configured in the file `eat_pdaf.nml`, whic
    !verbosity=2048 ! silent=64, fatal=128, error=256, warn=512, info=1024, debug=2048
 /
 
-! *** PDAF configuration ***
-! screen: write screen output (1) for output, (2) add timings
-! filtertype: (1) SEIK, (2) EnKF, (3) LSEIK, (4) ETKF, (5) LETKF, (6) ESTKF,
-!     (7) LESTKF, (8) LEnKF, (9) NETF, (10) LNETF, (12) PF, (13) 3DVAR
-! subtype: Subtype of filter algorithm, specific to filtertype:
-!   SEIK:
-!     (0) ensemble forecast; new formulation
-!     (1) ensemble forecast; old formulation
-!     (2) fixed error space basis
-!     (3) fixed state covariance matrix
-!     (4) SEIK with ensemble transformation
-!   LSEIK:
-!     (0) ensemble forecast;
-!     (2) fixed error space basis
-!     (3) fixed state covariance matrix
-!     (4) LSEIK with ensemble transformation
-!   ETKF:
-!     (0) ETKF using T-matrix like SEIK
-!     (1) ETKF following Hunt et al. (2007)
-!       There are no fixed basis/covariance cases, as
-!       these are equivalent to SEIK subtypes 2/3
-!   LETKF:
-!     (0) LETKF using T-matrix like SEIK
-!     (1) LETKF following Hunt et al. (2007)
-!       There are no fixed basis/covariance cases, as
-!       these are equivalent to LSEIK subtypes 2/3
-!   ESTKF:
-!     (0) standard ESTKF 
-!       There are no fixed basis/covariance cases, as
-!       these are equivalent to SEIK subtypes 2/3
-!   LESTKF:
-!     (0) standard LESTKF 
-!       There are no fixed basis/covariance cases, as
-!       these are equivalent to LSEIK subtypes 2/3
-!   LEnKF:
-!     (0) Standard form of EnKF with covariance localization
-!   NETF:
-!     (0) standard NETF 
-!   LNETF:
-!     (0) standard LNETF 
-! type_trans: Type of ensemble transformation
-!   SEIK/LSEIK and ESTKF/LESTKF:
-!     (0) use deterministic omega
-!     (1) use random orthonormal omega orthogonal to (1,...,1)^T
-!     (2) use product of (0) with random orthonormal matrix with
-!         eigenvector (1,...,1)^T
-!   ETKF/LETKF:
-!     (0) use deterministic symmetric transformation
-!     (2) use product of (0) with random orthonormal matrix with
-!         eigenvector (1,...,1)^T
-! type_forget: Type of forgetting factor in SEIK/LSEIK/ETKF/LETKF/ESTKF/LESTKF
-!   (0) fixed
-!   (1) global adaptive
-!   (2) local adaptive for LSEIK/LETKF/LESTKF
-! forget: Forgetting factor
-! dim_cvec: Dimension of control vector (parameterized part)
-! dim_cvec_ens: Dimension of control vector (ensemble part), by default equal to ensemble size
-! beta_3dvar: Hybrid weight for hybrid 3D-Var
-! type_opt: Type of optimizer
 &nml_config_pdaf
-   screen=1,
    filtertype=1,
    subtype=0
+   screen=1,
    type_trans=0
    type_forget=0
    forget=1.0
-   dim_cvec=-1,  ! This MUST be set if using parameterized 3DVAR (filtertype=13, subtype=0)
+   dim_cvec=-1,
    dim_cvec_ens=<ENSEMBLE_SIZE>,
    beta_3dvar=0.5
    type_opt=0
 /
 ```
 
-The `filtertype` and `subtype` together specify which filter is used. Currently the following have been tested:
+Namelist `nml_config_pdaf` specifies the PDAF configuration using the following settings:
+* `filtertype`: (1) SEIK, (2) EnKF, (3) LSEIK, (4) ETKF, (5) LETKF, (6) ESTKF,
+  (7) LESTKF, (8) LEnKF, (9) NETF, (10) LNETF, (12) PF, (13) 3DVAR
+* `subtype`: Subtype of filter algorithm, specific to filtertype:
+   * SEIK:
+     (0) ensemble forecast; new formulation
+     (1) ensemble forecast; old formulation
+     (2) fixed error space basis
+     (3) fixed state covariance matrix
+     (4) SEIK with ensemble transformation
+   * LSEIK:
+     (0) ensemble forecast;
+     (2) fixed error space basis
+     (3) fixed state covariance matrix
+     (4) LSEIK with ensemble transformation
+   * ETKF:
+     (0) ETKF using T-matrix like SEIK
+     (1) ETKF following Hunt et al. (2007)
+       There are no fixed basis/covariance cases, as
+       these are equivalent to SEIK subtypes 2/3
+   * LETKF:
+     (0) LETKF using T-matrix like SEIK
+     (1) LETKF following Hunt et al. (2007)
+       There are no fixed basis/covariance cases, as
+       these are equivalent to LSEIK subtypes 2/3
+   * ESTKF:
+     (0) standard ESTKF 
+       There are no fixed basis/covariance cases, as
+       these are equivalent to SEIK subtypes 2/3
+   * LESTKF:
+     (0) standard LESTKF 
+       There are no fixed basis/covariance cases, as
+       these are equivalent to LSEIK subtypes 2/3
+   * LEnKF:
+     (0) Standard form of EnKF with covariance localization
+   * NETF:
+     (0) standard NETF 
+   * LNETF:
+     (0) standard LNETF 
+* `screen`: write screen output (1) for output, (2) add timings
+* `type_trans`: Type of ensemble transformation
+   * SEIK/LSEIK and ESTKF/LESTKF:
+     (0) use deterministic omega
+     (1) use random orthonormal omega orthogonal to (1,...,1)^T
+     (2) use product of (0) with random orthonormal matrix with
+         eigenvector (1,...,1)^T
+   * ETKF/LETKF:
+     (0) use deterministic symmetric transformation
+     (2) use product of (0) with random orthonormal matrix with
+         eigenvector (1,...,1)^T
+* `type_forget`: Type of forgetting factor in SEIK/LSEIK/ETKF/LETKF/ESTKF/LESTKF
+   (0) fixed
+   (1) global adaptive
+   (2) local adaptive for LSEIK/LETKF/LESTKF
+* `forget`: Forgetting factor
+* `dim_cvec`: Dimension of control vector (parameterized part)
+* `dim_cvec_ens`: Dimension of control vector (ensemble part), by default equal to ensemble size
+* `beta_3dvar`: Hybrid weight for hybrid 3D-Var
+* `type_opt`: Type of optimizer
+
+Currently, the following `filtertype` and `subtype` combinations have been tested:
 
 * [Error Subspace Transform Kalman filter (ESTKF)](https://doi.org/10.1175/MWR-D-11-00102.1): `filtertype=6, subtype=0`
 * 3DVAR incremental with control variable transform: `filtertype=13, subtype=0`. Extra settings are required as described in the next section.
