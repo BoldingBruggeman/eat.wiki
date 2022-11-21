@@ -211,7 +211,7 @@ The PDAF data assimilation method is configured in the file `eat_pdaf.nml`, whic
 Namelist `nml_config_pdaf` specifies the PDAF configuration using the following settings:
 * `filtertype`: (1) SEIK, (2) EnKF, (3) LSEIK, (4) ETKF, (5) LETKF, (6) ESTKF,
   (7) LESTKF, (8) LEnKF, (9) NETF, (10) LNETF, (12) PF, (13) 3DVAR
-* `subtype`: Subtype of filter algorithm, specific to filtertype:
+* `subtype`: Subtype of filter algorithm, specific to `filtertype`:
    * SEIK:
      (0) ensemble forecast; new formulation
      (1) ensemble forecast; old formulation
@@ -269,9 +269,9 @@ Namelist `nml_config_pdaf` specifies the PDAF configuration using the following 
    (1) global adaptive
    (2) local adaptive for LSEIK/LETKF/LESTKF
 * `forget`: Forgetting factor
-* `dim_cvec`: Dimension of control vector (parameterized part)
-* `dim_cvec_ens`: Dimension of control vector (ensemble part), by default equal to ensemble size
-* `beta_3dvar`: Hybrid weight for hybrid 3D-Var
+* `dim_cvec`: Dimension of control vector (parameterized part) [only used for filtertype=13 with subtype=0,6,7]
+* `dim_cvec_ens`: Dimension of control vector (ensemble part), by default equal to ensemble size [only used for filtertype=13 with subtype=1,4,6,7]
+* `beta_3dvar`: Hybrid weight for hybrid 3DVAR [only used for filtertype=13 with subtype=6,7]
 * `type_opt`: Type of optimizer
 
 Currently, the following `filtertype` and `subtype` combinations have been tested:
