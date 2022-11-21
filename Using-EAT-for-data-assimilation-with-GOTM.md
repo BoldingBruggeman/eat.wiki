@@ -191,8 +191,7 @@ The PDAF data assimilation method is configured in the file `eat_pdaf.nml`, whic
 
 ```
 &nml_filter_pdaf
-   !default verbosity is info
-   !verbosity=2048 ! silent=64, fatal=128, error=256, warn=512, info=1024, debug=2048
+   verbosity=1024 ! silent=64, fatal=128, error=256, warn=512, info=1024, debug=2048
 /
 
 &nml_config_pdaf
@@ -248,6 +247,12 @@ Namelist `nml_config_pdaf` specifies the PDAF configuration using the following 
      (0) standard NETF 
    * LNETF:
      (0) standard LNETF 
+   * 3DVAR:
+     (0) 3DVAR incremental with control variable transform
+     (1) ensemble 3DVAR using LESTKF for ensemble transformation
+     (4) ensemble 3DVAR using ESTKF for ensemble transformation
+     (6) hybrid 3DVAR using LESTKF for ensemble transformation
+     (7) hybrid 3DVAR using ESTKF for ensemble transformation
 * `screen`: write screen output (1) for output, (2) add timings
 * `type_trans`: Type of ensemble transformation
    * SEIK/LSEIK and ESTKF/LESTKF:
