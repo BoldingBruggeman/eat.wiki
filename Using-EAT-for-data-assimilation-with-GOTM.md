@@ -187,7 +187,7 @@ eatpy-filter --start "2016-01-01 12:00:00" --stop "2016-12-31 12:00:00" -o ...
 
 # The data assimilation method
 
-Currently the PDAF data assimilation method is configured in the file `eat_pdaf.nml`, which _must_ be present in your GOTM setup directory. By default, this file contains:
+The PDAF data assimilation method is configured in the file `eat_pdaf.nml`, which _must_ be present in your GOTM setup directory. By default, this file contains:
 
 ```
 &nml_filter_pdaf
@@ -201,6 +201,13 @@ Currently the PDAF data assimilation method is configured in the file `eat_pdaf.
    subtype=0
 /
 ```
+
+The `filtertype` and `subtype` together specify which filter is used. Currently the following have been tested:
+
+* [Error Subspace Transform Kalman filter (ESTKF)](https://doi.org/10.1175/MWR-D-11-00102.1): `filtertype=6, subtype=0`
+* 3DVAR incremental with control variable transform: `filtertype=13, subtype=0`. Extra settings are required as described in the next section.
+* ensemble 3DVAR using ESTKF for ensemble transformation: `filtertype=13, subtype=4`. Extra settings are required as described in the next section.
+* hybrid 3DVAR using LESTKF for ensemble transformation: `filtertype=13, subtype=7`. Extra settings are required as described in the next section.
 
 ## 3DVar
 
