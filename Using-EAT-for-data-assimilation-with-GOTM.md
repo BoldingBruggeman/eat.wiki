@@ -195,10 +195,39 @@ The PDAF data assimilation method is configured in the file `eat_pdaf.nml`, whic
    !verbosity=2048 ! silent=64, fatal=128, error=256, warn=512, info=1024, debug=2048
 /
 
+! screen: write screen output (1) for output, (2) add timings
+! filtertype: 
+! subtype: 
+! type_trans: Type of ensemble transformation
+!   SEIK/LSEIK and ESTKF/LESTKF:
+!     (0) use deterministic omega
+!     (1) use random orthonormal omega orthogonal to (1,...,1)^T
+!     (2) use product of (0) with random orthonormal matrix with
+!         eigenvector (1,...,1)^T
+!   ETKF/LETKF:
+!     (0) use deterministic symmetric transformation
+!     (2) use product of (0) with random orthonormal matrix with
+!         eigenvector (1,...,1)^T
+! type_forget: Type of forgetting factor in SEIK/LSEIK/ETKF/LETKF/ESTKF/LESTKF
+!   (0) fixed
+!   (1) global adaptive
+!   (2) local adaptive for LSEIK/LETKF/LESTKF
+! forget: Forgetting factor
+! dim_cvec: Dimension of control vector (parameterized part)
+! dim_cvec_ens: Dimension of control vector (ensemble part), by default equal to ensemble size
+! beta_3dvar: Hybrid weight for hybrid 3D-Var
+! type_opt: Type of optimizer
 &nml_config_pdaf
    screen=1,
    filtertype=1,
    subtype=0
+   type_trans=0
+   type_forget=0
+   forget=1.0
+   dim_cvec=-1,  ! This MUST be set if using parameterized 3DVAR (filtertype=13, subtype=0)
+   dim_cvec_ens=<ENSEMBLE_SIZE>,
+   beta_3dvar=0.5
+   type_opt=0
 /
 ```
 
