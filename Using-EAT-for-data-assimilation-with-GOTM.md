@@ -195,9 +195,11 @@ The PDAF data assimilation method is configured in the file `eat_pdaf.nml`, whic
    !verbosity=2048 ! silent=64, fatal=128, error=256, warn=512, info=1024, debug=2048
 /
 
+! nml_config_pdaf: PDAF configuration
 ! screen: write screen output (1) for output, (2) add timings
-! filtertype: 
-! subtype: 
+! filtertype: (1) SEIK, (2) EnKF, (3) LSEIK, (4) ETKF, (5) LETKF, (6) ESTKF,
+!     (7) LESTKF, (8) LEnKF, (9) NETF, (10) LNETF, (12) PF, (13) 3DVAR
+! subtype: specific to filtertype, see examples below
 ! type_trans: Type of ensemble transformation
 !   SEIK/LSEIK and ESTKF/LESTKF:
 !     (0) use deterministic omega
