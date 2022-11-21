@@ -269,7 +269,7 @@ Namelist `nml_config_pdaf` specifies the PDAF configuration using the following 
    (1) global adaptive
    (2) local adaptive for LSEIK/LETKF/LESTKF
 * `forget`: Forgetting factor
-* `dim_cvec`: Dimension of control vector (parameterized part) [only used for `filtertype` 13 with `subtype` 0/6/7]
+* `dim_cvec`: Dimension of control vector (parameterized part). This *must* be provided for `filtertype` 13 with `subtype` 0/6/7.
 * `dim_cvec_ens`: Dimension of control vector (ensemble part), by default equal to ensemble size [only used for `filtertype` 13 with `subtype` 1/4/6/7]
 * `beta_3dvar`: Hybrid weight for hybrid 3DVAR [only used for `filtertype` 13 with `subtype` 6/7]
 * `type_opt`: Type of optimizer
