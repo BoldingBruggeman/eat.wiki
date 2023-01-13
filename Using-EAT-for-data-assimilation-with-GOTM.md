@@ -114,12 +114,12 @@ Ensemble members can differ in their initial state or in their configuration (ph
 
 ## Generating restart files per ensemble member
 
-If you want to use different initial states per ensemble member (`--separate_restart_file`), you first need a restart file (`restart.nc`) for your stand-alone simulation. If you do not have this file yet, you can generate it by first running `eat-gotm --generate_restart_file` from your GOTM setup directory.
+If you want to use different initial states per ensemble member (`--separate_restart_file`), you first need a restart file (`restart.nc`) for your stand-alone simulation. If you do not have this file yet, you can generate it by first running `eat-gotm --generate_restart_file` from your GOTM setup directory (note: no `mpiexec` is used; `eat-gotm` is run in serial).
 
 After you have the initial restart file, you can generate perturbations of it for each ensemble member. There are many different ways this could be done. EAT contains a simple example in which independent scale factors are applied to every variable that is part of the model state (and at every depth, for depth-explicit variables). These scale factors are drawn from a log-normal distribution. To try this, use [the `eatpy-gotm-gen` tool](https://github.com/BoldingBruggeman/eat/blob/main/eatpy/models/gotm_generate_ensemble.py), like this:
 
 ```
-eatpy-gotm-gen restart restart.nc <N> --exclude z --exclude zi --exclude h
+eat-gotm-gen restart restart.nc <N> --exclude z --exclude zi --exclude h
 ```
 
 In the above, `<N>` specifies the number of ensemble members, which would be 10 for the example above. `--exclude` (or `-e`) specifies variables that should not be perturbed. Typically you will want to do this for variables associated GOTM's vertical coordinate, that is, `z`, `zi` and `h` as in the above.
@@ -128,15 +128,15 @@ In the above, `<N>` specifies the number of ensemble members, which would be 10 
 
 ## Generating yaml configuration files per ensemble member
 
-If you want to use different `gotm.yaml` configuration files per ensemble member (`shared_gotm_yaml=.false.` in `eat_gotm.nml`), you can generate these from a master `gotm.yaml` file. The value of selected parameters can then be drawn from some probability distribution. The [`eatpy-gotm-gen` tool](https://github.com/BoldingBruggeman/eat/blob/main/eatpy/gotm/generate_ensemble.py) can do this for you. For instance:
+If you want to use different `gotm.yaml` configuration files per ensemble member (`--separate_gotm_yaml`), you can generate these from a master `gotm.yaml` file. The value of selected parameters can then be drawn from some probability distribution. The [`eat-gotm-gen` tool](https://github.com/BoldingBruggeman/eat/blob/main/eatpy/models/gotm_generate_ensemble.py) can do this for you. For instance:
 
 ```
-eatpy-gotm-gen yaml gotm.yaml 100 -p surface/u10/scale_factor 0.1 -p surface/v10/scale_factor 0.1
+eat-gotm-gen yaml gotm.yaml 100 -p surface/u10/scale_factor 0.1 -p surface/v10/scale_factor 0.1
 ```
 
-This uses `gotm.yaml` as master and from that generates 100 different files, one per ensemble member (`gotm_<NNNN>.yaml`). Each parameter specified with `-p` with be scaled with a factor drawn from a log-normal probability distribution. The standard deviation of this distribution is specified by the second part of the `-p` argument; in the above that s.d. is 0.1 (ln units) for both parameters. The mean of the scale factor distribution is 0 in ln units; thus, the median scale factor is 1, and the median for each parameter is equal to the original value in `gotm.yaml`. To use other distributions, you could customize [`eatpy-gotm-gen`](https://github.com/BoldingBruggeman/eat/blob/main/eatpy/gotm/generate_ensemble.py).
+This uses `gotm.yaml` as master and from that generates 100 different files, one per ensemble member (`gotm_<NNNN>.yaml`). Each parameter specified with `-p` with be scaled with a factor drawn from a log-normal probability distribution. The standard deviation of this distribution is specified by the second part of the `-p` argument; in the above that s.d. is 0.1 (ln units) for both parameters. The mean of the scale factor distribution is 0 in ln units; thus, the median scale factor is 1, and the median for each parameter is equal to the original value in `gotm.yaml`. To use other distributions, you could customize [`eatpy-gotm-gen`](https://github.com/BoldingBruggeman/eat/blob/main/eatpy/models/gotm_generate_ensemble.py).
 
-Note that `eatpy-gotm-gen` can operate used on any yaml file. Thus, it an also be used to generate different `fabm.yaml` files per ensemble member.
+Note that `eat-gotm-gen` can operate on any yaml file. Thus, it an also be used to generate different `fabm.yaml` files per ensemble member.
 
 # Observations
 
