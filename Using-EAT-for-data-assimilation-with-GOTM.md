@@ -116,7 +116,7 @@ mpiexec -n 1 python run.py : -n 10 eat-gotm --separate_restart_file
 
 Note that the allocated number of task (`#SBATCH --ntasks 11`) must match the number of processes started by `mpiexec` (eleven in total: 1 for the run script, 10 for `eat-gotm`).
 
-## Setting up an initial ensemble
+## Configuring the ensemble
 
 Ensemble members can differ in their initial state or in their configuration (physical or biogeochemical parameters, forcing files, etc.). The model `eat-gotm` is told which of these two options apply with command line arguments:
 
