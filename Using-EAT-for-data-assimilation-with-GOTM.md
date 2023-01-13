@@ -134,7 +134,7 @@ After you have the initial restart file, you can generate perturbations of it fo
 eat-gotm-gen restart restart.nc <N> --exclude z --exclude zi --exclude h
 ```
 
-In the above, `<N>` specifies the number of ensemble members, which would be 10 for the example above. `--exclude` (or `-e`) specifies variables that should not be perturbed. Typically you will want to do this for variables associated GOTM's vertical coordinate, that is, `z`, `zi` and `h` as in the above.
+In the above, `<N>` specifies the number of ensemble members, which would be 10 for the example above. `--exclude` (or `-e`) specifies variables that should not be perturbed. Typically you will want to do this for variables associated GOTM's vertical coordinate, that is, `z`, `zi` and `h` as in the above. `eat-gotm-gen` takes an optional `--sigma <VALUE>` argument, where `<VALUE>` is the standard deviation of the scale factor distribution (a log-normal probability distribution centered at a median scale factor of 1); this s.d. is given in ln units and defaults to 0.1.
 
 **WARNING:**  upon completion, GOTM simulations overwrite the initial restart file(s) with the state of the model at the end of the simulation! Thus, you typically want to store your restart files separately, for instance in a subdirectory within your GOTM setup. You then copy these to your setup directory every time you want to start a simulation.
 
