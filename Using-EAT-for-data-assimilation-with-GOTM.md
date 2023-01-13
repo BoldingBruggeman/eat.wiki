@@ -22,16 +22,17 @@ To obtain the EAT code, build it, and then install it:
 ```
 git clone --recursive https://github.com/BoldingBruggeman/eat.git
 cd eat
-conda env create -f environment.yml
+conda env create -f <ENVIRONMENT_YML>
 conda activate eat
 bash ./install
 ```
 
-This above compiles EAT with GOTM and FABM in their default configuration.
-You can customize this by editing [`install`](https://github.com/BoldingBruggeman/eat/blob/main/install).
+This above compiles EAT with GOTM and FABM in their default configuration. `<ENVIRONMENT_YML>` is the name of your environment file: `environment.yml` if using conda-provided packages (compilers, MPI, NetCDF, BLAS, LAPACK), `environment-min.yml` if you want to use system-provided packages instead.
+
+You can customize the build process by editing [`install`](https://github.com/BoldingBruggeman/eat/blob/main/install).
 For instance, you can:
 * include external codebases with additional biogeochemical models in FABM by changing the line with `cmake ${REPO_DIR}` to something like: `cmake ${REPO_DIR} -DFABM_INSTITUTES="<NAME1>;<NAME2>;..." -DFABM_<NAME1>_BASE=<DIR1> -DFABM_<NAME2>_BASE=<DIR2> ...`
-* force the use of specific Fortran compiler by adding `-DCMAKE_Fortran_COMPILER=<EXE>` to the line with `cmake ${REPO_DIR}`
+* force the use of a specific Fortran compiler by adding `-DCMAKE_Fortran_COMPILER=<EXE>` to the line with `cmake ${REPO_DIR}`
 
 ### Staying up to date
 
