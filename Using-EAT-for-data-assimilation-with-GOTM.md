@@ -61,6 +61,7 @@ To begin, you need a working GOTM setup and observations that you would like to 
 * profiles of depth-explicit variables (e.g., temperature, salinity, chlorophyll)
 * depth-explicit model variables observed at a particular depth level (e.g., sea surface temperature or chlorophyll)
 * depth-independent model variables (e.g., air-sea fluxes, benthic variables)
+
 You can combine any number of these observations.
 
 To add EAT-based data assimilation to a GOTM setup, you create a new Python file in the setup directory. Below we will assume this file is named `run.py`. As a starting point, this file could contain:
