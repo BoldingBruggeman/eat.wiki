@@ -112,7 +112,7 @@ Ensemble members can differ in their initial state or in their configuration (ph
 * `--separate_restart_file` specifies that ensemble members differ in their initial state (`restart.nc`). GOTM will look for one restart file per ensemble member; these need to be named `restart_<NNNN>.nc`, where `<NNNN>` is `0001` for the first ensemble member, `0002` for the second, etc.
 * `--separate_gotm_yaml` specifies that ensemble members differ in their configuration (`gotm.yaml`). GOTM will look for one configuration file per ensemble member; these need to be named `gotm_<NNNN>.yaml`, where `<NNNN>` is `0001` for the first ensemble member, `0002` for the second, etc. If you want different ensemble members to use different biogeochemical parameterizations, this can be achieved by pointing each member to a different FABM configuration file (by default they all use `fabm.yaml`). The path to the FABM configuration file can be set in `gotm.yaml`, as variable `yaml_file` under section `fabm`. Thus, you will need to set `shared_gotm_yaml` to `.false.` and have a `gotm_<NNNN>.yaml` file in place for each member as described above. In each `gotm_<NNNN>.yaml` file, you then set `fabm/yaml_file` to a member-specific value, e.g., `fabm_<NNNN>.yaml`.
 
-## Generating restart files per ensemble member
+## Generating restart files
 
 If you want to use different initial states per ensemble member (`--separate_restart_file`), you first need a restart file (`restart.nc`) for your stand-alone simulation. If you do not have this file yet, you can generate it by first running `eat-gotm --generate_restart_file` from your GOTM setup directory (note: no `mpiexec` is used; `eat-gotm` is run in serial).
 
@@ -126,7 +126,7 @@ In the above, `<N>` specifies the number of ensemble members, which would be 10 
 
 **WARNING:**  upon completion, GOTM simulations overwrite the initial restart file(s) with the state of the model at the end of the simulation! Thus, you typically want to store your restart files separately, for instance in a subdirectory within your GOTM setup. You then copy these to your setup directory every time you want to start a simulation.
 
-## Generating yaml configuration files per ensemble member
+## Generating yaml configuration files
 
 If you want to use different `gotm.yaml` configuration files per ensemble member (`--separate_gotm_yaml`), you can generate these from a master `gotm.yaml` file. The value of selected parameters can then be drawn from some probability distribution. The [`eat-gotm-gen` tool](https://github.com/BoldingBruggeman/eat/blob/main/eatpy/models/gotm_generate_ensemble.py) can do this for you. For instance:
 
