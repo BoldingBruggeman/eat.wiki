@@ -2,7 +2,7 @@
 
 # Installing
 
-EAT works on Linux, Windows or Mac.
+EAT works on Linux, Windows and Mac.
 
 We recommend installing EAT with [Anaconda](https://www.anaconda.com/products/individual). On many systems Anaconda is already installed: try running `conda --version`. If that fails on Linux, you may need to load an anaconda module first: try `module load anaconda` or `module load anaconda3`. If that still does not give you a working `conda` command, you can install [Miniconda](https://docs.conda.io/en/latest/miniconda.html), which does not require root/administrator privileges.
 
