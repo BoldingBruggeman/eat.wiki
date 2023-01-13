@@ -53,7 +53,7 @@ If you do not want to use conda at all, you will need to install all dependencie
 * LAPACK and BLAS, which come for instance with the [Intel Math Kernel Library](https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html)
 * [Python](https://www.python.org) 3.8 or higher with [NumPy](https://numpy.org), [mpi4py](https://mpi4py.readthedocs.io), [netCDF4](https://unidata.github.io/netcdf4-python/)
 
-# Performing a data assimilation experiment with a 1D water column model (GOTM-FABM)
+# Data assimilation with a 1D water column model (GOTM-FABM)
 
 To begin, you need a working GOTM setup and [observations that you would like to assimilate](#observations).
 
