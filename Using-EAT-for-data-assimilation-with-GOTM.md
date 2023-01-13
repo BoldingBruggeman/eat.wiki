@@ -187,7 +187,7 @@ You can direct EAT to only use observations from a specific time period, without
 experiment = eatpy.models.GOTM(start=datetime.datetime(2020, 1, 1), stop=datetime.datetime(2021, 1, 1))
 ```
 
-This will only use observations from the year 2020. Note that observations that lie outside GOTM's simulation period (`time/start` and `time/stop` set in `gotm.yaml`) will always be ignored. Also, the above requires an additional `import datetime` at the start of your run script.
+This will only use observations from the year 2020. Note that observations that lie outside GOTM's simulated period (`time/start` and `time/stop` set in `gotm.yaml`) will always be ignored. Also, the above requires an additional `import datetime` at the start of your run script.
 
 # The data assimilation method
 
