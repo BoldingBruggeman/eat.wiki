@@ -343,9 +343,9 @@ For more information on what these routines should do, see the PDAF documentatio
 To make EAT use your plugin, you need to add it to your data assimilation experiment.
 If your plugin is coded in a file named `cvt.py`, you can add it like this in your run script:
 
-experiment.add_plugin(cvt.Cvt())
+```experiment.add_plugin(cvt.Cvt())```
 
-Note that this requires an additional `import cvt` at the start of your run script.
+This must be done before you add observations to the experiment. Note that this requires an additional `import cvt` at the start of your run script.
 
 # Plugging into the filter to add new functionality
 
