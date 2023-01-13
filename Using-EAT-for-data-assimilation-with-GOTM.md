@@ -65,7 +65,7 @@ Here we use the one-dimensional model GOTM-FABM, which describes physical and bi
 To begin, you need a working GOTM setup and observations that you would like to assimilate. These observations can be:
 
 * profiles of depth-explicit variables (e.g., temperature, salinity, chlorophyll)
-* depth-explicit model variables observed at a particular depth level (e.g., sea surface temperature or chlorophyll)
+* depth-explicit model variables observed at one particular depth level (e.g., sea surface temperature or chlorophyll)
 * depth-independent model variables (e.g., air-sea fluxes, benthic variables)
 
 You can combine any number of these observations.
