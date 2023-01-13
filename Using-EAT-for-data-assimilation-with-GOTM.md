@@ -350,18 +350,21 @@ For more information on what these routines should do, see the PDAF documentatio
 To make EAT use your plugin, you need to add it to your data assimilation experiment.
 If your plugin is coded in a file named `cvt.py`, you can add it like this in your run script:
 
-```experiment.add_plugin(cvt.Cvt())```
+```Python
+import cvt
+experiment.add_plugin(cvt.Cvt())
+```
 
-This must be done before you add observations to the experiment. Note that this requires an additional `import cvt` at the start of your run script.
+This must be done before you add observations to the experiment.
 
 # Creating plug-ins
 
-You can customize your EAT data assimilation experiment by creating _plug-ins_. These are custom snippets of Python code that have full (read and write) access to the model state and observations during the data assimilation cycle. Thus, these plug-ins can see and modify the forecasted and analyzed model state. They can:
+You can customize your EAT data assimilation experiment by creating _plug-ins_. These are custom snippets of Python code that have full (read and write) access to the model state and observations during the data assimilation cycle. Thus, these plug-ins can see and modify the forecasted and analyzed model state. They can for instance:
 * apply transforms (log, logit, etc.) to selected variables
 * saving the model state before and after the data assimilation step
-* preventing selected model variables from being changed by the filter
-* checking whether variables lie within specified ranges
-* calculating and reporting ensemble statistics
+* prevent selected model variables from being changed by the filter
+* check whether variables lie within specified ranges
+* calculate and report ensemble statistics
 
 An example of a relatively simple plug-in that prints statistics of temperature across the ensemble to screen:
 
