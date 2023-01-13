@@ -76,17 +76,13 @@ This does the following:
 * `experiment.add_observations("temp[-1]", "cci_sst.dat")` adds observations on sea surface temperature (GOTM's `temp` variable at the last depth level, `-1`) These will be assimilated. Here they are in a file named `cci_sst.dat`, which must use one of [the predefined EAT formats](#observations).
 * `experiment.run(filter)` starts the data assimilation experiment
 
-To run the data assimilation experiment, we will need to start this script simultaneously with an ensemble of GOTM-FABM models. First activate the EAT Python environment: `conda activate eat`.
+To run the data assimilation experiment, we will need to start this script simultaneously with an ensemble of GOTM-FABM models:
+* First activate the EAT Python environment: `conda activate eat`.
+* EAT is MPI-based. To start the runs script together with an ensemble of GOTM models:
+  `mpiexec -n 1 python run.py : -n 10 eat-gotm --separate_restart_file`  
+  This creates an ensemble of 10 members (that's the `-n 10`). `--separate_restart_file` implies members differ in their initial state (the _restart file_), which we will have to generate first; this is discussed in the next section. Ensemble members can also differ in their configuration (e.g. particular physical or biogeochemical parameters); this is specified by adding `--separate_gotm_yaml`.
 
-EAT is MPI-based and uses separate processes for observation handling and data assimilation (the run script above) and for the individual ensemble members that perform the model simulation ("eat-gotm"). You start all of these at once with the `mpiexec` command from the GOTM setup directory: 
-
-```
-mpiexec -n 1 python run.py : -n 10 eat-gotm
-```
-
-This creates an ensemble of 10 members (that's the `-n 10 eat-gotm`).
-
-If you run on an HPC cluster, you typically will want to put the above statement in a job submission script, so that the simulations run on the compute nodes rather than on the login nodes. An example of a [SLURM](https://slurm.schedmd.com) script that does this:
+If you run on an HPC cluster, you typically will want to put these commands in a job submission script, so that the simulations run on the compute nodes rather than on the login nodes. An example of a [SLURM](https://slurm.schedmd.com) script that does this:
 
 ```
 #!/bin/bash
@@ -99,10 +95,10 @@ If you run on an HPC cluster, you typically will want to put the above statement
 
 conda activate eat
 export PYTHONUNBUFFERED=TRUE
-mpiexec -n 1 python run.py : -n 10 eat-gotm
+mpiexec -n 1 python run.py : -n 10 eat-gotm --separate_restart_file
 ```
 
-Note that the allocated number of task (`#SBATCH --ntasks 11`) must match the number of processes started by `mpiexec` (eleven in total: 1 for `eatpy-filter`, 10 for `eat_model_gotm`).
+Note that the allocated number of task (`#SBATCH --ntasks 11`) must match the number of processes started by `mpiexec` (eleven in total: 1 for the run script, 10 for `eat-gotm`).
 
 # Setting up an initial ensemble
 
