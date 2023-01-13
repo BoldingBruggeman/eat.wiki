@@ -94,7 +94,7 @@ To run the data assimilation experiment, we will need to start this script simul
 * First activate the EAT Python environment: `conda activate eat`.
 * EAT is MPI-based. To start the runs script together with an ensemble of GOTM models:  
   `mpiexec -n 1 python run.py : -n 10 eat-gotm --separate_restart_file`  
-  This creates an ensemble of 10 members (that's the `-n 10`). `--separate_restart_file` specifies that ensemble members differ in their initial state (the _restart file_), which we will have to generate first; this is discussed in the next section. Ensemble members can also differ in their configuration (e.g. particular physical or biogeochemical parameters); this is specified by adding `--separate_gotm_yaml`.
+  This creates an ensemble of 10 members (that's the `-n 10`). `--separate_restart_file` specifies that ensemble members differ in their initial state (the _restart file_), which we will have to generate first; this is discussed in the next section. Ensemble members can also differ in their configuration (e.g. physical or biogeochemical parameters); this is specified by adding `--separate_gotm_yaml`.
 
 If you run on an HPC cluster, you typically will want to put these commands in a job submission script, so that the simulations run on the compute nodes rather than on the login nodes. An example of a [SLURM](https://slurm.schedmd.com) script that does this:
 
@@ -354,11 +354,14 @@ If your plugin is coded in a file named `cvt.py`, you can add it like this in yo
 
 This must be done before you add observations to the experiment. Note that this requires an additional `import cvt` at the start of your run script.
 
-# Plugging into the filter to add new functionality
+# Creating plug-ins
 
-The observations and the model state come together in the filter component (`eatpy-filter`). This is therefore the natural place to insert new functionality, for instance, applying transforms to selected variables (log, logit, etc.), saving or analyzing the model state before and after the data assimilation step, or preventing selected model variables from being changed by the filter. This is possible through **plugins**.
-
-The filter component is written in Python (it in turn wraps [PDAF](https://pdaf.awi.de) for the actual filtering algorithms) and allows you to hook in your own custom Python code that receives all information on the observations, the model state and the filter - during every data assimilation step. This custom code is allowed to modify the model state and/or the observations in place; it can thus be used for a wide range of purposes.
+You can customize your EAT data assimilation experiment by creating _plug-ins_. These ae custom snippets of Python code that have full (read and write) access to the model state and observations during the data assimilation cycle. Thus, these plug-ins can see and modify the forecasted and analyzed model state. This can be used to:
+* apply transforms (log, logit, etc.) to selected variables
+* saving the model state before and after the data assimilation step
+* preventing selected model variables from being changed by the filter
+* checking whether variables lie within specified ranges
+* calculating and reporting ensemble statistics
 
 An example of a relatively simple plug-in that prints statistics of temperature across the ensemble to screen:
 
@@ -366,16 +369,16 @@ An example of a relatively simple plug-in that prints statistics of temperature 
 from typing import Mapping, Any
 import datetime
 import numpy as np
-import eatpy.shared
+import eatpy
 
-class TestPlugin(eatpy.shared.Plugin):
+class TestPlugin(eatpy.Plugin):
     def initialize(self, variables: Mapping[str, Any], ensemble_size: int):
         self.logger.info("The model state consists of the following variables: {}".format(", ".join(variables)))
         self.temp = variables["temp"]
 
-    def before_analysis(self, time: datetime.datetime, state: np.ndarray, iobs: np.ndarray, obs: np.ndarray, filter: eatpy.shared.Filter):
+    def before_analysis(self, time: datetime.datetime, state: np.ndarray, iobs: np.ndarray, obs: np.ndarray, filter: eatpy.Filter):
         temp = self.temp["data"]  # shape: nmember x nz
-        sd = np.std(temp, axis=0)
+        sd = np.std(temp, axis=0) # depth-explicit sd over the ensemble
         self.logger.info("{} before analysis:".format(time))
         self.logger.info("  Temperature range: {} - {}".format(temp.min(), temp.max()))
         self.logger.info("  Temperature s.d. across the ensemble: {} - {}".format(sd.min(), sd.max()))
@@ -395,29 +398,40 @@ The above methods in short:
 * `after_analysis` is called after the filter has updated the model state. This is the analysis state, supplied by the `state` argument. 
 Between calls to `initialize`, `before_analysis` and `after_analysis`, you can store any information you like as part of your plugin. This allows you, for instance, to store a copy of the forecast state or the observations for use during `after_analysis`. This information could then be used to compute derived variables, such as the innovation vector.
 
-You should place your plug-in code in a separate Python file (i.e., outside EAT), in a location that can be accessed by Python when run from your GOTM setup directory. The file must have extension `.py`. You can then direct the filter component to activate your plugin using the `--plugin` (`-p`) command line argument. For instance, if your script is called `test_plugin.py` and it is located inside your GOTM setup directory, you can run the filter with:
+Plug-ins can either be included in your run script, or be placed in a separate Python. Placing them in a separate file allows them to be used in multiple experiments. If the plug-in is included in the run script, it would be added to the experiment like this:
 
-`eatpy-filter --plugin test_plugin.TestPlugin`
+```Python
+experiment.add_plugin(TestPlugin())
+```
 
-Here, `test_plugin` is the name of your Python module (the name of your Python file), whereas `TestPlugin` is the name of your plug-in class inside this file. The latter must inherit from `eatpy.shared.Plugin`. In the above example, the plug-in is specified as a Python class. You can also specify it as an instance of such a class, in which case you can provide arguments to your class. Examples of this are given in [the next section](#example-plug-ins).
+If the plug-in instead is placed in a separate file named `plugin.py`, you would add it like this:
+
+```Python
+import plugin
+experiment.add_plugin(plugin.TestPlugin())
+```
+
+In either case, the `add_plugin` call should come before adding any observations to the experiment.
 
 If you use multiple plugins, their `before_analysis` methods will be called in the order you specify the plug-ins on the command line. This is important, as individual plugins may modify the value of the model state or the observations. The next plug-in in line will then see that modified state. The order of the plug-ins calls is reversed when `after_analysis` is called, which means that you could use an "inner" plugin (specified last on the command line) to e.g. log-transform a state variable (i.e., the forecast state and observations are transformed in `before_analysis`; the transform is then reversed for the analysis state in `after_analysis`), while all other plugins see the untransformed values of the variable.
 
 ## Example plug-ins
 
-EAT already includes two plug-ins:
+EAT includes several plug-ins:
 
-* [`eatpy.output.NetCDF`](../blob/main/eatpy/output.py) writes the forecast and analysis states for all ensemble members to NetCDF. It can be specified on the command line with `--plugin "eatpy.output.NetCDF(<FILEPATH>)"`, where `<FILEPATH>` is the location of the NetCDF file that you want to save the states to (the file name, with optionally a directory prefixed). As this a commonly used feature, there is a quicker way to specify this on the command line: `--output <FILEPATH>` or `-o <FILEPATH>`.
-* [`eatpy.transform.Log`](../blob/main/eatpy/transform.py) log-transforms one or more model variables, and any associated observations, before they are presented to the PDAF filter algorithm. The reverse transform is then applied to the updated state returned by the filter, so that the model always sees the untransformed values. It can be specified on the command line with `--plugin "eatpy.transform.Log(<VARIABLE1>[, <VARIABLE2>[, ...]])"`, where `<VARIABLE1>`, `<VARIABLE2>` etc. are the names of model variables you want to transform.
-* [`eatpy.plugins.Select`](../blob/main/eatpy/plugins/select.py) selects a subset of state variables that will be updated by the data assimilation step. You can either name the variables to include (in which case all variables are excluded by default), or the variables to exclude (in which case all variables are included by default). The former is done with `--plugin "eatpy.plugins.Select(include=('<VARIABLE1>', '<VARIABLE1>', ...))"`, the latter with `--plugin "eatpy.plugins.Select(exclude=('<VARIABLE1>', '<VARIABLE1>', ...))"`. You can also use wildcards, e.g., `--plugin "eatpy.plugins.Select(include='P?_*')"`.
+* [`eatpy.plugins.output.NetCDF`](../blob/main/eatpy/plugins/output.py) writes the forecast and analysis states for all ensemble members to NetCDF. It can be specified on the command line with `--plugin "eatpy.output.NetCDF(<FILEPATH>)"`, where `<FILEPATH>` is the location of the NetCDF file that you want to save the states to (the file name, with optionally a directory prefixed). As this a commonly used feature, there is a quicker way to specify this on the command line: `--output <FILEPATH>` or `-o <FILEPATH>`.
+* [`eatpy.plugins.transform.Log`](../blob/main/eatpy/plugins/transform.py) log-transforms one or more model variables, and any associated observations, before they are presented to the PDAF filter algorithm. The reverse transform is then applied to the updated state returned by the filter, so that the model always sees the untransformed values. It can be specified on the command line with `--plugin "eatpy.transform.Log(<VARIABLE1>[, <VARIABLE2>[, ...]])"`, where `<VARIABLE1>`, `<VARIABLE2>` etc. are the names of model variables you want to transform.
+* [`eatpy.plugins.select.Select`](../blob/main/eatpy/plugins/select.py) selects a subset of state variables that will be updated by the data assimilation step. You can either name the variables to include (in which case all variables are excluded by default), or the variables to exclude (in which case all variables are included by default). The former is done with `--plugin "eatpy.plugins.Select(include=('<VARIABLE1>', '<VARIABLE1>', ...))"`, the latter with `--plugin "eatpy.plugins.Select(exclude=('<VARIABLE1>', '<VARIABLE1>', ...))"`. You can also use wildcards, e.g., `--plugin "eatpy.plugins.Select(include='P?_*')"`.
+* [`eatpy.plugins.report.Spread`](../blob/main/eatpy/plugins/report.py) reports the root-mean-square deviation for each variable in the forecasted state.
+* [`eatpy.plugins.check.Finite`](../blob/main/eatpy/plugins/check.py) verifies that the model state and observations that will be presented to the filter only call finite values (no not-a-number or infinity)
 
 You can use these examples to develop custom functionality. For instance, a plugin that limits the state update to a subset of variables, and log-transforms some of those, could look like:
 
 ```python
 from typing import Mapping, Any
 import datetime
-import eatpy.shared
 import numpy as np
+import eatpy
 
 # state variables that the DA scheme is allowed to manipulate
 kept_vars = ["temp", "salt", "P1_chl", "P2_chl", "P3_chl", "P4_chl"]
@@ -425,7 +439,7 @@ kept_vars = ["temp", "salt", "P1_chl", "P2_chl", "P3_chl", "P4_chl"]
 # state variables that need to be log-transformed
 logtransformed_vars = ["P1_chl", "P2_chl", "P3_chl", "P4_chl"]
 
-class MyPlugin(eatpy.shared.Plugin):
+class MyPlugin(eatpy.Plugin):
     def initialize(self, variables: Mapping[str, Any], ensemble_size: int):
         self.logvars = []
         for name in list(variables):
@@ -434,7 +448,7 @@ class MyPlugin(eatpy.shared.Plugin):
             elif name in logtransformed_vars:
                 self.logvars.append(variables[name])
 
-    def before_analysis(self, time: datetime.datetime, state: np.ndarray, iobs: np.ndarray, obs: np.ndarray, obs_sds: np.ndarray, filter: eatpy.shared.Filter):
+    def before_analysis(self, time: datetime.datetime, state: np.ndarray, iobs: np.ndarray, obs: np.ndarray, obs_sds: np.ndarray, filter: eatpy.Filter):
         for info in self.logvars:
             start, stop = info["start"], info["stop"]
             affected_obs = (iobs >= start) & (iobs < stop)
