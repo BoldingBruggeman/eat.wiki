@@ -53,11 +53,11 @@ If you do not want to use conda at all, you will need to install all dependencie
 * LAPACK and BLAS, which come for instance with the [Intel Math Kernel Library](https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html)
 * [Python](https://www.python.org) 3.8 or higher with [NumPy](https://numpy.org), [mpi4py](https://mpi4py.readthedocs.io), [netCDF4](https://unidata.github.io/netcdf4-python/)
 
-# Data assimilation with a 1D water column model (GOTM-FABM)
+# Data assimilation with a 1D water column model
+
+Here we use the one-dimensional model GOTM-FABM, which describes physical and biogeochemical processes in marine and freshwater water columns.
 
 To begin, you need a working GOTM setup and [observations that you would like to assimilate](#observations).
-
-If you have used conda to set up EAT, always start with activating the EAT Python environment: `conda activate eat`.
 
 To add EAT-based data assimilation to a GOTM setup, you need to create a new Python file in the setup directory. Below we will assume this file is named `run.py`. As a starting point, this file could contain:
 
@@ -75,6 +75,8 @@ This does the following:
 * `filter = eatpy.PDAF(eatpy.pdaf.FilterType.ESTKF, subtype=0)` creates and configures the data assimilation filter, here the [Error Subspace Transform Kalman filter (ESTKF)](https://doi.org/10.1175/MWR-D-11-00102.1)
 * `experiment.add_observations("temp[-1]", "cci_sst.dat")` adds observations on sea surface temperature (GOTM's `temp` variable at the last depth level, `-`) These will be assimilated. Here they are in a file named `cci_sst.dat`.
 * `experiment.run(filter)` starts the data assimilation experiment
+
+To run the data assimilation experiment, we will need to start this script simultaneously with an ensemble of GOTM-FABM models. First activate the EAT Python environment: `conda activate eat`.
 
 EAT is MPI-based and uses separate processes for observation handling and data assimilation (the run script above) and for the individual ensemble members that perform the model simulation ("eat-gotm"). You start all of these at once with the `mpiexec` command from the GOTM setup directory: 
 
