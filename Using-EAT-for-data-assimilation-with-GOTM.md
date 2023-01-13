@@ -107,26 +107,9 @@ Note that the allocated number of task (`#SBATCH --ntasks 11`) must match the nu
 
 # Setting up an initial ensemble
 
-Ensemble members can differ in their initial state, which is set via GOTM's restart file (`restart.nc` in a stand-alone simulation), or in their configuration (`gotm.yaml` in a stand-alone simulation). The model is told which of these two options (or both!) is to be used with a namelist file:
-
-```
-&nml_eat_model
-   !default verbosity is info
-   !verbosity=2048 ! silent=64, fatal=128, error=256, warn=512, info=1024, debug=2048
-   !all model members are verbose
-   !all_verbose=.true. ! default is .false.
-   shared_gotm_yaml=.true.
-   shared_restart_file=.true.
-/
-```
-
-This file must be inside your GOTM setup directory and be named `eat_gotm.nml`.
-
-In the above, `shared_gotm_yaml` specifies whether all ensemble members share the same configuration (`gotm.yaml`), whereas `shared_restart_file` specifies whether all ensemble members share the same initial state. If you set `shared_gotm_yaml` to `.false.`, GOTM will looks for one configuration file per ensemble member; these need to be named `gotm_<NNNN>.yaml`, where `<NNNN>` is `0001` for the first ensemble member, `0002` for the second, etc. If you set `shared_restart_file` to `.false.`, GOTM will looks for one restart file per ensemble member; these need to be named `restart_<NNNN>.nc`, where `<NNNN>` is `0001` for the first ensemble member, `0002` for the second, etc.
-
-Note that if you want to use different restarts for the different ensemble members, GOTM needs to be configured to use restarts: set `restart/load` to `true` in `gotm.yaml`.
-
-If you want different ensemble members to use different biogeochemical parameterizations, this can be achieved by pointing each member to a different FABM configuration file (by default they all use `fabm.yaml`). The path to the FABM configuration file can be set in `gotm.yaml`, as variable `yaml_file` under section `fabm`. Thus, you will need to set `shared_gotm_yaml` to `.false.` and have a `gotm_<NNNN>.yaml` file in place for each member as described above. In each `gotm_<NNNN>.yaml` file, you then set `fabm/yaml_file` to a member-specific value, e.g., `fabm_<NNNN>.yaml`.
+Ensemble members can differ in their initial state, which is set via GOTM's restart file (`restart.nc` in a stand-alone simulation), or in their configuration (`gotm.yaml` in a stand-alone simulation). The model (`eat-gotm`) is told which of these two options apply with command line arguments:
+* `--separate_restart_file` specifies that ensemble members differ in their initial state (`restart.nc`). GOTM will looks for one restart file per ensemble member; these need to be named `restart_<NNNN>.nc`, where `<NNNN>` is `0001` for the first ensemble member, `0002` for the second, etc.
+* `--separate_gotm_yaml` specifies that ensemble members differ in their configuration (`gotm.yaml`). GOTM will looks for one configuration file per ensemble member; these need to be named `gotm_<NNNN>.yaml`, where `<NNNN>` is `0001` for the first ensemble member, `0002` for the second, etc. If you want different ensemble members to use different biogeochemical parameterizations, this can be achieved by pointing each member to a different FABM configuration file (by default they all use `fabm.yaml`). The path to the FABM configuration file can be set in `gotm.yaml`, as variable `yaml_file` under section `fabm`. Thus, you will need to set `shared_gotm_yaml` to `.false.` and have a `gotm_<NNNN>.yaml` file in place for each member as described above. In each `gotm_<NNNN>.yaml` file, you then set `fabm/yaml_file` to a member-specific value, e.g., `fabm_<NNNN>.yaml`.
 
 ## Generating restart files per ensemble member
 
