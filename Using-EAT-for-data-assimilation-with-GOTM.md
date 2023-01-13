@@ -73,7 +73,7 @@ This does the following:
 * `import eatpy` provides access to all EAT routines
 * `experiment = eatpy.models.GOTM()` tells EAT that the ensemble members (models) will be instances of GOTM
 * `filter = eatpy.PDAF(eatpy.pdaf.FilterType.ESTKF, subtype=0)` creates and configures the data assimilation filter, here the [Error Subspace Transform Kalman filter (ESTKF)](https://doi.org/10.1175/MWR-D-11-00102.1)
-* `experiment.add_observations("temp[-1]", "cci_sst.dat")` adds observations on sea surface temperature (GOTM's `temp` variable at the last depth level, `-`) These will be assimilated. Here they are in a file named `cci_sst.dat`. They must be in one of [the predefined EAT formats](#observations).
+* `experiment.add_observations("temp[-1]", "cci_sst.dat")` adds observations on sea surface temperature (GOTM's `temp` variable at the last depth level, `-1`) These will be assimilated. Here they are in a file named `cci_sst.dat`. They must be in one of [the predefined EAT formats](#observations).
 * `experiment.run(filter)` starts the data assimilation experiment
 
 To run the data assimilation experiment, we will need to start this script simultaneously with an ensemble of GOTM-FABM models. First activate the EAT Python environment: `conda activate eat`.
