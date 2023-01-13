@@ -128,7 +128,7 @@ Ensemble members can differ in their initial state or in their configuration (ph
 
 If you want to use different initial states per ensemble member (`--separate_restart_file`), you first need a restart file (`restart.nc`) for your stand-alone simulation. If you do not have this file yet, you can generate it by first running `eat-gotm --generate_restart_file` from your GOTM setup directory (note: no `mpiexec` is used; `eat-gotm` is run in serial).
 
-After you have the initial restart file, you can generate perturbations of it for each ensemble member. There are many different ways this could be done. EAT contains a simple example in which independent scale factors are applied to every variable that is part of the model state (and at every depth, for depth-explicit variables). These scale factors are drawn from a log-normal distribution. To try this, use [the `eatpy-gotm-gen` tool](https://github.com/BoldingBruggeman/eat/blob/main/eatpy/models/gotm_generate_ensemble.py), like this:
+After you have the initial restart file, you can generate perturbations of it for each ensemble member. There are many different ways this could be done. EAT includes a simple example in which independent scale factors are applied to every variable that is part of the model state (and at every depth, for depth-explicit variables). These scale factors are drawn from a log-normal distribution. To try this, use [the `eatpy-gotm-gen` tool](https://github.com/BoldingBruggeman/eat/blob/main/eatpy/models/gotm_generate_ensemble.py), like this:
 
 ```
 eat-gotm-gen restart restart.nc <N> --exclude z --exclude zi --exclude h
