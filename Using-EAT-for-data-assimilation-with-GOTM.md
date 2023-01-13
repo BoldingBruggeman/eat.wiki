@@ -396,7 +396,7 @@ class TestPlugin(eatpy.Plugin):
 
 The above methods in short:
 
-* `initialize` will be called upon start-up with information about the variables that are part of model state. This information includes the start position of the variable in the state array and its length - both used in above example - as well as metadata such as the variable's long name and units.
+* `initialize` is called at start-up with information about the variables that are part of model state. This information includes the start position of the variable in the state array and its length - both used in above example - as well as metadata such as the variable's long name and units.
 * `before_analysis` is called after all ensemble members [GOTM instances] have updated their state by time-integrating to the time of the next observation(s). This is the forecast state, supplied by the `state` argument (shape: `<NENSEMBLE>, <NSTATE>`). Observations are also supplied as the observed values (`obs`), along with their mapping to indices into the state array (`iobs`). Finally, the filter object is provided, which in the future may be used to send additional information to PDAF.
 * `after_analysis` is called after the filter has updated the model state. This is the analysis state, supplied by the `state` argument. 
 Between calls to `initialize`, `before_analysis` and `after_analysis`, you can store any information you like as part of your plugin. This allows you, for instance, to store a copy of the forecast state or the observations for use during `after_analysis`. This information could then be used to compute derived variables, such as the innovation vector.
