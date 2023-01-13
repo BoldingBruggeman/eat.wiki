@@ -41,7 +41,7 @@ To update this repository *including its submodules (PDAF, GOTM)*, make sure you
 ```
 git pull
 git submodule update --init --recursive
-conda env update -f environment.yml
+conda env update -f <ENVIRONMENT_YML>
 conda activate eat
 bash ./install
 ```
