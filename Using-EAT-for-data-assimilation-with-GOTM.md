@@ -36,7 +36,7 @@ For instance, you can:
 
 ### Staying up to date
 
-To update this repository, rebuild, and reinstall, make sure you are in the `eat` directory and execute:
+To update to the latest source code, rebuild, and reinstall, make sure you are in the `eat` directory and execute:
 
 ```
 git pull
