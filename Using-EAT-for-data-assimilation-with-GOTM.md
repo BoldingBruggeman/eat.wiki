@@ -66,7 +66,7 @@ To begin, you need a working GOTM setup and observations that you would like to 
 You can combine any number of these observations.
 
 If you do not have a GOTM setup with observations, you can try out EAT using the included example for the Northern North Sea.
-Its setup directory is located at [`tests/nns_annual`](https://github.com/BoldingBruggeman/eat/tree/main/tests/nns_annual). This example includes sea surface temperature observations from the [SST CCI](http://dx.doi.org/10.5285/62c0f97b1eac4e0197a674870afe1ee6).
+Its setup directory is located at [`tests/nns_annual`](https://github.com/BoldingBruggeman/eat/tree/main/tests/nns_annual). This example includes [sea surface temperature observations](https://github.com/BoldingBruggeman/eat/blob/main/tests/nns_annual/cci_sst.dat) from the [SST CCI](http://dx.doi.org/10.5285/62c0f97b1eac4e0197a674870afe1ee6).
 
 ## How to run
 
