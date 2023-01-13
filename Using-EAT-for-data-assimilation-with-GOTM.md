@@ -419,7 +419,7 @@ experiment.add_plugin(plugin.TestPlugin())
 
 In either case, the `add_plugin` call should come before adding any observations to the experiment.
 
-If you use multiple plugins, their `before_analysis` methods will be called in the order the were added to the experiment. This is important, as individual plugins may modify the value of the model state or the observations. The next plug-in in line will then see that modified state. The order of the plug-ins calls is reversed when `after_analysis` is called, which means that you could use an "inner" plugin (specified last on the command line) to e.g. log-transform a state variable (i.e., the forecast state and observations are transformed in `before_analysis`; the transform is then reversed for the analysis state in `after_analysis`), while all other plugins see the untransformed values of the variable.
+If you use multiple plugins, their `before_analysis` methods will be called in the order the were added to the experiment. This is important, as individual plugins may modify the value of the model state or the observations. The next plug-in in line will then see that modified state. The order of the plug-ins calls is reversed when `after_analysis` is called, which means that you could use an "inner" plugin (added last in the run script) to e.g. log-transform a state variable (i.e., the forecast state and observations are transformed in `before_analysis`; the transform is then reversed for the analysis state in `after_analysis`), while all other plugins see the untransformed values of the variable.
 
 ## Example plug-ins
 
