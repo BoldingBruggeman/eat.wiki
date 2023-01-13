@@ -142,9 +142,15 @@ Note that `eat-gotm-gen` can operate on any yaml file. Thus, it an also be used 
 
 ## Observations
 
-You can add any number of observed variable with lines like `experiment.add_observations("temp[-1]", "cci_sst.dat")`.
+You can add any number of observed variable with lines like
 
-Each type of observed variable (e.g., temperature, chlorophyll, oxygen concentration) must be described in a separate file. The format of this file depends on whether the variable is depth-independent (e.g., sea surface temperature, benthic detritus) or depth-dependent.
+```Python
+experiment.add_observations("temp[-1]", "cci_sst.dat")
+```
+
+Note that in this case, the variable `temp` is followed by a depth index (`[-1]`). As usual in Python, negative indices count down from the end of the array. Thus `-1` specifies the last depth index. Since GOTM orders its depth axis from bottom to surface, this indicates the value of `temp` closest to the surface - i.e., the sea surface temperature. Note that because of this depth indexing, the `cci_sst.dat` file is expected to be [_depth-independent_](#depth-independent-variables).
+
+Every observed variable (e.g., temperature, chlorophyll, oxygen concentration) must be described in a separate file. The format of this file depends on whether the variable is depth-independent (e.g., sea surface temperature, benthic detritus) or depth-dependent.
 
 ### Depth-independent variables
 
@@ -176,7 +182,7 @@ When you perform data assimilation, the set of observations to use is set via co
 
 Note that in this case, the variable `temp` is followed by a depth index (`[-1]`). As usual in Python, negative indices count down from the end of the array. Thus `-1` specifies the last depth index. Since GOTM orders its depth axis from bottom to surface, this indicates the value of `temp` closest to the surface - i.e., the sea surface temperature. Note that because of this depth indexing, the `cci_sst.dat` file is expected to be [_depth-independent_](#depth-independent-variables).
 
-## Additional options
+### Restricting the period over which to assimilate
 
 You can direct EAT to only use observations from a specific time period without editing (subsetting) your observation files. This can be useful if you want to include a period during the simulation in which the model runs freely, for instance, during an initial spin-up phase, or in forecast-only mode after a period of data assimilation. To configure this, you can add `start` and `stop` arguments to the `eatpy.models.GOTM` object:
 
@@ -188,28 +194,13 @@ This will only use observations from the year 2020. Note that observations that 
 
 # The data assimilation method
 
-The PDAF data assimilation method is configured in the file `eat_pdaf.nml`, which _must_ be present in your GOTM setup directory. By default, this file contains:
+The data assimilation method is configured when you initialize the filter with a line like
 
-```
-&nml_filter_pdaf
-   verbosity=1024 ! silent=64, fatal=128, error=256, warn=512, info=1024, debug=2048
-/
-
-&nml_config_pdaf
-   filtertype=1,
-   subtype=0
-   screen=1,
-   type_trans=0
-   type_forget=0
-   forget=1.0
-   dim_cvec=-1,
-   dim_cvec_ens=<ENSEMBLE_SIZE>,
-   beta_3dvar=0.5
-   type_opt=0
-/
+```Python
+filter = eatpy.PDAF(eatpy.pdaf.FilterType.ESTKF, subtype=0)
 ```
 
-Namelist `nml_config_pdaf` specifies the PDAF configuration using the following settings:
+This takes the following arguments:
 * `filtertype`: (1) SEIK, (2) EnKF, (3) LSEIK, (4) ETKF, (5) LETKF, (6) ESTKF,
   (7) LESTKF, (8) LEnKF, (9) NETF, (10) LNETF, (12) PF, (13) 3DVAR
 * `subtype`: Subtype of filter algorithm, specific to `filtertype`:
@@ -254,7 +245,7 @@ Namelist `nml_config_pdaf` specifies the PDAF configuration using the following 
      (4) ensemble 3DVAR using ESTKF for ensemble transformation
      (6) hybrid 3DVAR using LESTKF for ensemble transformation
      (7) hybrid 3DVAR using ESTKF for ensemble transformation
-* `screen`: write screen output (1) for output, (2) add timings
+* `screen`: initalization-only (0), every assimilation cycle (1) (2) add timings
 * `type_trans`: Type of ensemble transformation
    * SEIK/LSEIK and ESTKF/LESTKF:
      (0) use deterministic omega
@@ -269,7 +260,7 @@ Namelist `nml_config_pdaf` specifies the PDAF configuration using the following 
    (0) fixed
    (1) global adaptive
    (2) local adaptive for LSEIK/LETKF/LESTKF
-* `forget`: Forgetting factor
+* `forget`: Forgetting factor. This controls inflation of the ensemble.
 * `dim_cvec`: Dimension of control vector (parameterized part). This *must* be provided for `filtertype` 13 with `subtype` 0/6/7.
 * `dim_cvec_ens`: Dimension of control vector (ensemble part), by default equal to ensemble size [only used for `filtertype` 13 with `subtype` 1/4/6/7]
 * `beta_3dvar`: Hybrid weight for hybrid 3DVAR [only used for `filtertype` 13 with `subtype` 6/7]
@@ -289,11 +280,13 @@ To use PDAF with 3D-Var, you need to provide custom routines for forward and adj
 ```python
 from typing import Mapping, Any
 import numpy as np
-import eatpy.filter
+import eatpy
 
-class Cvt(eatpy.filter.CvtHandler):
-
+class Cvt(eatpy.pdaf.CvtHandler):
     def initialize(self, variables: Mapping[str, Any], ensemble_size: int):
+        # If you use parameterized or hybrid 3D-Var, you need to set the length of the control vector
+        self.dim_cvec = ...
+
         # Here you might add logic to read the square root of the background covariance matrix (V) from file
         self.V = ...
 
@@ -303,8 +296,7 @@ class Cvt(eatpy.filter.CvtHandler):
         Args:
            iter: iteration of the optimization (1 for the first)
            state: state vector with shape (nstate,)
-           v: control vector with shape (dim_cvec,)
-              Note: dim_cvec is set in eat_pdaf.nml
+           v: control vector with shape (self.dim_cvec,)
 
         Returns:
            state vector increment with shape (nstate,)
@@ -320,7 +312,7 @@ class Cvt(eatpy.filter.CvtHandler):
            Vv: state vector increment with shape (nstate,)
 
         Returns:
-           control vector with shape (dim_cvec,)
+           control vector with shape (self.dim_cvec,)
         """
         return self.V.T @ Vv
 
@@ -330,8 +322,9 @@ class Cvt(eatpy.filter.CvtHandler):
         Args:
            iter: iteration of the optimization (1 for the first)
            state: ensemble state matrix with shape (nensemble, nstate)
-           v: control vector with shape (dim_cvec_ens,)
-              dim_cvec_ens defaults to nensemble but can be overridden in eat_pdaf.nml
+           v: control vector with shape (self.dim_cvec_ens,)
+              self.dim_cvec_ens defaults to the number of ensemble members (nensemble),
+              but this can be overridden by setting it explicitly from initialize.
 
         Returns:
            state vector increment with shape (nstate,)
@@ -350,18 +343,19 @@ class Cvt(eatpy.filter.CvtHandler):
            Vv: state vector increment with shape (nstate,)
 
         Returns:
-           control vector with shape (dim_cvec_ens,)
+           control vector with shape (self.dim_cvec_ens,)
         """
         return self.V_ens.T @ Vv
 ```
 
 For more information on what these routines should do, see the PDAF documentation: [cvt](https://pdaf.awi.de/trac/wiki/U_cvt), [cvt_adj](https://pdaf.awi.de/trac/wiki/U_cvt_adj), [cvt_ens](https://pdaf.awi.de/trac/wiki/U_cvt_ens), [cvt_adj_ens](https://pdaf.awi.de/trac/wiki/U_cvt_adj_ens).
 
-To make EAT use your plugin, you need to specify it on the command line when calling `eatpy-filter`:
+To make EAT use your plugin, you need to add it to your data assimilation experiment.
+If your plugin is coded in a file named `cvt.py`, you can add it like this in your run script:
 
-`eatpy-filter --plugin cvt.Cvt`
+experiment.add_plugin(cvt.Cvt())
 
-Here, we assume the plugin is implemented in the file `cvt.py`, placed in the same directory from where `eatpy-filter` is run.
+Note that this requires an additional `import cvt` at the start of your run script.
 
 # Plugging into the filter to add new functionality
 
