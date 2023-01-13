@@ -59,7 +59,7 @@ Here we use the one-dimensional model GOTM-FABM, which describes physical and bi
 
 To begin, you need a working GOTM setup and observations that you would like to assimilate. These observations can be profiles of depth-explicit variables (e.g., temperature, salinity, chlorophyll), depth-explicit model variables observed at a particular depth level (e.g., sea surface temperature or chlorophyll), or depth-independent model variables (e.g., air-sea fluxes, benthic variables).You can combine any number of these observations.
 
-To add EAT-based data assimilation to a GOTM setup, you need to create a new Python file in the setup directory. Below we will assume this file is named `run.py`. As a starting point, this file could contain:
+To add EAT-based data assimilation to a GOTM setup, you create a new Python file in the setup directory. Below we will assume this file is named `run.py`. As a starting point, this file could contain:
 
 ```Python
 import eatpy
@@ -73,7 +73,7 @@ This does the following:
 * `import eatpy` provides access to all EAT routines
 * `experiment = eatpy.models.GOTM()` tells EAT that the ensemble members (models) will be instances of GOTM
 * `filter = eatpy.PDAF(eatpy.pdaf.FilterType.ESTKF, subtype=0)` creates and configures the data assimilation filter, here the [Error Subspace Transform Kalman filter (ESTKF)](https://doi.org/10.1175/MWR-D-11-00102.1)
-* `experiment.add_observations("temp[-1]", "cci_sst.dat")` adds observations on sea surface temperature (GOTM's `temp` variable at the last depth level, `-`) These will be assimilated. Here they are in a file named `cci_sst.dat`.
+* `experiment.add_observations("temp[-1]", "cci_sst.dat")` adds observations on sea surface temperature (GOTM's `temp` variable at the last depth level, `-`) These will be assimilated. Here they are in a file named `cci_sst.dat`. They must be in one of [the predefined EAT formats](#observations).
 * `experiment.run(filter)` starts the data assimilation experiment
 
 To run the data assimilation experiment, we will need to start this script simultaneously with an ensemble of GOTM-FABM models. First activate the EAT Python environment: `conda activate eat`.
