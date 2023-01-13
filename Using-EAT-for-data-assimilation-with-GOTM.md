@@ -13,6 +13,8 @@ There are three ways to install EAT:
 * build EAT yourself and then install it, using _conda-provided_ packages (compilers, MPI, NetCDF, BLAS, LAPACK). This allows you to customize the build process, which for instance makes it possible to include custom biogeochemical models when building the 1D water column model (GOTM-FABM).
 * build EAT yourself and then install it, using _system-provided_ packages (compilers, MPI, NetCDF, BLAS, LAPACK). This is the best option if you will run EAT on a system that requires the use of a preinstalled MPI library, which is typical for HPC clusters. You can still customize the build process as in the previous option.
 
+To install the prebuilt EAT, the above `conda create ...` command is all you need. Instructions for building and installing yourself are given in the next section.
+
 ## Building and installing manually
 
 To obtain the EAT code, build it, and then install it:
