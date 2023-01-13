@@ -2,32 +2,20 @@
 
 # Installing
 
-## Requirements
+We recommend installing EAT with [Anaconda](https://www.anaconda.com/products/individual). On many systems Anaconda is already installed: try running `conda --version`. If that fails, you may need to load an anaconda module first: try `module load anaconda` or `module load anaconda3`. If that still does not give you a working `conda` command, you can install [Miniconda](https://docs.conda.io/en/latest/miniconda.html).
 
-* [CMake](https://cmake.org) 3.0 or higher
-* a Fortran compiler, for instance [gfortran](https://gcc.gnu.org/wiki/GFortran) or [Intel Fortran](https://www.intel.com/content/www/us/en/developer/tools/oneapi/fortran-compiler.html)
-* MPI ([OpenMPI](https://www.open-mpi.org), [MPICH](https://www.mpich.org), [Intel MPI](https://www.intel.com/content/www/us/en/developer/tools/oneapi/mpi-library.html), [Microsoft MPI](https://docs.microsoft.com/en-us/message-passing-interface/microsoft-mpi) all work)
-* LAPACK and BLAS, which come for instance with the [Intel Math Kernel Library](https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html)
-* [Python](https://www.python.org) 3.8 or higher with [NumPy](https://numpy.org), [mpi4py](https://mpi4py.readthedocs.io), [netCDF4](https://unidata.github.io/netcdf4-python/)
+The first time you use Anaconda, you will need to initialize the conda environment: `conda init bash`. This needs to be done just once, as it modifies your `.bashrc` that is sourced every time you login. After initializing the conda environment, restart your shell by logging out and back in.
 
-Instead of manually installing these different components on your system, it is often easier to install all at once using Anaconda. This has the additional benefit of guaranteeing all packages are compatible. Installation with Anaconda is discussed in [the following section](#using-conda). If you have already made sure your system meets all above requirements, you can skip most of the steps below and start with ```bash ./install```.
+There are three ways to install with Anaconda:
+* install the prebuilt EAT package:   
+  `conda create -n eat -c bolding-bruggeman -c conda-forge eatpy`   
+  This creates a new conda environment named `eat` and installs EAT into it. This is the recommended way to install, unless you want to customize the build process or need to use system-provided compilers or MPI libraries.
+* build EAT yourself and then install it, using _conda-provided_ packages (compilers, MPI, NetCDF, BLAS, LAPACK). This allows you to customize the build process, which for instance makes it possible to include custom biogeochemical models when building the 1D water column model (GOTM-FABM).
+* build EAT yourself and then install it, using _system-provided_ packages (compilers, MPI, NetCDF, BLAS, LAPACK). This is the best option if you are intending to run on a system that requires the use of a preinstalled MPI library, which is typical for HPC clusters. You can still customize the build process as in the previous option.
 
-## Using conda
+## Building and installing manually
 
-You will need the [Anaconda Python distribution](https://www.anaconda.com/products/individual). On many systems that is already installed: try running `conda --version`.
-If that fails, you may need to load an anaconda module first: try `module load anaconda` or `module load anaconda3`. If that still does not give you a working `conda` command,
-you may want to install [Miniconda](https://docs.conda.io/en/latest/miniconda.html).
-
-Now make sure your conda environment is initialized:
-
-```
-conda init bash
-```
-
-This needs to be done just once, as it modifies your `.bashrc` that is sourced every time you login.
-After this, restart your shell by logging out and back in.
-
-Now obtain the repository with setups and scripts:
+To obtain the EAT code, build it, and then install it:
 
 ```
 git clone --recursive https://github.com/BoldingBruggeman/eat.git
@@ -37,16 +25,13 @@ conda activate eat
 bash ./install
 ```
 
-Note that the above compiles EAT with GOTM and FABM in their default configuration.
-If you want to customize this, e.g., by including external codebases with additional biogeochemical models in FABM,
-you can specify additional arguments to cmake by editing [`install`](https://github.com/BoldingBruggeman/eat/blob/main/install). Typically you would change [the line with `cmake ${REPO_DIR}`](../blob/c8f893ad7aa60cc75d16c1867b0d75ac583113b8/install#L10)
-to something like:
+This above compiles EAT with GOTM and FABM in their default configuration.
+You can customize this by editing [`install`](https://github.com/BoldingBruggeman/eat/blob/main/install).
+For instance, you can:
+* include external codebases with additional biogeochemical models in FABM by changing the line with `cmake ${REPO_DIR}` to something like: `cmake ${REPO_DIR} -DFABM_INSTITUTES="<NAME1>;<NAME2>;..." -DFABM_<NAME1>_BASE=<DIR1> -DFABM_<NAME2>_BASE=<DIR2> ...`
+* force the use of specific Fortran compiler by adding `-DCMAKE_Fortran_COMPILER=<EXE>` to the line with `cmake ${REPO_DIR}`
 
-`cmake ${REPO_DIR} -DFABM_INSTITUTES="<NAME1>;<NAME2>;..." -DFABM_<NAME1>_BASE=<DIR1> -DFABM_<NAME2>_BASE=<DIR2> ...`
-
-If required, you can also point EAT to use another FABM codebase by adding `-DFABM_BASE=<FABMDIR>` at the end of the same line.
-
-## Staying up to date
+### Staying up to date
 
 To update this repository *including its submodules (PDAF, GOTM)*, make sure you are in the `eat` directory and execute:
 
@@ -58,7 +43,15 @@ conda activate eat
 bash ./install
 ```
 
-If you do not use Anaconda, you can skip the two `conda` commands in the above.
+## Requirements
+
+If you do not want to use conda at all, you will need to install all dependencies manually:
+
+* [CMake](https://cmake.org) 3.0 or higher
+* a Fortran compiler, for instance [gfortran](https://gcc.gnu.org/wiki/GFortran) or [Intel Fortran](https://www.intel.com/content/www/us/en/developer/tools/oneapi/fortran-compiler.html)
+* MPI ([OpenMPI](https://www.open-mpi.org), [MPICH](https://www.mpich.org), [Intel MPI](https://www.intel.com/content/www/us/en/developer/tools/oneapi/mpi-library.html), [Microsoft MPI](https://docs.microsoft.com/en-us/message-passing-interface/microsoft-mpi) all work)
+* LAPACK and BLAS, which come for instance with the [Intel Math Kernel Library](https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html)
+* [Python](https://www.python.org) 3.8 or higher with [NumPy](https://numpy.org), [mpi4py](https://mpi4py.readthedocs.io), [netCDF4](https://unidata.github.io/netcdf4-python/)
 
 # Performing a GOTM simulation with data assimilation
 
