@@ -62,6 +62,8 @@ To begin, you need a working GOTM setup and observations that you would like to 
 * depth-explicit model variables observed at a particular depth level (e.g., sea surface temperature or chlorophyll)
 * depth-independent model variables (e.g., air-sea fluxes, benthic variables)
 
+## How to run
+
 You can combine any number of these observations.
 
 To add EAT-based data assimilation to a GOTM setup, you create a new Python file in the setup directory. Below we will assume this file is named `run.py`. As a starting point, it could contain:
@@ -140,6 +142,8 @@ Note that `eat-gotm-gen` can operate on any yaml file. Thus, it an also be used 
 
 ## Observations
 
+You can add any number of observed variable with lines like `experiment.add_observations("temp[-1]", "cci_sst.dat")`.
+
 Each type of observed variable (e.g., temperature, chlorophyll, oxygen concentration) must be described in a separate file. The format of this file depends on whether the variable is depth-independent (e.g., sea surface temperature, benthic detritus) or depth-dependent.
 
 ### Depth-independent variables
@@ -162,7 +166,7 @@ Each line of the observation file must contain tab-separated values for the time
 
 This could describe an observed temperature of 11.12 °C (s.d. 0.32 °C) at a depth of 15 m below mean sea level, on 1 May 2015, at noon. Note that as in GOTM, the depth axis is directed upwards, with a reference depth equal to mean sea level. The observed depth will therefore nearly always be negative (i.e., below mean sea level); the only exception is when sampling near the surface during high tide.
 
-## Specifying the set of observed variables
+### Specifying the set of observed variables
 
 When you perform data assimilation, the set of observations to use is set via command line arguments to `eatpy-filter`. Each observed variable is specified with a separate `--obs` argument (or `-o` in short), which must followed by the name of the variable as it is known to GOTM-FABM (the same name that would be used for that variable in GOTM's own NetCDF output), and then the path of the observation file. For instance:
 
@@ -174,11 +178,13 @@ Note that in this case, the variable `temp` is followed by a depth index (`[-1]`
 
 ## Additional options
 
-You can direct `eatpy-filter` to only use observations from a specific time period. This can be useful if your observation file contains a time series that extends beyond the time period covered by your GOTM setup, or if you want to include a period during the simulation in which the model runs freely, for instance, in forecast-only mode after a period of data assimilation. To configure this, you can specify `--start` and/or `--stop`:
+You can direct EAT to only use observations from a specific time period without editing (subsetting) your observation files. This can be useful if you want to include a period during the simulation in which the model runs freely, for instance, during an initial spin-up phase, or in forecast-only mode after a period of data assimilation. To configure this, you can add `start` and `stop` arguments to the `eatpy.models.GOTM` object:
 
+```Python
+experiment = eatpy.models.GOTM(start=datetime.datetime(2020, 1, 1), stop=datetime.datetime(2020, 1, 1))
 ```
-eatpy-filter --start "2016-01-01 12:00:00" --stop "2016-12-31 12:00:00" -o ...
-```
+
+This will only use observations from the year 2020. Note that observations that lie outside GOTM's simulation period (`time/start` and `time/stop` set in `gotm.yaml`) will always be ignored.
 
 # The data assimilation method
 
