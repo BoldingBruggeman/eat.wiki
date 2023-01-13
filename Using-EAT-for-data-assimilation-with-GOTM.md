@@ -401,7 +401,7 @@ The above methods in short:
 * `after_analysis` is called after the filter has updated the model state. This is the analysis state, supplied by the `state` argument. 
 Between calls to `initialize`, `before_analysis` and `after_analysis`, you can store any information you like as part of your plugin. This allows you, for instance, to store a copy of the forecast state or the observations for use during `after_analysis`. This information could then be used to compute derived variables, such as the innovation vector.
 
-Plug-ins can either be included in your run script, or be placed in a separate Python. Placing them in a separate file allows them to be used in multiple experiments. If the plug-in is included in the run script, it would be added to the experiment like this:
+Plug-ins can either be included in your run script or be placed in a separate Python file (.py). Placing them in a separate file allows them to be used in multiple experiments. If the plug-in is included in the run script, it would be added to the experiment like this:
 
 ```Python
 experiment.add_plugin(TestPlugin())
