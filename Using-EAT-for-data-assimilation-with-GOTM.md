@@ -58,9 +58,13 @@ If you do not want to use conda at all, you will need to install all dependencie
 Here we use the one-dimensional model GOTM-FABM, which describes physical and biogeochemical processes in marine and freshwater water columns.
 
 To begin, you need a working GOTM setup and observations that you would like to assimilate. These observations can be:
+
 * profiles of depth-explicit variables (e.g., temperature, salinity, chlorophyll)
 * depth-explicit model variables observed at a particular depth level (e.g., sea surface temperature or chlorophyll)
 * depth-independent model variables (e.g., air-sea fluxes, benthic variables)
+
+If you do not have a GOTM setup with observations, you can try out EAT using the included example for the Northern North Sea.
+Its setup directory is located at [`tests/nns_annual`](https://github.com/BoldingBruggeman/eat/tree/main/tests/nns_annual). This example includes sea surface temperature observations from the [SST CCI](http://dx.doi.org/10.5285/62c0f97b1eac4e0197a674870afe1ee6).
 
 ## How to run
 
