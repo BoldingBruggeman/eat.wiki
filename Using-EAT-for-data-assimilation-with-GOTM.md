@@ -63,12 +63,12 @@ To begin, you need a working GOTM setup and observations that you would like to 
 * depth-explicit model variables observed at a particular depth level (e.g., sea surface temperature or chlorophyll)
 * depth-independent model variables (e.g., air-sea fluxes, benthic variables)
 
+You can combine any number of these observations.
+
 If you do not have a GOTM setup with observations, you can try out EAT using the included example for the Northern North Sea.
 Its setup directory is located at [`tests/nns_annual`](https://github.com/BoldingBruggeman/eat/tree/main/tests/nns_annual). This example includes sea surface temperature observations from the [SST CCI](http://dx.doi.org/10.5285/62c0f97b1eac4e0197a674870afe1ee6).
 
 ## How to run
-
-You can combine any number of these observations.
 
 To add EAT-based data assimilation to a GOTM setup, you create a new Python file in the setup directory. Below we will assume this file is named `run.py`. As a starting point, it could contain:
 
