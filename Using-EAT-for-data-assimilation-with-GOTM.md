@@ -58,7 +58,7 @@ If you do not want to use conda at all, you will need to install all dependencie
 
 # Data assimilation with a 1D water column model
 
-Here we use the one-dimensional model GOTM-FABM, which describes physical and biogeochemical processes in marine and freshwater water columns.
+Here we use the one-dimensional model GOTM-FABM, which describes physical and biogeochemical processes in marine and freshwater water columns. This is included in EAT.
 
 To begin, you need a working GOTM setup and observations that you would like to assimilate. These observations can be:
 
