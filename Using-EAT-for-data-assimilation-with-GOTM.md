@@ -57,7 +57,11 @@ If you do not want to use conda at all, you will need to install all dependencie
 
 Here we use the one-dimensional model GOTM-FABM, which describes physical and biogeochemical processes in marine and freshwater water columns.
 
-To begin, you need a working GOTM setup and observations that you would like to assimilate. These observations can be profiles of depth-explicit variables (e.g., temperature, salinity, chlorophyll), depth-explicit model variables observed at a particular depth level (e.g., sea surface temperature or chlorophyll), or depth-independent model variables (e.g., air-sea fluxes, benthic variables).You can combine any number of these observations.
+To begin, you need a working GOTM setup and observations that you would like to assimilate. These observations can be:
+* profiles of depth-explicit variables (e.g., temperature, salinity, chlorophyll)
+* depth-explicit model variables observed at a particular depth level (e.g., sea surface temperature or chlorophyll)
+* depth-independent model variables (e.g., air-sea fluxes, benthic variables)
+You can combine any number of these observations.
 
 To add EAT-based data assimilation to a GOTM setup, you create a new Python file in the setup directory. Below we will assume this file is named `run.py`. As a starting point, this file could contain:
 
