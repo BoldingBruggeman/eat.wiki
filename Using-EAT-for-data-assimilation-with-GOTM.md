@@ -19,7 +19,7 @@ To install the prebuilt EAT, the above `conda create ...` command is all you nee
 
 To obtain the EAT code, build it, and then install it:
 
-```
+```bash
 git clone --recursive https://github.com/BoldingBruggeman/eat.git
 cd eat
 conda env create -f <ENVIRONMENT_YML>
@@ -38,7 +38,7 @@ For instance, you can:
 
 To update to the latest source code, rebuild, and reinstall, make sure you are in the `eat` directory and execute:
 
-```
+```bash
 git pull
 git submodule update --init --recursive
 conda env update -f <ENVIRONMENT_YML>
