@@ -98,7 +98,7 @@ To run the data assimilation experiment, we will need to start this script simul
 
 If you run on an HPC cluster, you typically will want to put these commands in a job submission script, so that the simulations run on the compute nodes rather than on the login nodes. An example of a [SLURM](https://slurm.schedmd.com) script that does this:
 
-```
+```bash
 #!/bin/bash
 #SBATCH --account=tra21_seamless
 #SBATCH --partition=g100_usr_prod
@@ -116,7 +116,7 @@ Note that the allocated number of task (`#SBATCH --ntasks 11`) must match the nu
 
 ## Setting up an initial ensemble
 
-Ensemble members can differ in their initial state or in their configuration (physical or biogeochemical parameters, forcing files, etc.). The model (`eat-gotm`) is told which of these two options apply with command line arguments:
+Ensemble members can differ in their initial state or in their configuration (physical or biogeochemical parameters, forcing files, etc.). The model `eat-gotm` is told which of these two options apply with command line arguments:
 
 * `--separate_restart_file` specifies that ensemble members differ in their initial state (`restart.nc`). GOTM will look for one restart file per ensemble member; these need to be named `restart_<NNNN>.nc`, where `<NNNN>` is `0001` for the first ensemble member, `0002` for the second, etc.
 * `--separate_gotm_yaml` specifies that ensemble members differ in their configuration (`gotm.yaml`). GOTM will look for one configuration file per ensemble member; these need to be named `gotm_<NNNN>.yaml`, where `<NNNN>` is `0001` for the first ensemble member, `0002` for the second, etc. If you want different ensemble members to use different biogeochemical parameterizations, this can be achieved by pointing each member to a different FABM configuration file (by default they all use `fabm.yaml`). The path to the FABM configuration file can be set in `gotm.yaml`, as variable `yaml_file` under section `fabm`. Thus, you will need to set `shared_gotm_yaml` to `.false.` and have a `gotm_<NNNN>.yaml` file in place for each member as described above. In each `gotm_<NNNN>.yaml` file, you then set `fabm/yaml_file` to a member-specific value, e.g., `fabm_<NNNN>.yaml`.
