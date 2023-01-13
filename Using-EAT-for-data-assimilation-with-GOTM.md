@@ -64,7 +64,7 @@ To begin, you need a working GOTM setup and observations that you would like to 
 
 You can combine any number of these observations.
 
-To add EAT-based data assimilation to a GOTM setup, you create a new Python file in the setup directory. Below we will assume this file is named `run.py`. As a starting point, this file could contain:
+To add EAT-based data assimilation to a GOTM setup, you create a new Python file in the setup directory. Below we will assume this file is named `run.py`. As a starting point, it could contain:
 
 ```Python
 import eatpy
