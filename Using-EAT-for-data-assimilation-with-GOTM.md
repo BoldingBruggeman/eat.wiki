@@ -59,7 +59,7 @@ To begin, you need a working GOTM setup and [observations that you would like to
 
 If you have used conda to set up EAT, always start with activating the EAT Python environment: `conda activate eat`.
 
-To add EAT-based data assimilation to a GOTM setup, you need to create a new Python file in the setup directory. Below we will assume this file is named `run.py`. As a starting point, you can add the following to this file:
+To add EAT-based data assimilation to a GOTM setup, you need to create a new Python file in the setup directory. Below we will assume this file is named `run.py`. As a starting point, this file could contain:
 
 ```
 import eatpy
