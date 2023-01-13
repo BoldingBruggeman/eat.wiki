@@ -6,7 +6,7 @@ We recommend installing EAT with [Anaconda](https://www.anaconda.com/products/in
 
 The first time you use Anaconda, you will need to initialize the conda environment: `conda init bash`. This needs to be done just once, as it modifies your `.bashrc` that is sourced every time you login. After initializing the conda environment, restart your shell by logging out and back in.
 
-There are three ways to install with Anaconda:
+There are three ways to install EAT:
 * install the prebuilt EAT package:   
   `conda create -n eat -c bolding-bruggeman -c conda-forge eatpy`   
   This creates a new conda environment named `eat` and installs EAT into it. This is the recommended way to install, unless you want to customize the build process or need to use system-provided compilers or MPI libraries.
