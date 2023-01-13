@@ -396,7 +396,7 @@ class TestPlugin(eatpy.Plugin):
 
 The above methods in short:
 
-* `initialize` is called at start-up with information about the variables that are part of model state. This information includes the start position of the variable in the state array and its length - both used in above example - as well as metadata such as the variable's long name and units.
+* `initialize` is called upon start-up with information about the variables that are part of model state. This information includes the start position of the variable in the state array and its length - both used in above example - as well as metadata such as the variable's long name and units.
 * `before_analysis` is called after all ensemble members [GOTM instances] have updated their state by time-integrating to the time of the next observation(s). This is the forecast state, supplied by the `state` argument (shape: `<NENSEMBLE>, <NSTATE>`). Observations are also supplied as the observed values (`obs`), along with their mapping to indices into the state array (`iobs`). Finally, the filter object is provided, which provides access to PDAF settings.
 * `after_analysis` is called after the filter has updated the model state. This is the analysis state, supplied by the `state` argument. 
 Between calls to `initialize`, `before_analysis` and `after_analysis`, you can store any information you like as part of your plugin. This allows you, for instance, to store a copy of the forecast state or the observations for use during `after_analysis`. This information could then be used to compute derived variables, such as the innovation vector.
@@ -416,7 +416,7 @@ experiment.add_plugin(plugin.TestPlugin())
 
 In either case, the `add_plugin` call should come before adding any observations to the experiment.
 
-If you use multiple plugins, their `before_analysis` methods will be called in the order you specify the plug-ins on the command line. This is important, as individual plugins may modify the value of the model state or the observations. The next plug-in in line will then see that modified state. The order of the plug-ins calls is reversed when `after_analysis` is called, which means that you could use an "inner" plugin (specified last on the command line) to e.g. log-transform a state variable (i.e., the forecast state and observations are transformed in `before_analysis`; the transform is then reversed for the analysis state in `after_analysis`), while all other plugins see the untransformed values of the variable.
+If you use multiple plugins, their `before_analysis` methods will be called in the order the were added to the experiment. This is important, as individual plugins may modify the value of the model state or the observations. The next plug-in in line will then see that modified state. The order of the plug-ins calls is reversed when `after_analysis` is called, which means that you could use an "inner" plugin (specified last on the command line) to e.g. log-transform a state variable (i.e., the forecast state and observations are transformed in `before_analysis`; the transform is then reversed for the analysis state in `after_analysis`), while all other plugins see the untransformed values of the variable.
 
 ## Example plug-ins
 
