@@ -53,19 +53,36 @@ If you do not want to use conda at all, you will need to install all dependencie
 * LAPACK and BLAS, which come for instance with the [Intel Math Kernel Library](https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html)
 * [Python](https://www.python.org) 3.8 or higher with [NumPy](https://numpy.org), [mpi4py](https://mpi4py.readthedocs.io), [netCDF4](https://unidata.github.io/netcdf4-python/)
 
-# Performing a GOTM simulation with data assimilation
+# Performing a data assimilation experiment with a 1D water column model (GOTM-FABM)
 
 To begin, you need a working GOTM setup and [observations that you would like to assimilate](#observations).
 
 If you have used conda to set up EAT, always start with activating the EAT Python environment: `conda activate eat`.
 
-EAT is MPI-based and uses separate processes for observation handling plus data assimilation ("eatpy-filter") and for the individual ensemble members that perform the model simulation ("eat_model_gotm"). You start all of these at once with the `mpiexec` command: 
+To add EAT-based data assimilation to a GOTM setup, you need to create a new Python file in the setup directory. Below we will assume this file is named `run.py`. As a starting point, you can add the following to this file:
 
 ```
-mpiexec -n 1 eatpy-filter --start "2016-01-01 12:00:00" --stop "2019-12-31 12:00:00" -o temp[-1] cci_sst.dat : -n 10 eat_model_gotm
+import eatpy
+experiment = eatpy.models.GOTM()
+filter = eatpy.PDAF(eatpy.pdaf.FilterType.ESTKF, subtype=0)
+experiment.add_observations("temp[-1]", "cci_sst.dat")
+experiment.run(filter)
 ```
 
-The different components in this line are explained in the sections below.
+This does the following:
+* `import eatpy` provides access to all EAT routines
+* `experiment = eatpy.models.GOTM()` tells EAT that the ensemble members (models) will be instances of GOTM
+* `filter = eatpy.PDAF(eatpy.pdaf.FilterType.ESTKF, subtype=0)` creates and configures the data assimilation filter, here the [Error Subspace Transform Kalman filter (ESTKF)](https://doi.org/10.1175/MWR-D-11-00102.1)
+* `experiment.add_observations("temp[-1]", "cci_sst.dat")` adds observations on sea surface temperature (GOTM's `temp` variable at the last depth level, `-`) These will be assimilated. Here they are in a file named `cci_sst.dat`.
+* `experiment.run(filter)` starts the data assimilation experiment
+
+EAT is MPI-based and uses separate processes for observation handling and data assimilation (the run script above) and for the individual ensemble members that perform the model simulation ("eat-gotm"). You start all of these at once with the `mpiexec` command from the GOTM setup directory: 
+
+```
+mpiexec -n 1 python run.py : -n 10 eat-gotm
+```
+
+This creates an ensemble of 10 members (that's the `-n 10 eat-gotm`).
 
 If you run on an HPC cluster, you typically will want to put the above statement in a job submission script, so that the simulations run on the compute nodes rather than on the login nodes. An example of a [SLURM](https://slurm.schedmd.com) script that does this:
 
@@ -80,7 +97,7 @@ If you run on an HPC cluster, you typically will want to put the above statement
 
 conda activate eat
 export PYTHONUNBUFFERED=TRUE
-mpiexec -n 1 eatpy-filter --start "2016-01-01 12:00:00" --stop "2019-12-31 12:00:00" -o temp[-1] cci_sst.dat  : -n 10 eat_model_gotm
+mpiexec -n 1 python run.py : -n 10 eat-gotm
 ```
 
 Note that the allocated number of task (`#SBATCH --ntasks 11`) must match the number of processes started by `mpiexec` (eleven in total: 1 for `eatpy-filter`, 10 for `eat_model_gotm`).
