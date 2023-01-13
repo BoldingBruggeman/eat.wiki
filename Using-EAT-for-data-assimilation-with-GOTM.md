@@ -172,19 +172,9 @@ Each line of the observation file must contain tab-separated values for the time
 
 This could describe an observed temperature of 11.12 °C (s.d. 0.32 °C) at a depth of 15 m below mean sea level, on 1 May 2015, at noon. Note that as in GOTM, the depth axis is directed upwards, with a reference depth equal to mean sea level. The observed depth will therefore nearly always be negative (i.e., below mean sea level); the only exception is when sampling near the surface during high tide.
 
-### Specifying the set of observed variables
-
-When you perform data assimilation, the set of observations to use is set via command line arguments to `eatpy-filter`. Each observed variable is specified with a separate `--obs` argument (or `-o` in short), which must followed by the name of the variable as it is known to GOTM-FABM (the same name that would be used for that variable in GOTM's own NetCDF output), and then the path of the observation file. For instance:
-
-```
--o temp[-1] cci_sst.dat
-```
-
-Note that in this case, the variable `temp` is followed by a depth index (`[-1]`). As usual in Python, negative indices count down from the end of the array. Thus `-1` specifies the last depth index. Since GOTM orders its depth axis from bottom to surface, this indicates the value of `temp` closest to the surface - i.e., the sea surface temperature. Note that because of this depth indexing, the `cci_sst.dat` file is expected to be [_depth-independent_](#depth-independent-variables).
-
 ### Restricting the period over which to assimilate
 
-You can direct EAT to only use observations from a specific time period without editing (subsetting) your observation files. This can be useful if you want to include a period during the simulation in which the model runs freely, for instance, during an initial spin-up phase, or in forecast-only mode after a period of data assimilation. To configure this, you can add `start` and `stop` arguments to the `eatpy.models.GOTM` object:
+You can direct EAT to only use observations from a specific time period, without needing to modify your observation files. This can be useful if you want to include a period during the simulation in which the model runs freely, for instance, during an initial spin-up phase, or in forecast-only mode after a period of data assimilation. To configure this, you can add `start` and `stop` arguments to the `eatpy.models.GOTM` object:
 
 ```Python
 experiment = eatpy.models.GOTM(start=datetime.datetime(2020, 1, 1), stop=datetime.datetime(2020, 1, 1))
