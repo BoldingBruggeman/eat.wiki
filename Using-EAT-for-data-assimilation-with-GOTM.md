@@ -148,7 +148,16 @@ eat-gotm-gen yaml gotm.yaml 100 -p surface/u10/scale_factor 0.1 -p surface/v10/s
 
 This uses `gotm.yaml` as master and from that generates 100 different files, one per ensemble member (`gotm_<NNNN>.yaml`). Each parameter specified with `-p` with be scaled with a factor drawn from a log-normal probability distribution. The standard deviation of this distribution is specified by the second part of the `-p` argument; in the above that s.d. is 0.1 (ln units) for both parameters. The mean of the scale factor distribution is 0 in ln units; thus, the median scale factor is 1, and the median for each parameter is equal to the original value in `gotm.yaml`. To use other distributions, you could customize [`eat-gotm-gen`](https://github.com/BoldingBruggeman/eat/blob/main/eatpy/models/gotm_generate_ensemble.py).
 
-Note that `eat-gotm-gen` can operate on any yaml file. Thus, it an also be used to generate different `fabm.yaml` files per ensemble member.
+`eat-gotm-gen` can operate on any yaml file. Thus, it an also be used to generate different `fabm.yaml` files per ensemble member. In addition, `eat-gotm-gen` can perturb file paths set in the yaml file, using `-f <PAR>`. This can be used to points each ensemble member to a different `fabm.yaml` file. For instance:
+
+```
+eat-gotm-gen yaml gotm.yaml 100 -f fabm/yaml_path
+eat-gotm-gen yaml fabm.yaml 100 -p instance/P1/parameters/sum 0.2
+```
+
+This creates `gotm_0001.yaml` to `gotm_0100.yaml`, each pointing to a different FABM configuration file (`fabm_0001.yaml` to `fabm_0100.yaml`).
+
+The same path-perturbing functionality can be used to point each ensemble member to different forcing files, e.g., meteorological conditions.
 
 ## Observations
 
