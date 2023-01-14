@@ -152,10 +152,10 @@ This uses `gotm.yaml` as master and from that generates 100 different files, one
 
 ```
 eat-gotm-gen yaml gotm.yaml 100 -f fabm/yaml_path
-eat-gotm-gen yaml fabm.yaml 100 -p instance/P1/parameters/sum 0.2
+eat-gotm-gen yaml fabm.yaml 100 -p instances/P1/parameters/sum 0.2
 ```
 
-This creates `gotm_0001.yaml` to `gotm_0100.yaml`, each pointing to a different FABM configuration file (`fabm_0001.yaml` to `fabm_0100.yaml`) witha  member-specific value for parameter `instance/P1/parameters/sum`.
+This creates `gotm_0001.yaml` to `gotm_0100.yaml`, each pointing to a different FABM configuration file (`fabm_0001.yaml` to `fabm_0100.yaml`) with a  member-specific value for parameter `instances/P1/parameters/sum`.
 
 The same path-perturbing functionality can be used to point each ensemble member to different forcing files, e.g., meteorological conditions.
 
