@@ -151,7 +151,7 @@ This uses `gotm.yaml` as master and from that generates 100 different files, one
 `eat-gotm-gen` can operate on any yaml file. Thus, it an also be used to generate a different `fabm.yaml` file per ensemble member. In addition, `eat-gotm-gen` can perturb file paths set in the yaml file, using `-f <PAR>`. This can be used to points each ensemble member to a different `fabm.yaml` file. For instance:
 
 ```
-eat-gotm-gen yaml gotm.yaml 100 -f fabm/yaml_path
+eat-gotm-gen yaml gotm.yaml 100 -f fabm/yaml_file
 eat-gotm-gen yaml fabm.yaml 100 -p instances/P1/parameters/sum 0.2
 ```
 
