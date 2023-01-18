@@ -111,7 +111,7 @@ If you run on an HPC cluster, you typically will want to put these commands in a
 
 conda activate eat
 export PYTHONUNBUFFERED=TRUE
-mpiexec -n 1 python run.py : -n 10 eat-gotm --separate_restart_file
+srun -n1 python run.py : -n10 eat-gotm --separate_restart_file
 ```
 
 Note that the allocated number of task (`#SBATCH --ntasks 11`) must match the number of processes started by `mpiexec` (eleven in total: 1 for the run script, 10 for `eat-gotm`).
