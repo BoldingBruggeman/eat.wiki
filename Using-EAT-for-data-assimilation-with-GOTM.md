@@ -442,6 +442,14 @@ EAT includes several plug-ins:
 * [`eatpy.plugins.report.Spread`](../blob/main/eatpy/plugins/report.py) reports the root-mean-square deviation for each forecasted variable.
 * [`eatpy.plugins.check.Finite`](../blob/main/eatpy/plugins/check.py) verifies that the model state and observations that will be presented to the filter only contain finite values (as opposed to not-a-number or infinity)
 
+To use one of the above standard plug-ins, for instance `Select`, add the following to your run script:
+
+```Python
+experiment.add_plugin(eatpy.plugins.select.Select('var1','var2', ..., ))
+```
+
+This must be done before adding observations.
+
 You can use these examples to develop custom functionality. For instance, a plugin that limits the state update to a subset of variables, and log-transforms some of those, could look like:
 
 ```python
