@@ -450,7 +450,7 @@ experiment.add_plugin(eatpy.plugins.select.Select('var1','var2', ..., ))
 
 This must be done before adding observations.
 
-You can use these examples to develop custom functionality. For instance, a plugin that limits the state update to a subset of variables, and log-transforms some of those, could look like:
+You can build on the code from these examples to develop custom functionality. For instance, a plugin that limits the state update to a subset of variables, and log-transforms some of those, could look like:
 
 ```python
 from typing import Mapping, Any
