@@ -6,7 +6,7 @@ EAT works on Linux, Windows and Mac.
 
 We recommend installing EAT with [Anaconda](https://www.anaconda.com/products/individual). On many systems Anaconda is already installed: try running `conda --version`. If that fails on Linux, you may need to load an anaconda module first: try `module load anaconda` or `module load anaconda3`. If that still does not give you a working `conda` command, you can install [Miniconda](https://docs.conda.io/en/latest/miniconda.html), which does not require root/administrator privileges.
 
-The first time you use Anaconda, you will need to initialize the conda environment: `conda init bash`. This needs to be done just once, as it modifies your `.bashrc` that is sourced every time you login. After initializing the conda environment, restart your shell by logging out and back in.
+Before using Anaconda for the first time, you may need to initialize the conda environment (this is not needed if you let the installer do this): execute `conda init`. Optionally, you can add an argument to specify which shell you will be using (default: cmd.exe/powershell on Windows, bash on Linux). This needs to be done just once, as it modifies your login script (e.g., `.bashrc`) that is sourced every time you login. After initializing the conda environment, restart your shell by logging out and back in.
 
 There are three ways to install EAT:
 * install the prebuilt EAT package:   
