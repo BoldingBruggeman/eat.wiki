@@ -48,7 +48,7 @@ conda activate eat
 bash ./install
 ```
 
-## Requirements
+## Without Anaconda
 
 If you do not want to use conda at all, you will need to install all dependencies manually:
 
