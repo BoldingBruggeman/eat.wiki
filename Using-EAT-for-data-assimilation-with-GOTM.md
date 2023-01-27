@@ -169,7 +169,7 @@ You can add any number of observed variable with lines like
 experiment.add_observations("temp[-1]", "cci_sst.dat")
 ```
 
-Note that in this case, the variable `temp` is followed by a depth index (`[-1]`). As usual in Python, negative indices count down from the end of the array. Thus `-1` specifies the last depth index. Since GOTM orders its depth axis from bottom to surface, this indicates the value of `temp` closest to the surface - i.e., the sea surface temperature. Note that because of this depth indexing, the `cci_sst.dat` file must be [_depth-independent_](#depth-independent-variables).
+Note that in this case, the variable `temp` is followed by a depth index (`[-1]`). As usual in Python, this index is 0-based, with negative indices counting down from the end of the array. Thus `0` specifies the first depth index, `-1` the last depth index. Since GOTM orders its depth axis from bottom to surface, an index of `0` indicates the value closest to the bottom, an index of `-1` indicates the closest to the surface. Thus, the above indicates the model equivalent of the sea surface temperature. Note that because of this depth indexing, the `cci_sst.dat` file must be [_depth-independent_](#depth-independent-variables).
 
 Every observed variable (e.g., temperature, chlorophyll, oxygen concentration) must be described in a separate file. The format of this file depends on whether the variable is depth-independent (e.g., sea surface temperature, benthic detritus) or depth-dependent.
 
