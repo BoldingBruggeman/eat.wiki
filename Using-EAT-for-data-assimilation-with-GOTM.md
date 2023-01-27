@@ -448,7 +448,7 @@ EAT includes several plug-ins:
 To use one of the above standard plug-ins, for instance `Select`, add the following to your run script:
 
 ```Python
-experiment.add_plugin(eatpy.plugins.select.Select('var1','var2', ..., ))
+experiment.add_plugin(eatpy.plugins.select.Select(include=('var1','var2', ..., )))
 ```
 
 This must be done before adding observations.
