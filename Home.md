@@ -98,7 +98,7 @@ To run the data assimilation experiment, we will need to start this script simul
 * First activate the EAT Python environment: `conda activate eat`.
 * EAT is MPI-based. To start the run script together with an ensemble of GOTM models:  
   `mpiexec -n 1 python run.py : -n 10 eat-gotm --separate_restart_file`  
-  This creates an ensemble of 10 members (that's the `-n 10`). `--separate_restart_file` specifies that ensemble members differ in their initial state (the _restart file_), which we will have to generate first; this is discussed in the next section. Ensemble members can also differ in their configuration (e.g. physical or biogeochemical parameters); this is specified by adding `--separate_gotm_yaml`.
+  This creates an ensemble of 10 members (that's the `-n 10`). `--separate_restart_file` specifies that ensemble members differ in their initial state (the _restart file_), which we will have to generate first; this is discussed in [the next section](#generating-restart-files). Ensemble members can also differ in their configuration (e.g. physical or biogeochemical parameters); this is specified by adding `--separate_gotm_yaml`.
 
 If you run on an HPC cluster, you typically will want to put these commands in a job submission script, so that the simulations run on the compute nodes rather than on the login nodes. An example of a [SLURM](https://slurm.schedmd.com) script that does this:
 
