@@ -1,1 +1,1 @@
-This page has [moved](..)
+This page has [moved](.)
