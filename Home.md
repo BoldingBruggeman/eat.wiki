@@ -134,15 +134,16 @@ After you have the initial restart file, you can generate perturbations of it fo
 
 ```Python
 import eatpy
-N = 10    # ensemble size
+import numpy as np
+N = 100    # ensemble size
 with eatpy.models.gotm.RestartEnsemble("restart.nc", N) as f:
     for name, values in f.template:
         if name not in ("h", "z", "zi", "lon", "lat"):
-            scale_factors = numpy.random.lognormal(sigma=0.1, (f.n,) + values.shape)
+            scale_factors = np.random.lognormal(sigma=0.1, (N,) + values.shape)
             f[name] = values * scale_factors
 ```
 
-In this example, independent scale factors are applied to every variable that is part of the model state (and at every depth, for depth-explicit variables). These scale factors are drawn from a log-normal distribution with standard deviation 0.1 (in ln units). After these lines execute (upon exiting the `with` construct), restart files `restart_<NNNN>.nc` will be written for all 10 ensmeble members.
+In this example, independent scale factors are applied to every variable that is part of the model state (and at every depth, for depth-explicit variables). These scale factors are drawn from a log-normal distribution with standard deviation 0.1 (in ln units). After these lines execute (upon exiting the `with` construct), restart files `restart_<NNNN>.nc` will be written for all 100 ensmeble members.
 
 To execute this example, copy the lines into a new Python file (`<NAME>.py`), into an Pyhton or iPython console, or into a Jupyter notebook. The code assumes the original restart file is present in your working directory; if this is not the case, replace `"restart.nc"` in the above by the full path tot the restart file.
 
@@ -150,24 +151,35 @@ To execute this example, copy the lines into a new Python file (`<NAME>.py`), in
 
 ### Generating yaml configuration files
 
-If you want to use different `gotm.yaml` configuration files per ensemble member (`--separate_gotm_yaml`), you can generate these from a master `gotm.yaml` file. The value of selected parameters can then be drawn from some probability distribution. The [`eat-gotm-gen` tool](https://github.com/BoldingBruggeman/eat/blob/main/eatpy/models/gotm_generate_ensemble.py) can do this for you. For instance:
+If you want to use different `gotm.yaml` configuration files per ensemble member (`--separate_gotm_yaml`), you can generate these from a master `gotm.yaml` file. EAT makes it easy to do this from Python:
 
 ```
-eat-gotm-gen yaml gotm.yaml 100 -p surface/u10/scale_factor 0.1 -p surface/v10/scale_factor 0.1
+import eatpy
+import numpy as np
+N = 100    # ensemble size
+with eatpy.models.gotm.YAMLEnsemble("gotm.yaml", N) as f:
+    f["surface/u10/scale_factor"] = np.random.lognormal(sigma=0.1, size=N)
+    f["surface/v10/scale_factor"] = np.random.lognormal(sigma=0.1, size=N)
 ```
 
-This uses `gotm.yaml` as master and from that generates 100 different files, one per ensemble member (`gotm_<NNNN>.yaml`). Each parameter specified with `-p <PAR> <SD>` with be scaled with a factor drawn from a log-normal probability distribution. The standard deviation of this distribution is specified by the `<SD>` part of the `-p` argument; in the above that s.d. is 0.1 (ln units) for both parameters. The mean of the scale factor distribution is 0 in ln units; thus, the median scale factor is 1, and the median for each parameter is equal to the original value in `gotm.yaml`. To use other distributions, you could customize [`eat-gotm-gen`](https://github.com/BoldingBruggeman/eat/blob/main/eatpy/models/gotm_generate_ensemble.py).
+This uses `gotm.yaml` as template and from that generates 100 different files, one per ensemble member (`gotm_<NNNN>.yaml`). The values of two parameters (`surface/u10/scale_factor`, `surface/v10/scale_factor`) are each drawn from a log-normal probability distribution. The standard deviation of this distribution is 0.1 (ln units) for both parameters (the mean of the distribution is ot speciifed and therefore 0 in ln units).
 
-`eat-gotm-gen` can operate on any yaml file. Thus, it an also be used to generate a different `fabm.yaml` file per ensemble member. In addition, `eat-gotm-gen` can perturb file paths set in the yaml file, using `-f <PAR>`. This can be used to points each ensemble member to a different `fabm.yaml` file. For instance:
+`eat-gotm-gen` can operate on any yaml file. Thus, it an also be used to generate a different `fabm.yaml` file per ensemble member.
 
 ```
-eat-gotm-gen yaml gotm.yaml 100 -f fabm/yaml_file
-eat-gotm-gen yaml fabm.yaml 100 -p instances/P1/parameters/sum 0.2
+import eatpy
+import numpy as np
+N = 100    # ensemble size
+with eatpy.models.gotm.YAMLEnsemble("gotm.yaml", N) as f:
+    f["surface/u10/scale_factor"] = np.random.lognormal(sigma=0.1, size=N)
+    f["surface/v10/scale_factor"] = np.random.lognormal(sigma=0.1, size=N)
+    f["fabm/yaml_file"] = [f"fabm_{i + 1:04}.yaml" for i in range(N)]
+with eatpy.models.gotm.YAMLEnsemble("fabm.yaml", N) as f:
+    scale_factors = np.random.lognormal(sigma=0.2, size=N)
+    f["instances/P1/parameters/sum"] = scale_factors * f["instances/P1/parameters/sum"]
 ```
 
 This creates `gotm_0001.yaml` to `gotm_0100.yaml`, each pointing to a different FABM configuration file (`fabm_0001.yaml` to `fabm_0100.yaml`) with a  member-specific value for parameter `instances/P1/parameters/sum`.
-
-The same path-perturbing functionality can be used to point each ensemble member to different forcing files, e.g., meteorological conditions.
 
 ## Observations
 
