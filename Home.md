@@ -143,9 +143,9 @@ with eatpy.models.gotm.RestartEnsemble("restart.nc", N) as f:
             f[name] = values * scale_factors
 ```
 
-In this example, independent scale factors are applied to every variable that is part of the model state (and at every depth, for depth-explicit variables). These scale factors are drawn from a log-normal distribution with standard deviation 0.1 (in ln units). After these lines execute (upon exiting the `with` construct), restart files `restart_<NNNN>.nc` will be written for all 100 ensemble members.
+In this example, independent scale factors are applied to every variable that is part of the model state (and at every depth, for depth-explicit variables). These scale factors are drawn from a log-normal distribution with standard deviation 0.1 (in ln units). After these lines execute (upon exiting the `with` construct), restart files `restart_0001.nc` to `restart_0100.nc` will be written for all 100 ensemble members.
 
-To execute this example, copy the lines into a new Python file (`<NAME>.py`), into an Pyhton or iPython console, or into a Jupyter notebook. The code assumes the original restart file is present in your working directory; if this is not the case, replace `"restart.nc"` in the above by the full path tot the restart file.
+To execute this example, copy the lines into a new Python file (`<NAME>.py`), into an Python or iPython console, or into a Jupyter notebook. The code assumes the original restart file is present in your working directory; if this is not the case, replace `"restart.nc"` in the above by the full path tot the restart file.
 
 **WARNING:** when a GOTM simulation finishes, the initial restart file(s) are overwritten with the state of the model at the end of the simulation. Thus, you typically want to store your generated restart files separately, for instance in a subdirectory within your GOTM setup. You then copy these to your setup directory every time you want to start a simulation.
 
@@ -164,7 +164,7 @@ with eatpy.models.gotm.YAMLEnsemble("gotm.yaml", N) as f:
 
 This uses `gotm.yaml` as template and from that generates 100 different files, one per ensemble member (`gotm_<NNNN>.yaml`). The values of two parameters (`surface/u10/scale_factor`, `surface/v10/scale_factor`) are each drawn from a log-normal probability distribution. The standard deviation of this distribution is 0.1 (ln units) for both parameters (the mean of the distribution is not specified and therefore 0 in ln units).
 
-`eat-gotm-gen` can operate on any yaml file. Thus, it an also be used to generate a different `fabm.yaml` file per ensemble member.
+With a few more lines, the same approach can be used to also specify a different biogeohcemcial parameterisation (`fabm.yaml` file) for each ensemble member:
 
 ```Python
 import eatpy
