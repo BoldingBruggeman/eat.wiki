@@ -162,7 +162,7 @@ with eatpy.models.gotm.YAMLEnsemble("gotm.yaml", N) as f:
     f["surface/v10/scale_factor"] = np.random.lognormal(sigma=0.1, size=N)
 ```
 
-This uses `gotm.yaml` as template and from that generates 100 different files, one per ensemble member (`gotm_<NNNN>.yaml`). The values of two parameters (`surface/u10/scale_factor`, `surface/v10/scale_factor`) are each drawn from a log-normal probability distribution. The standard deviation of this distribution is 0.1 (ln units) for both parameters (the mean of the distribution is ot speciifed and therefore 0 in ln units).
+This uses `gotm.yaml` as template and from that generates 100 different files, one per ensemble member (`gotm_<NNNN>.yaml`). The values of two parameters (`surface/u10/scale_factor`, `surface/v10/scale_factor`) are each drawn from a log-normal probability distribution. The standard deviation of this distribution is 0.1 (ln units) for both parameters (the mean of the distribution is not specified and therefore 0 in ln units).
 
 `eat-gotm-gen` can operate on any yaml file. Thus, it an also be used to generate a different `fabm.yaml` file per ensemble member.
 
