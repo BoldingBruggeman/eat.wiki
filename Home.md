@@ -130,13 +130,18 @@ Ensemble members can differ in their initial state or in their configuration (ph
 
 If you want to use different initial states per ensemble member (`--separate_restart_file`), you first need a restart file (`restart.nc`) for your stand-alone simulation. If you do not have this file yet, you can generate it by first running `eat-gotm --generate_restart_file` from your GOTM setup directory (note: no `mpiexec` is used; `eat-gotm` is run in serial).
 
-After you have the initial restart file, you can generate perturbations of it for each ensemble member. There are many different ways this could be done. EAT includes a simple example in which independent scale factors are applied to every variable that is part of the model state (and at every depth, for depth-explicit variables). These scale factors are drawn from a log-normal distribution. To try this, use [the `eatpy-gotm-gen` tool](https://github.com/BoldingBruggeman/eat/blob/main/eatpy/models/gotm_generate_ensemble.py), like this:
+After you have the initial restart file, you can generate perturbations of it for each ensemble member. EAT makes it easy to do this from Python:
 
-```
-eat-gotm-gen restart restart.nc <N> --exclude z --exclude zi --exclude h
+```Python
+N = 10    # ensemble size
+with eatpy.models.gotm.RestartEnsemble("restart.nc", N) as f:
+    for name, values in f.template:
+        if name not in ("h", "z", "zi", "lon", "lat"):
+            scale_factors = numpy.random.lognormal(sigma=0.1, (f.n,) + values.shape)
+            f[name] = values * scale_factors
 ```
 
-In the above, `<N>` specifies the number of ensemble members, which would be 10 for the example above. `--exclude` (or `-e`) specifies variables that should not be perturbed. Typically you will want to do this for variables associated GOTM's vertical coordinate, that is, `z`, `zi` and `h` as in the above. `eat-gotm-gen` takes an optional `--sigma <VALUE>` argument, where `<VALUE>` is the standard deviation of the scale factor distribution (a log-normal probability distribution centered at a median scale factor of 1); this s.d. is given in ln units and defaults to 0.1.
+In this example, independent scale factors are applied to every variable that is part of the model state (and at every depth, for depth-explicit variables). These scale factors are drawn from a log-normal distribution with standard deviation 0.1 (in ln units). After these lines execute (upon exiting the `with` construct), restart files `restart_<NNNN>.nc` will be written for all 10 ensmeble members.
 
 **WARNING:** when a GOTM simulation finishes, the initial restart file(s) are overwritten with the state of the model at the end of the simulation. Thus, you typically want to store your generated restart files separately, for instance in a subdirectory within your GOTM setup. You then copy these to your setup directory every time you want to start a simulation.
 
