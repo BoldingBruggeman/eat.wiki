@@ -133,6 +133,7 @@ If you want to use different initial states per ensemble member (`--separate_res
 After you have the initial restart file, you can generate perturbations of it for each ensemble member. EAT makes it easy to do this from Python:
 
 ```Python
+import eatpy
 N = 10    # ensemble size
 with eatpy.models.gotm.RestartEnsemble("restart.nc", N) as f:
     for name, values in f.template:
@@ -142,6 +143,8 @@ with eatpy.models.gotm.RestartEnsemble("restart.nc", N) as f:
 ```
 
 In this example, independent scale factors are applied to every variable that is part of the model state (and at every depth, for depth-explicit variables). These scale factors are drawn from a log-normal distribution with standard deviation 0.1 (in ln units). After these lines execute (upon exiting the `with` construct), restart files `restart_<NNNN>.nc` will be written for all 10 ensmeble members.
+
+To execute this example, copy the lines into a new Python file (`<NAME>.py`), into an Pyhton or iPython console, or into a Jupyter notebook. The code assumes the original restart file is present in your working directory; if this is not the case, replace `"restart.nc"` in the above by the full path tot the restart file.
 
 **WARNING:** when a GOTM simulation finishes, the initial restart file(s) are overwritten with the state of the model at the end of the simulation. Thus, you typically want to store your generated restart files separately, for instance in a subdirectory within your GOTM setup. You then copy these to your setup directory every time you want to start a simulation.
 
