@@ -174,7 +174,7 @@ The first line adds observations of a depth-explicit model variable, temperature
 
 In the second line, the variable `temp` is followed by a depth index (`[-1]`). As usual in Python, this index is 0-based, with negative indices counting down from the end of the array. Thus `0` specifies the first depth index, `-1` the last depth index. Since GOTM orders its depth axis from bottom to surface, an index of `0` indicates the value closest to the bottom, an index of `-1` indicates the closest to the surface. Thus, `temp[-1]` is the model equivalent of the sea surface temperature.
 
-Every observed variable (e.g., temperature, chlorophyll, oxygen concentration) must be described in a separate file. The format of this file depends on whether the variable is depth-independent (e.g., benthic detritus) or depth-dependent. Variables that a depth-explicit in the model but indexed at a particular depth level - `temp[-1]` in the above example - use the depth-independent format.
+Every observed variable (e.g., temperature, chlorophyll, oxygen concentration) must be described in a separate file. The format of this file depends on whether the variable is depth-independent (e.g., benthic detritus) or depth-dependent. Variables that are depth-explicit in the model but indexed at a particular depth level - `temp[-1]` in the above example - use the depth-independent format.
 
 ### Depth-independent variables
 
