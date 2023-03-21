@@ -179,7 +179,7 @@ with eatpy.models.gotm.YAMLEnsemble("fabm.yaml", N) as f:
     f["instances/P1/parameters/sum"] = scale_factors * f["instances/P1/parameters/sum"]
 ```
 
-This creates `gotm_0001.yaml` to `gotm_0100.yaml`, each pointing to a different FABM configuration file (`fabm_0001.yaml` to `fabm_0100.yaml`) with a  member-specific value for parameter `instances/P1/parameters/sum`.
+This creates `gotm_0001.yaml` to `gotm_0100.yaml`, each pointing to a different FABM configuration file (`fabm_0001.yaml` to `fabm_0100.yaml`) with a  member-specific scale factor applied to parameter `instances/P1/parameters/sum`.
 
 ## Observations
 
