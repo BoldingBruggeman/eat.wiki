@@ -153,7 +153,7 @@ To execute this example, copy the lines into a new Python file (`<NAME>.py`), in
 
 If you want to use different `gotm.yaml` configuration files per ensemble member (`--separate_gotm_yaml`), you can generate these from a master `gotm.yaml` file. EAT makes it easy to do this from Python:
 
-```
+```Python
 import eatpy
 import numpy as np
 N = 100    # ensemble size
@@ -166,7 +166,7 @@ This uses `gotm.yaml` as template and from that generates 100 different files, o
 
 `eat-gotm-gen` can operate on any yaml file. Thus, it an also be used to generate a different `fabm.yaml` file per ensemble member.
 
-```
+```Python
 import eatpy
 import numpy as np
 N = 100    # ensemble size
