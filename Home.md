@@ -163,7 +163,7 @@ The same path-perturbing functionality can be used to point each ensemble member
 
 ## Observations
 
-You can add any number of observed variable with lines like
+You can add any number of observed variables with lines like
 
 ```Python
 experiment.add_observations("temp", "temp_profs.dat")
