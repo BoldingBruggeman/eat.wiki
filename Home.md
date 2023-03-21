@@ -143,7 +143,7 @@ with eatpy.models.gotm.RestartEnsemble("restart.nc", N) as f:
             f[name] = values * scale_factors
 ```
 
-In this example, independent scale factors are applied to every variable that is part of the model state (and at every depth, for depth-explicit variables). These scale factors are drawn from a log-normal distribution with standard deviation 0.1 (in ln units). After these lines execute (upon exiting the `with` construct), restart files `restart_<NNNN>.nc` will be written for all 100 ensmeble members.
+In this example, independent scale factors are applied to every variable that is part of the model state (and at every depth, for depth-explicit variables). These scale factors are drawn from a log-normal distribution with standard deviation 0.1 (in ln units). After these lines execute (upon exiting the `with` construct), restart files `restart_<NNNN>.nc` will be written for all 100 ensemble members.
 
 To execute this example, copy the lines into a new Python file (`<NAME>.py`), into an Pyhton or iPython console, or into a Jupyter notebook. The code assumes the original restart file is present in your working directory; if this is not the case, replace `"restart.nc"` in the above by the full path tot the restart file.
 
