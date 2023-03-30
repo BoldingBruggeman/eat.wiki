@@ -26,7 +26,7 @@ git clone --recursive https://github.com/BoldingBruggeman/eat.git
 cd eat
 conda env create -f <ENVIRONMENT_YML>
 conda activate eat
-bash ./install
+source ./install
 ```
 
 In the above, `<ENVIRONMENT_YML>` is the name of your environment file: `environment.yml` if using conda-provided packages (compilers, MPI, NetCDF, BLAS, LAPACK), `environment-min.yml` if you want to use system-provided packages instead.
