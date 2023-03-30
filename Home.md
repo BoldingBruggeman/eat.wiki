@@ -56,7 +56,7 @@ If you want to remove EAT from your system, you can do so by removing its Anacon
 conda env remove -n eat
 ```
 
-## Without Anaconda
+## Installing without Anaconda
 
 If you do not want to use conda at all, you will need to install all dependencies manually:
 
