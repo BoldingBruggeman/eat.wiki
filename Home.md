@@ -45,7 +45,7 @@ git pull
 git submodule update --init --recursive
 conda env update -f <ENVIRONMENT_YML>
 conda activate eat
-bash ./install
+source ./install
 ```
 
 ## Uninstalling
