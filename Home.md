@@ -287,7 +287,12 @@ This takes the following arguments:
      (4) ensemble 3DVAR using ESTKF for ensemble transformation
      (6) hybrid 3DVAR using LESTKF for ensemble transformation
      (7) hybrid 3DVAR using ESTKF for ensemble transformation
-* `screen`: initalization-only (0), every assimilation cycle (1) (2) add timings
+* `incremental`: whether to perform incremental analysis
+* `forget`: Forgetting factor (usually >0 and <=1). This controls inflation of the ensemble.
+* `type_forget`: Type of forgetting factor in SEIK/LSEIK/ETKF/LETKF/ESTKF/LESTKF
+   (0) fixed
+   (1) global adaptive
+   (2) local adaptive for LSEIK/LETKF/LESTKF
 * `type_trans`: Type of ensemble transformation
    * SEIK/LSEIK and ESTKF/LESTKF:
      (0) use deterministic omega
@@ -298,15 +303,11 @@ This takes the following arguments:
      (0) use deterministic symmetric transformation
      (2) use product of (0) with random orthonormal matrix with
          eigenvector (1,...,1)^T
-* `type_forget`: Type of forgetting factor in SEIK/LSEIK/ETKF/LETKF/ESTKF/LESTKF
-   (0) fixed
-   (1) global adaptive
-   (2) local adaptive for LSEIK/LETKF/LESTKF
-* `forget`: Forgetting factor. This controls inflation of the ensemble.
-* `dim_cvec`: Dimension of control vector (parameterized part). This *must* be provided for `filtertype` 13 with `subtype` 0/6/7.
-* `dim_cvec_ens`: Dimension of control vector (ensemble part), by default equal to ensemble size [only used for `filtertype` 13 with `subtype` 1/4/6/7]
+* `type_sqrt`: type of transformation matrix square root (0: symmetric, 1: Cholesky decomposition)
+* `type_opt`: optimization method (solver) for 3D-Var (1: LBFGS, 2: CG+, 3: plain CG)
+* `rank_analysis_enkf`: maximum rank for inversion of HPH^T (if 0, HPH is inverted by solving the representer equation) (if set to >=ensemble size, it is reset to ensemble size - 1)
 * `beta_3dvar`: Hybrid weight for hybrid 3DVAR [only used for `filtertype` 13 with `subtype` 6/7]
-* `type_opt`: Type of optimizer
+* `screen`: initalization-only (0), every assimilation cycle (1) (2) add timings
 
 Currently, the following `filtertype` and `subtype` combinations have been tested:
 
