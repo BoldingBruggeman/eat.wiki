@@ -331,7 +331,7 @@ class Cvt(eatpy.pdaf.CvtHandler):
         # the square root of the background covariance matrix (V).
         # Here you might want to read that matrix V from file.
         # You also need to set the length of the control vector (dim_cvec);
-        # This is equal to the number of columns of V.
+        # If you are using V, dim_cvec equals the number of columns of V: V.shape[1].
         self.V = ...
         self.dim_cvec = ...
 
