@@ -424,7 +424,7 @@ import eatpy
 
 class TestPlugin(eatpy.Plugin):
     def initialize(self, variables: Mapping[str, Any], ensemble_size: int):
-        self.logger.info("The model state consists of the following variables: {}".format(", ".join(variables)))
+        self.logger.info(f"The model state consists of the following variables: {', '.join(variables)}")
         self.temp = variables["temp"]
 
     def before_analysis(self, time: datetime.datetime, state: np.ndarray, iobs: np.ndarray, obs: np.ndarray, filter: eatpy.Filter):
