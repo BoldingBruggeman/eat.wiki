@@ -327,10 +327,10 @@ import eatpy
 
 class Cvt(eatpy.pdaf.CvtHandler):
     def initialize(self, variables: Mapping[str, Any], ensemble_size: int):
-        # If you use parameterized or hybrid 3D-Var, you need typically need
-        # the square root of the background covariance matrix (V).
-        # Here you might want to read that matrix V from file.
-        # You also need to set the length of the control vector (dim_cvec);
+        # If you use parameterized or hybrid 3D-Var, you need typically need the square
+        # root of the background covariance matrix (V) in the cvt and cvt_adj methods.
+        # Here you could set this matrix V up once, for instance, by reading it from file.
+        # You also must set the length of the control vector (dim_cvec);
         # If you are using V, dim_cvec equals the number of columns of V: V.shape[1].
         self.V = ...
         self.dim_cvec = ...
