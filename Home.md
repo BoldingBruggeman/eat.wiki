@@ -327,10 +327,11 @@ import eatpy
 
 class Cvt(eatpy.pdaf.CvtHandler):
     def initialize(self, variables: Mapping[str, Any], ensemble_size: int):
-        # Here you might add logic to read the square root of the background covariance matrix (V) from file
+        # If you use parameterized or hybrid 3D-Var, you need typically need
+        # the square root of the background covariance matrix (`V`).
+        # Here you might want to read that matrix from file.
+        # You also need to set the length of the control vector (the number of columns of `V`)
         self.V = ...
-
-        # If you use parameterized or hybrid 3D-Var, you need to set the length of the control vector
         self.dim_cvec = ...
 
     def cvt(self, iter: int, state: np.ndarray, v: np.ndarray) -> np.ndarray:
