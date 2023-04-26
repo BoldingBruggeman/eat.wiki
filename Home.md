@@ -90,7 +90,7 @@ To add EAT-based data assimilation to a GOTM setup, you create a new Python file
 ```Python
 import eatpy
 experiment = eatpy.models.GOTM()
-filter = eatpy.PDAF(eatpy.pdaf.FilterType.ESTKF, subtype=0)
+filter = eatpy.PDAF(eatpy.pdaf.FilterType.ESTKF)
 experiment.add_observations("temp[-1]", "cci_sst.dat")
 experiment.run(filter)
 ```
@@ -98,7 +98,7 @@ experiment.run(filter)
 This does the following:
 * `import eatpy` provides access to all EAT routines
 * `experiment = eatpy.models.GOTM()` tells EAT that the ensemble members (models) will be instances of GOTM
-* `filter = eatpy.PDAF(eatpy.pdaf.FilterType.ESTKF, subtype=0)` configures the data assimilation filter. The `eatpy.pdaf.FilterType.ESTKF` specifies that the [Error Subspace Transform Kalman filter](https://doi.org/10.1175/MWR-D-11-00102.1) is to be used.
+* `filter = eatpy.PDAF(eatpy.pdaf.FilterType.ESTKF)` configures the data assimilation filter. The `eatpy.pdaf.FilterType.ESTKF` specifies that the [Error Subspace Transform Kalman filter](https://doi.org/10.1175/MWR-D-11-00102.1) is to be used.
 * `experiment.add_observations("temp[-1]", "cci_sst.dat")` adds observations on sea surface temperature (GOTM's `temp` variable at the last depth level, `-1`) These will be assimilated. Here they are in a file named `cci_sst.dat`, which must use one of [the predefined observation file formats](#observations).
 * `experiment.run(filter)` starts the data assimilation experiment
 
@@ -247,7 +247,7 @@ This will only use observations from the year 2020. Note that observations that 
 The data assimilation method is configured when you initialize the filter with a line like
 
 ```Python
-filter = eatpy.PDAF(eatpy.pdaf.FilterType.ESTKF, subtype=0)
+filter = eatpy.PDAF(eatpy.pdaf.FilterType.ESTKF)
 ```
 
 This takes the following arguments:
@@ -295,6 +295,7 @@ This takes the following arguments:
      (4) ensemble 3DVAR using ESTKF for ensemble transformation
      (6) hybrid 3DVAR using LESTKF for ensemble transformation
      (7) hybrid 3DVAR using ESTKF for ensemble transformation
+  `subtype` has a default of 0.
 * `incremental`: whether to perform incremental analysis
 * `forget`: Forgetting factor (usually >0 and <=1). This controls inflation of the ensemble.
 * `type_forget`: Type of forgetting factor in SEIK/LSEIK/ETKF/LETKF/ESTKF/LESTKF
