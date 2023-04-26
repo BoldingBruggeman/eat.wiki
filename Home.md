@@ -409,7 +409,7 @@ This must be done before you add observations to the experiment.
 
 You can customize your EAT data assimilation experiment by creating _plug-ins_. These are snippets of Python code that have full (read and write) access to the model state and observations during the data assimilation cycle. Thus, these plug-ins can see and modify the forecasted and analyzed model state. They can for instance:
 * apply transforms (log, logit, etc.) to selected variables
-* saving the model state before and after the data assimilation step
+* save the model state before and after the data assimilation step
 * prevent selected model variables from being changed by the filter
 * check whether variables lie within specified ranges
 * calculate and report ensemble statistics
