@@ -430,16 +430,16 @@ class TestPlugin(eatpy.Plugin):
     def before_analysis(self, time: datetime.datetime, state: np.ndarray, iobs: np.ndarray, obs: np.ndarray, filter: eatpy.Filter):
         temp = self.temp["data"]  # shape: nmember x nz
         sd = np.std(temp, axis=0) # depth-explicit sd over the ensemble
-        self.logger.info("{} before analysis:".format(time))
-        self.logger.info("  Temperature range: {} - {}".format(temp.min(), temp.max()))
-        self.logger.info("  Temperature s.d. across the ensemble: {} - {}".format(sd.min(), sd.max()))
+        self.logger.info(f"{time} before analysis:")
+        self.logger.info(f"  Temperature range: {temp.min()} - {temp.max()}")
+        self.logger.info(f"  Temperature s.d. across the ensemble: {sd.min()} - {sd.max()}")
 
     def after_analysis(self, state: np.ndarray):
         temp = self.temp["data"]  # shape: nmember x nz
         sd = np.std(temp, axis=0)
         self.logger.info("after analysis:")
-        self.logger.info("  Temperature range: {} - {}".format(temp.min(), temp.max()))
-        self.logger.info("  Temperature s.d. across the ensemble: {} - {}".format(sd.min(), sd.max()))
+        self.logger.info(f"  Temperature range: {temp.min()} - {temp.max()}")
+        self.logger.info(f"  Temperature s.d. across the ensemble: {sd.min()} - {sd.max()}")
 ```
 
 The above methods in short:
@@ -479,7 +479,7 @@ EAT includes several plug-ins:
 To use one of the above standard plug-ins, for instance `Select`, add the following to your run script:
 
 ```Python
-experiment.add_plugin(eatpy.plugins.select.Select(include=('var1','var2', ..., )))
+experiment.add_plugin(eatpy.plugins.select.Select(include=("var1", "var2", ..., )))
 ```
 
 This must be done before adding observations.
