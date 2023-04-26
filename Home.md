@@ -215,7 +215,7 @@ Each line of the observation file must contain tab-separated values for the time
 This could describe an observed sea surface temperature of 11.12 °C (s.d. 0.32 °C) on 1 May 2015, at noon.
 
 The hash mark (`#`) can be used to denote comments. All characters from `#` to the end of the line are ignored.
-Any white space at the very start or end of a line is ignored.
+Any whitespace at the very start or end of a line is ignored.
 Empty lines (or lines with only comments) are skipped.
 
 ### Depth-dependent variables
@@ -229,7 +229,7 @@ Each line of the observation file must contain tab-separated values for the time
 This could describe an observed temperature of 11.12 °C (s.d. 0.32 °C) at a depth of 15 m below mean sea level, on 1 May 2015, at noon. Note that as in GOTM, the depth axis is directed upwards, with a reference depth equal to mean sea level. The observed depth will therefore nearly always be negative (i.e., below mean sea level); the only exception is when sampling near the surface during high tide.
 
 The hash mark (`#`) can be used to denote comments. All characters from `#` to the end of the line are ignored.
-Any white space at the very start or end of a line is ignored.
+Any whitespace at the very start or end of a line is ignored.
 Empty lines (or lines with only comments) are skipped.
 
 ### Restricting the period over which to assimilate
