@@ -252,7 +252,7 @@ filter = eatpy.PDAF(eatpy.pdaf.FilterType.ESTKF)
 
 This takes the following arguments:
 * `filtertype`: (1) SEIK, (2) EnKF, (3) LSEIK, (4) ETKF, (5) LETKF, (6) ESTKF,
-  (7) LESTKF, (8) LEnKF, (9) NETF, (10) LNETF, (12) PF, (13) 3DVAR
+  (7) LESTKF, (8) LEnKF, (9) NETF, (10) LNETF, (12) PF, (13) 3DVAR. You can either specify the `filtertype` as an integer value, or as a member of [`eatpy.pdaf.FilterType`](https://github.com/BoldingBruggeman/eat/blob/main/eatpy/pdaf.py#L18-L26).
 * `subtype`: subtype of filter algorithm, defaulting to 0. The interpretation of this argument depends on `filtertype`:
    * SEIK:
      (0) ensemble forecast; new formulation
