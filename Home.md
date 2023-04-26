@@ -253,7 +253,7 @@ filter = eatpy.PDAF(eatpy.pdaf.FilterType.ESTKF)
 This takes the following arguments:
 * `filtertype`: (1) SEIK, (2) EnKF, (3) LSEIK, (4) ETKF, (5) LETKF, (6) ESTKF,
   (7) LESTKF, (8) LEnKF, (9) NETF, (10) LNETF, (12) PF, (13) 3DVAR
-* `subtype`: Subtype of filter algorithm, specific to `filtertype`:
+* `subtype`: subtype of filter algorithm, defaulting to 0. The interpretation of this argument depends on `filtertype`:
    * SEIK:
      (0) ensemble forecast; new formulation
      (1) ensemble forecast; old formulation
@@ -295,7 +295,6 @@ This takes the following arguments:
      (4) ensemble 3DVAR using ESTKF for ensemble transformation
      (6) hybrid 3DVAR using LESTKF for ensemble transformation
      (7) hybrid 3DVAR using ESTKF for ensemble transformation
-  `subtype` has a default of 0.
 * `incremental`: whether to perform incremental analysis
 * `forget`: Forgetting factor (usually >0 and <=1). This controls inflation of the ensemble.
 * `type_forget`: Type of forgetting factor in SEIK/LSEIK/ETKF/LETKF/ESTKF/LESTKF
