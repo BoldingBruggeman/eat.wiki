@@ -165,9 +165,9 @@ If you want to use different `gotm.yaml` configuration files per ensemble member
 import eatpy
 import numpy as np
 N = 100    # ensemble size
-with eatpy.models.gotm.YAMLEnsemble("gotm.yaml", N) as f:
-    f["surface/u10/scale_factor"] = np.random.lognormal(sigma=0.1, size=N)
-    f["surface/v10/scale_factor"] = np.random.lognormal(sigma=0.1, size=N)
+with eatpy.models.gotm.YAMLEnsemble("gotm.yaml", N) as gotm:
+    gotm["surface/u10/scale_factor"] = np.random.lognormal(sigma=0.1, size=N)
+    gotm["surface/v10/scale_factor"] = np.random.lognormal(sigma=0.1, size=N)
 ```
 
 This uses `gotm.yaml` as template and from that generates 100 different files, one per ensemble member (`gotm_<NNNN>.yaml`). The values of two parameters (`surface/u10/scale_factor`, `surface/v10/scale_factor`) are each drawn from a log-normal probability distribution. The standard deviation of this distribution is 0.1 (ln units) for both parameters (the mean of the distribution is not specified and therefore 0 in ln units).
@@ -178,13 +178,12 @@ With a few more lines, the same approach can be used to also specify a different
 import eatpy
 import numpy as np
 N = 100    # ensemble size
-with eatpy.models.gotm.YAMLEnsemble("gotm.yaml", N) as f:
-    f["surface/u10/scale_factor"] = np.random.lognormal(sigma=0.1, size=N)
-    f["surface/v10/scale_factor"] = np.random.lognormal(sigma=0.1, size=N)
-    f["fabm/yaml_file"] = [f"fabm_{i + 1:04}.yaml" for i in range(N)]
-with eatpy.models.gotm.YAMLEnsemble("fabm.yaml", N) as f:
+with eatpy.models.gotm.YAMLEnsemble("gotm.yaml", N) as gotm, eatpy.models.gotm.YAMLEnsemble("fabm.yaml", N) as fabm:
+    gotm["surface/u10/scale_factor"] = np.random.lognormal(sigma=0.1, size=N)
+    gotm["surface/v10/scale_factor"] = np.random.lognormal(sigma=0.1, size=N)
+    gotm["fabm/yaml_file"] = fabm.file_paths
     scale_factors = np.random.lognormal(sigma=0.2, size=N)
-    f["instances/P1/parameters/sum"] = scale_factors * f["instances/P1/parameters/sum"]
+    fabm["instances/P1/parameters/sum"] = scale_factors * f["instances/P1/parameters/sum"]
 ```
 
 This creates `gotm_0001.yaml` to `gotm_0100.yaml`, each pointing to a different FABM configuration file (`fabm_0001.yaml` to `fabm_0100.yaml`) with a  member-specific scale factor applied to parameter `instances/P1/parameters/sum`.
