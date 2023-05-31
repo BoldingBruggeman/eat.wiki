@@ -182,8 +182,7 @@ with eatpy.models.gotm.YAMLEnsemble("gotm.yaml", N) as gotm, eatpy.models.gotm.Y
     gotm["surface/u10/scale_factor"] = np.random.lognormal(sigma=0.1, size=N)
     gotm["surface/v10/scale_factor"] = np.random.lognormal(sigma=0.1, size=N)
     gotm["fabm/yaml_file"] = fabm.file_paths
-    scale_factors = np.random.lognormal(sigma=0.2, size=N)
-    fabm["instances/P1/parameters/sum"] = scale_factors * f["instances/P1/parameters/sum"]
+    fabm["instances/P1/parameters/sum"] *= np.random.lognormal(sigma=0.2, size=N)
 ```
 
 This creates `gotm_0001.yaml` to `gotm_0100.yaml`, each pointing to a different FABM configuration file (`fabm_0001.yaml` to `fabm_0100.yaml`) with a  member-specific scale factor applied to parameter `instances/P1/parameters/sum`.
