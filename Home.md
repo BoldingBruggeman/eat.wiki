@@ -31,10 +31,9 @@ source ./install
 
 In the above, `<ENVIRONMENT_YML>` is the name of your environment file: `environment.yml` if using conda-provided packages (compilers, MPI, NetCDF, BLAS, LAPACK), `environment-min.yml` if you want to use system-provided packages instead.
 
-The commands above compile EAT with GOTM and FABM in their default configuration. You can customize the build process by editing [`install`](https://github.com/BoldingBruggeman/eat/blob/main/install).
-For instance, you can:
-* include external codebases with additional biogeochemical models in FABM by changing the line with `cmake ${REPO_DIR}` to something like: `cmake ${REPO_DIR} -DFABM_INSTITUTES="<NAME1>;<NAME2>;..." -DFABM_<NAME1>_BASE=<DIR1> -DFABM_<NAME2>_BASE=<DIR2> ...`
-* force the use of a specific Fortran compiler by adding `-DCMAKE_Fortran_COMPILER=<EXE>` to the line with `cmake ${REPO_DIR}`
+The commands above compile EAT with GOTM and FABM in their default configuration. You can customize the build process by providing additional arguments to `source ./install`. For instance, you can:
+* include external codebases with additional biogeochemical models in FABM by adding `-DFABM_INSTITUTES="<NAME1>;<NAME2>;..." -DFABM_<NAME1>_BASE=<DIR1> -DFABM_<NAME2>_BASE=<DIR2> ...`
+* force the use of a specific Fortran compiler by adding `-DCMAKE_Fortran_COMPILER=<EXE>`
 
 ### Staying up to date
 
