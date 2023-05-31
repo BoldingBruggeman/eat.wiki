@@ -147,8 +147,8 @@ N = 100    # ensemble size
 with eatpy.models.gotm.RestartEnsemble("restart.nc", N) as f:
     for name, values in f.template.items():
         if name not in ("h", "z", "zi", "lon", "lat"):
-            scale_factors = np.random.lognormal(sigma=0.1, (N,) + values.shape)
-            values[...] = values * scale_factors
+            shape = (N,) + values.shape
+            values *= np.random.lognormal(sigma=0.1, size=shape)
 ```
 
 In this example, independent scale factors are applied to every variable that is part of the model state (and at every depth, for depth-explicit variables). These scale factors are drawn from a log-normal distribution with standard deviation 0.1 (in ln units). After these lines execute (upon exiting the `with` construct), restart files `restart_0001.nc` to `restart_0100.nc` will be written for all 100 ensemble members.
