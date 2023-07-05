@@ -314,6 +314,8 @@ filter = eatpy.PDAF(eatpy.pdaf.FilterType.ESTKF)
 * `beta_3dvar`: Hybrid weight for hybrid 3DVAR [only used for `filtertype` 13 with `subtype` 6/7]
 * `screen`: initalization-only (0), every assimilation cycle (1) (2) add timings
 
+Moe information about these individual options can be found in (the PDAF documentation)[https://pdaf.awi.de/trac/wiki/AvailableOptionsforInitPDAF].
+
 Currently, the following `filtertype` and `subtype` combinations have been tested:
 
 * [Error Subspace Transform Kalman filter (ESTKF)](https://doi.org/10.1175/MWR-D-11-00102.1): `filtertype=6, subtype=0`
