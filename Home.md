@@ -531,11 +531,11 @@ class MyPlugin(eatpy.Plugin):
 
 ## Plug-in tips and tricks
 
-* If you want to write output to screen, do not use the print function, but the logger attribute of your plug-in. For instance:
+* If you want to write output to screen, do not use the `print` function, but the `logger` attribute of your plug-in. For instance:
   ```python
   self.logger.info(f"Number of negative values in {name}: {n}")
   ```
-  This ensures that the output is written immediatley to screen; if you use `print`, at least some MPI implementations will cache such messages until the very end of the simulation, to then display them all at once.
+  This ensures that the output is written immediately to screen; if you use `print`, at least some MPI implementations will cache such messages until the very end of the simulation, to then display them all at once.
 
 * If you detect an error condition that is so severe that the simulation needs to be stopped, use
   ```python
