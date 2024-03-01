@@ -436,7 +436,7 @@ class TestPlugin(eatpy.Plugin):
         self.logger.info(f"The model state consists of the following variables: {', '.join(variables)}")
         self.temp = variables["temp"]
 
-    def before_analysis(self, time: datetime.datetime, state: np.ndarray, iobs: np.ndarray, obs: np.ndarray, filter: eatpy.Filter):
+    def before_analysis(self, time: datetime.datetime, state: np.ndarray, iobs: np.ndarray, obs: np.ndarray, obs_sds: np.ndarray, filter: eatpy.Filter):
         temp = self.temp["data"]  # shape: nmember x nz
         sd = np.std(temp, axis=0) # depth-explicit sd over the ensemble
         self.logger.info(f"{time} before analysis:")
