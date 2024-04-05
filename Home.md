@@ -10,7 +10,7 @@ Before using Anaconda for the first time, you may need to initialize it for shel
 
 There are three ways to install EAT:
 * install the prebuilt EAT package:   
-  `conda create -n eat -c bolding-bruggeman -c conda-forge eatpy`   
+  `conda create -n eat -c conda-forge eatpy`   
   This creates a new conda environment named `eat` and installs EAT into it. This is the recommended way to install on Linux, Mac and Windows, unless you want to customize the build process.
 * build EAT yourself and then install it, using _conda-provided_ packages (compilers, MPI, NetCDF, BLAS, LAPACK). This allows you to customize the build process, which for instance makes it possible to include custom biogeochemical models when building the 1D water column model (GOTM-FABM).
 * build EAT yourself and then install it, using _system-provided_ packages (compilers, MPI, NetCDF, BLAS, LAPACK). This is the best option if you will run EAT on a system that requires the use of a preinstalled MPI library, which is typical for HPC clusters. You can still customize the build process as in the previous option.
