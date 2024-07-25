@@ -1,5 +1,3 @@
-**WARNING: this page describes a pre-release (beta) version of EAT. Functionality, names of executables and APIs, and the arguments they take can all still change before the final public release.**
-
 # Installing
 
 EAT works on Linux, Windows and Mac.
